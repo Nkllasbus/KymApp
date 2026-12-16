@@ -479,7 +479,7 @@
 })();
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
-  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}`;
+  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}`;
   (document.head||document.documentElement).appendChild(st); })();
 /* ---------- Aussehen je Seite: Dunkelmodus und eigene Akzentfarbe ----------
    localStorage "ours.look.<seite>" = {dark, tint}; synchronisiert über users/<uid>/settings/look/<seite>. */
@@ -746,6 +746,7 @@ window.OursPush=(function(){
     analysis:on=>svg(`<path d="M4 20h16"/><rect x="5.5" y="11" width="3.2" height="6.5" rx="1"${on?' fill="currentColor"':""}/><rect x="10.4" y="6.5" width="3.2" height="11" rx="1"${on?' fill="currentColor"':""}/><rect x="15.3" y="9" width="3.2" height="8.5" rx="1"${on?' fill="currentColor"':""}/>`,on),
     dumbbell:on=>svg(`<rect x="2.8" y="9" width="3" height="6" rx="1"${on?' fill="currentColor"':""}/><rect x="5.8" y="6.8" width="3.2" height="10.4" rx="1.2"${on?' fill="currentColor"':""}/><rect x="15" y="6.8" width="3.2" height="10.4" rx="1.2"${on?' fill="currentColor"':""}/><rect x="18.2" y="9" width="3" height="6" rx="1"${on?' fill="currentColor"':""}/><path d="M9 12h6"/>`,on),
     food:on=>svg(`<path d="M7 3.5v7.2a2 2 0 0 0 2 2h0V20.5M11 3.5v7.2a2 2 0 0 1-2 2M9 3.5v5"/><path d="M16.5 20.5V13.2c-1.8-.4-2.8-2-2.8-4.4 0-2.9 1.2-5.3 2.8-5.3v17z"${on?' fill="currentColor"':""}/>`,on),
+    planer:on=>svg(`<rect x="5" y="4.5" width="14" height="16.5" rx="3"${on?' fill="currentColor"':""}/><path d="M9.2 4.5V3.8c0-.4.3-.8.8-.8h4c.5 0 .8.4.8.8v.7"/><path d="M8.6 12.4l2.2 2.2 4.6-4.6"${on?' stroke="#fff"':""}/>`,on),
     stats:on=>svg(`<path d="M4 20h16"/><path d="M5 15.5l4.2-4.4 3.3 3 6.5-7"${on?' stroke-width="2.4"':""}/><path d="M15.5 7h3.5v3.5"${on?' stroke-width="2.4"':""}/>`,on),
     feed:on=>svg(`<rect x="4" y="3.5" width="16" height="17" rx="3.4"${on?' fill="currentColor"':""}/><path d="M8 8.5h8M8 12h8M8 15.5h5"${on?' stroke="#fff"':""}/>`,on),
   };
@@ -1010,7 +1011,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-215900";
+  const APP_VERSION="2026-12-16-221424";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -1064,7 +1065,7 @@ window.OursPush=(function(){
       const PT=window.OursTabs&&Array.isArray(window.OursTabs.items)&&window.OursTabs.items.length?window.OursTabs:null;
       const ptab=(it,on)=>`<button type="button" class="ours-tab" data-ptab="${it.id}"${on?' aria-current="page"':""}>${(TAB_IC[it.ic]||TAB_IC.all)(on)}<span>${esc(it.label)}</span></button>`;
       const pgCenter=`<button type="button" class="ours-tab ours-plus pg-center" id="pgBtn" data-tab="all" aria-haspopup="true" aria-expanded="false" aria-controls="pgMenu" aria-label="Seiten"><span class="plus-c" aria-hidden="true">${TAB_IC.all(true)}</span></button>`;
-      if(PT){ const cu=PT.current||PT.items[0].id, its=PT.items.slice(0,4);
+      if(PT){ const cu=PT.current||PT.items[0].id, its=PT.items.slice(0,window.OURS_STANDALONE?5:4);
         document.body.insertAdjacentHTML("beforeend",`<nav class="ours-tabs page-tabs" id="oursTabs" aria-label="Navigation">${its.slice(0,2).map(it=>ptab(it,it.id===cu)).join("")}${window.OURS_STANDALONE?pgCenter.replace('id="pgBtn"','id="pgBtn" hidden'):pgCenter}${its.slice(2).map(it=>ptab(it,it.id===cu)).join("")}</nav>`); }
       else document.body.insertAdjacentHTML("beforeend",`<nav class="ours-tabs" id="oursTabs" aria-label="Navigation">
           <a href="home.html" class="ours-tab" data-tab="home"${cur("home")}>${TAB_IC.home(tabOn==="home")}<span>Home</span></a>
