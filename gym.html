@@ -1034,6 +1034,7 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .pz-seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative}
 .pz-seg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .25s,box-shadow .25s}
 .pz-seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+#pzWiz .pz-txt{background:var(--surface)!important;border:0!important;box-shadow:none!important}
 @keyframes pzCover{from{transform:translateY(100%)}to{transform:none}}
 @keyframes pzCoverOut{to{transform:translateY(100%)}}
 @keyframes pzInR{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
@@ -2132,7 +2133,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-221634";
+  const APP_VERSION="2026-12-16-232246";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -5392,7 +5393,7 @@ function pzDraw(){
   if(W.i==="make"){ body.innerHTML=`<div class="pz-make"><div class="pz-orb"><span>${emo}</span></div><b>Claude plant deine Woche</b><small id="pzSay">Termine prüfen …</small></div>`; foot.innerHTML=""; return; }
   if(W.i==="res"){ const P=W.plan, dur=+W.f.dur||60, fest=W.f.fest||[];
     let h=`<div class="${cls} pz-res"><div class="pz-done"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      ${W.ai?"":`<span class="pz-noai">Ohne KI erstellt</span>`}<h1>${esc(P.titel)}</h1>${P.begruendung?`<p>${esc(P.begruendung)}</p>`:""}${P.hinweis?`<p class="pz-warn">${esc(P.hinweis)}</p>`:""}<div class="pz-week">`;
+      ${W.ai?"":`<span class="pz-noai">Ohne KI erstellt${W.why?" · "+esc(W.why):""}</span>`}<h1>${esc(P.titel)}</h1>${P.begruendung?`<p>${esc(P.begruendung)}</p>`:""}${P.hinweis?`<p class="pz-warn">${esc(P.hinweis)}</p>`:""}<div class="pz-week">`;
     KD.forEach((d,i)=>{ const u=(P.tage[i]||[]), v=fest[i]; let c="";
       if(v==="Training") c+=`<div class="pz-chip">${emo} ${esc(S.tr)}</div>`; else if(v==="Spiel") c+=`<div class="pz-chip game">🏆 ${esc(S.sp)}</div>`; else if(v==="Frei") c+=`<div class="pz-chip off">Keine Zeit</div>`;
       u.forEach(e=>{ c+=`<details class="pz-u"><summary><span><b>${esc(e.name)}</b><small>${e.uebungen.length} Übungen · ${dur} Min.</small></span><i>›</i></summary><ol>${e.uebungen.map(x=>`<li>${esc(kName(x.id))}<small>${esc(x.s)} × ${esc(x.r)}</small></li>`).join("")}</ol></details>`; });
@@ -5424,15 +5425,16 @@ async function pzMake(){
   const W=pzW, F=pzForm(), sp=W.sp; W.i="make"; W.dir=""; pzHap(); pzDraw();
   const says=["Termine prüfen …","Übungen auswählen …","Woche verteilen …","Regeln prüfen …"]; let si=0;
   const tick=setInterval(()=>{ const e=$("#pzSay"); if(e){ si=(si+1)%says.length; e.textContent=says[si]; e.style.animation="none"; void e.offsetWidth; e.style.animation=""; } },1600);
-  const t0=Date.now(); let P=null, ai=false;
+  const t0=Date.now(); let P=null, ai=false, why="";
   try{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),90000);
     const r=await fetch(PZ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"gym-plan",sport:sp,form:F}),signal:ctl.signal}); clearTimeout(to);
-    if(r.ok){ const o=await r.json(); if(o&&o.plan){ P=kNorm(o.plan); ai=true; } } }catch(e){}
-  if(P){ kCheck(P,F,true); if(!P.tage.flat().length){ P=null; ai=false; } }
+    const o=await r.json().catch(()=>null); if(r.ok&&o&&o.plan){ P=kNorm(o.plan); ai=true; } else why=(o&&o.error)||("Fehler "+r.status); }
+  catch(e){ why=e&&e.name==="AbortError"?"Zeitüberschreitung":"Helfer nicht erreichbar"; }
+  if(P){ kCheck(P,F,true); if(!P.tage.flat().length){ P=null; ai=false; why="Plan leer"; } }
   if(!P) P=kLocal(sp,F);
   const wait=Math.max(0,2200-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait)); clearInterval(tick);
   if(pzW!==W) return;
-  W.plan=P; W.ai=ai; W.saved=false; W.i="res"; pzHap(); pzDraw();
+  W.plan=P; W.ai=ai; W.why=why; W.saved=false; W.i="res"; pzHap(); pzDraw();
   if(myUid) fdb().ref(`users/${myUid}/planer`).set({sport:sp,form:F,plan:P,ai,at:Date.now()}).catch(()=>{});
 }
 function pzApply(){
