@@ -850,6 +850,19 @@ body #dayModal{grid-template-columns:minmax(0,560px)!important}body #dayModal>#d
 .wl-row:has(.wl-open){grid-template-columns:minmax(0,1fr);padding:8px 10px}.wl-row:has(.wl-open) .wl-d{display:flex;gap:6px;align-items:baseline;text-align:left;padding-left:4px}.wl-row:has(.wl-open) .wl-d b{font-size:17px}
 .wgrid.two{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.wgrid.two>.wcol{grid-column:span 3}.wgrid.two>.wcol:nth-child(n+5){grid-column:span 4}
 .wgrid.two .wb b{font-size:13px}.wgrid.two .wb small{font-size:12px}
+.cal-ttl{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);cursor:pointer;max-width:100%}
+.cal-ttl svg{color:var(--tint);flex:none}
+.cal-row{display:flex;align-items:center;gap:4px;padding-right:8px;position:relative}
+.dy-card>.cal-row+.cal-row::before,.dy-card>.cal-del+.cal-row::before{content:"";position:absolute;top:0;left:14px;right:0;border-top:.5px solid var(--sep,#d1d1d6)}
+.cal-pick{flex:1;display:flex;align-items:center;justify-content:space-between;border:0;background:none;font:inherit;color:var(--ink);padding:12px 14px;cursor:pointer;text-align:left;min-width:0}
+.cal-n{display:flex;flex-direction:column;min-width:0}.cal-n b{font-size:17px;font-weight:500}.cal-n small{font-size:13px;color:var(--muted)}
+.cal-ic{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--fill,rgba(118,118,128,.12));color:var(--tint);display:grid;place-items:center;cursor:pointer}.cal-ic.del{color:#e5484d}
+.cal-form{display:flex;gap:8px;padding:8px 10px}.cal-form input,.cal-new input{flex:1;font-size:17px!important}
+.cal-ok{border:0;border-radius:999px;background:var(--tint);color:#fff;font:inherit;font-weight:600;padding:0 16px}
+.cal-new{padding:12px;display:flex;flex-direction:column;gap:10px}.cal-go{padding:13px!important}
+.cal-del{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px 12px}.cal-del span{flex:1 1 100%;font-size:14px;color:var(--muted)}
+.cal-del button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:15px;background:#fdecec;color:#e5484d}.cal-del button+button{background:var(--fill,rgba(118,118,128,.12));color:var(--tint)}
+body #calModal{grid-template-columns:minmax(0,560px)!important}body #calModal>.sheet{background:var(--bg)!important;width:100%!important;max-width:560px!important}
 @keyframes mPeek{from{transform:translateX(-110%) rotate(-12deg)}to{transform:none}}
 .m-say{display:flex;align-items:flex-end;gap:10px}
 .m-bub{position:relative;margin:0 0 24px;background:var(--surface,#fff);border-radius:16px;padding:10px 13px;font-size:.92rem;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:220px}
@@ -1493,7 +1506,7 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 })();
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
-  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}`;
+  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}`;
   (document.head||document.documentElement).appendChild(st); })();
 /* ---------- Aussehen je Seite: Dunkelmodus und eigene Akzentfarbe ----------
    localStorage "ours.look.<seite>" = {dark, tint}; synchronisiert über users/<uid>/settings/look/<seite>. */
@@ -2024,7 +2037,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-214615";
+  const APP_VERSION="2026-12-16-215458";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -2954,7 +2967,14 @@ function occurs(w,di){
   if(r.type==="every"){ const n=+r.n||2, d=dayNum(di)-dayNum(r.start||di); return d>=0&&d%n===0; }
   return false;
 }
-const onDate=di=>Object.entries(workouts).filter(([,w])=>occurs(w,di)&&wEx(w).length).sort((a,b)=>(a[1].time||"99").localeCompare(b[1].time||"99"));
+/* ---------- Mehrere Kalender (z. B. „Saison“ und „Winterpause“) ----------
+   spaces/<gym>/cals/<id> = {name, at}; Trainings tragen cal (fehlt = "main"); aktiver Kalender spaces/<gym>/meta/activeCal. */
+let cals={}, activeCal="main";
+try{ activeCal=localStorage.getItem("gym.activeCal")||"main"; }catch(e){}
+const calOf=w=>(w&&w.cal)||"main";
+const calList=()=>{ const l=Object.entries(cals).filter(([,c])=>!(c&&c.gone)).map(([id,c])=>({id,name:c&&c.name||"Kalender",at:c&&c.at||0})); if(!cals.main) l.unshift({id:"main",name:"Mein Plan",at:0}); return l.sort((a,b)=>a.at-b.at); };
+const calName=id=>(calList().find(c=>c.id===id)||{name:"Mein Plan"}).name;
+const onDate=di=>Object.entries(workouts).filter(([,w])=>calOf(w)===activeCal&&occurs(w,di)&&wEx(w).length).sort((a,b)=>(a[1].time||"99").localeCompare(b[1].time||"99"));
 function repText(w){ const r=w.rep||{};
   if(r.type==="once") return "einmalig";
   if(r.type==="weekly"){ const d=(r.days||[]).slice().sort(); return (+r.wn>1?`alle ${r.wn} Wochen `:"")+(d.length===7?"jeden Tag":d.length?(+r.wn>1?"":"jeden ")+d.map(i=>DSHORT[i]).join(", "):"wöchentlich"); }
@@ -3552,7 +3572,7 @@ function renderWeek(){
   const occ=dates.map(d=>onDate(iso(d))), count=occ.reduce((a,l)=>a+l.length,0), mins=occ.reduce((a,l)=>a+l.reduce((b,[,w])=>b+durOfW(w),0),0);
   const sumTxt=count?` · ${count} ${count===1?"Training":"Trainings"} · ${(mins/60).toLocaleString("de-DE",{maximumFractionDigits:1})} Std.`:"";
   let html=`<div class="weeknav wk-c"><button class="arr" type="button" data-wk="-1" aria-label="Woche zurück">${PREV}</button>
-      <span><b>${label}</b><small>${dates[0].toLocaleDateString("de-DE",{day:"numeric",month:"short"})} – ${sun.toLocaleDateString("de-DE",{day:"numeric",month:"short"})}${sumTxt}${weekOff?` · <button class="linkish" type="button" data-wk="0">heute</button>`:""}</small></span>
+      <span><button type="button" class="cal-ttl" data-calsheet aria-haspopup="dialog">${esc(calName(activeCal))}<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><small>${label} · ${dates[0].toLocaleDateString("de-DE",{day:"numeric",month:"short"})} – ${sun.toLocaleDateString("de-DE",{day:"numeric",month:"short"})}${sumTxt}${weekOff?` · <button class="linkish" type="button" data-wk="0">heute</button>`:""}</small></span>
       ${activeSession()?"":`<button class="arr wk-go" type="button" data-startpick aria-label="Training starten"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>`}
       ${Object.keys(workouts).length?`<button class="arr" type="button" id="calExport" aria-label="In Kalender"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:""}
       <button class="arr" type="button" data-wk="1" aria-label="Woche vor">${NEXT}</button></div>`;
@@ -3582,6 +3602,56 @@ function weekGrid(dates,todayIso,occ){
       <div class="wcb">${blocks}<button type="button" class="wadd" data-new-on="${di}" aria-label="Training am ${DAYS[i]} planen">${occ[i].length?"+":`<span>Ruhe</span>+`}</button></div></div>`; }).join("");
   return `<div class="wgrid">${cols}</div>${det?`<div class="plan">${det}</div>`:""}`;
 }
+/* ---------- Fenster „Kalender“: wechseln, umbenennen, neu (leer oder Kopie), löschen ---------- */
+let calEdit=null;   // {mode:"new"|"rename", id, name, copy}
+const calSheetOpen=()=>{ const m=$("#calModal"); return m&&!m.hidden; };
+function setActiveCal(id){ activeCal=id; try{ localStorage.setItem("gym.activeCal",id); }catch(e){} if(root) root.child("meta/activeCal").set(id).catch(()=>{}); openKey=null; render(); }
+function openCalSheet(){
+  let m=$("#calModal"); if(!m){ document.body.insertAdjacentHTML("beforeend",`<div class="modal" id="calModal" hidden><div class="sheet cal-sheet" role="dialog" aria-modal="true" aria-label="Kalender" id="calBody"></div></div>`); m=$("#calModal");
+    m.addEventListener("click",calClick); m.addEventListener("submit",e=>{ e.preventDefault(); calSave(); }); }
+  calEdit=null; renderCalSheet(); m.hidden=false;
+}
+function renderCalSheet(){
+  const L=calList(), n=id=>Object.values(workouts).filter(w=>calOf(w)===id).length;
+  const ed=calEdit;
+  $("#calBody").innerHTML=`<div class="dy-nav"><span></span><b>Kalender</b><button type="button" class="dy-cancel" data-calclose style="justify-self:end;font-weight:600">Fertig</button></div>
+    <div class="dy-card">${L.map(c=>ed&&ed.mode==="rename"&&ed.id===c.id
+      ?`<form class="cal-form"><input id="calName" maxlength="30" value="${esc(ed.name)}" placeholder="Name" autocomplete="off"><button type="submit" class="cal-ok">Sichern</button></form>`
+      :`<div class="cal-row"><button type="button" class="cal-pick" data-calpick="${esc(c.id)}"><span class="cal-n"><b>${esc(c.name)}</b><small>${n(c.id)} ${n(c.id)===1?"Training":"Trainings"}</small></span>${c.id===activeCal?'<i class="dy-ck"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>':""}</button>
+        <button type="button" class="cal-ic" data-calren="${esc(c.id)}" aria-label="${esc(c.name)} umbenennen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        ${L.length>1?`<button type="button" class="cal-ic del" data-caldel="${esc(c.id)}" aria-label="${esc(c.name)} löschen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:""}</div>
+        ${ed&&ed.mode==="del"&&ed.id===c.id?`<div class="cal-del"><span>„${esc(c.name)}“ mit ${n(c.id)} ${n(c.id)===1?"Training":"Trainings"} löschen?</span><button type="button" data-caldelok="${esc(c.id)}">Löschen</button><button type="button" data-calno>Abbrechen</button></div>`:""}`).join("")}</div>
+    ${ed&&ed.mode==="new"?`<form class="dy-card cal-new"><input id="calName" maxlength="30" value="${esc(ed.name)}" placeholder="Name, z. B. Winterpause" autocomplete="off">
+      <div class="seg rep-seg" role="group"><button type="button" data-calcopy="0" aria-pressed="${!ed.copy}">Leer</button><button type="button" data-calcopy="1" aria-pressed="${!!ed.copy}">„${esc(calName(activeCal))}“ kopieren</button></div>
+      <button type="submit" class="btn primary cal-go">Anlegen</button></form>`
+    :`<div class="dy-card"><button type="button" class="dy-row dy-opt2" data-calnew><span style="color:var(--tint)!important">＋ Neuer Kalender</span></button></div>`}`;
+  const i=$("#calName"); if(i) setTimeout(()=>i.focus(),30);
+}
+function calClick(e){
+  const T=e.target; if(T.id==="calModal"||T.closest("[data-calclose]")){ $("#calModal").hidden=true; calEdit=null; return; }
+  const pk=T.closest("[data-calpick]"); if(pk){ setActiveCal(pk.dataset.calpick); if(window.OursHaptic) OursHaptic(); $("#calModal").hidden=true; return; }
+  const rn=T.closest("[data-calren]"); if(rn){ calEdit={mode:"rename",id:rn.dataset.calren,name:calName(rn.dataset.calren)}; renderCalSheet(); return; }
+  const dl=T.closest("[data-caldel]"); if(dl){ calEdit={mode:"del",id:dl.dataset.caldel}; renderCalSheet(); return; }
+  if(T.closest("[data-calno]")){ calEdit=null; renderCalSheet(); return; }
+  const ok=T.closest("[data-caldelok]"); if(ok&&root){ const id=ok.dataset.caldelok, upd={};
+    Object.entries(workouts).forEach(([wid,w])=>{ if(calOf(w)===id){ upd[wid]=null; delete workouts[wid]; } });
+    if(Object.keys(upd).length) root.child("workouts").update(upd).catch(showErr);
+    if(id==="main") root.child("cals/main").set({name:"Mein Plan",at:0,gone:true}).catch(()=>{}); else { delete cals[id]; root.child("cals/"+id).remove().catch(showErr); }
+    if(activeCal===id) setActiveCal(calList().find(c=>c.id!==id&&!(cals[c.id]&&cals[c.id].gone)).id);
+    calEdit=null; renderCalSheet(); render(); return; }
+  if(T.closest("[data-calnew]")){ calEdit={mode:"new",name:"",copy:false}; renderCalSheet(); return; }
+  const cp=T.closest("[data-calcopy]"); if(cp&&calEdit){ calEdit.name=($("#calName")||{}).value||calEdit.name; calEdit.copy=cp.dataset.calcopy==="1"; renderCalSheet(); return; }
+}
+function calSave(){
+  const ed=calEdit; if(!ed||!root) return; const name=(($("#calName")||{}).value||"").trim().slice(0,30); if(!name){ $("#calName").focus(); return; }
+  if(ed.mode==="rename"){ const c={...(cals[ed.id]||{at:ed.id==="main"?0:Date.now()}),name}; cals[ed.id]=c; root.child("cals/"+ed.id).set(c).catch(showErr); }
+  else { const id=uid()+"c", c={name,at:Date.now()}; cals[id]=c; root.child("cals/"+id).set(c).catch(showErr);
+    if(ed.copy){ const upd={}; Object.entries(workouts).forEach(([wid,w])=>{ if(calOf(w)!==activeCal) return; const nid=uid()+Math.random().toString(36).slice(2,5), nw={...JSON.parse(JSON.stringify(w)),cal:id,at:Date.now()}; delete nw.skip; workouts[nid]=nw; upd[nid]=nw; });
+      if(Object.keys(upd).length) root.child("workouts").update(upd).catch(showErr); }
+    setActiveCal(id); }
+  calEdit=null; renderCalSheet(); render();
+}
+document.addEventListener("click",e=>{ if(e.target.closest("[data-calsheet]")) openCalSheet(); });
 /* ---------- Kalenderansicht: Liste (Standard), zwei Reihen oder kompakt (Einstellung „Kalenderansicht“) ---------- */
 const CAL_VIEWS=[["list","Liste"],["two","Zwei Reihen"],["grid","Kompakt"]];
 let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){}
@@ -4154,7 +4224,7 @@ function applyPreset(id){
   p.w.forEach((w,wi)=>{ const ex=w.ex.map(img=>{ if(byImg[img]) return byImg[img]; const c=catByImg(img); if(!c) return null; const nid=uid()+wi; byImg[img]=nid;
       const d={name:c.n,img:c.img,group:c.g,sets:c.s?+c.s:null,reps:c.r||null,kg:null,at:Date.now()}; exercises[nid]=d; upd["exercises/"+nid]=d; return nid; }).filter(Boolean);
     const tid=uid()+"t"+wi, t={title:w.t,ex,at:Date.now()+wi}; templates[tid]=t; upd["templates/"+tid]=t;
-    const wid=uid()+"w"+wi, pw={tpl:tid,time:"18:00",dur:60,rep:{type:"weekly",days:w.days},at:Date.now()}; workouts[wid]=pw; upd["workouts/"+wid]=pw; });
+    const wid=uid()+"w"+wi, pw={tpl:tid,time:"18:00",dur:60,rep:{type:"weekly",days:w.days},at:Date.now()}; if(activeCal!=="main") pw.cal=activeCal; workouts[wid]=pw; upd["workouts/"+wid]=pw; });
   root.update(upd).catch(showErr); presetOpen=false; view="week"; try{ localStorage.setItem("gym.view","week"); }catch(e){} render();
   $("#status").textContent=`„${p.name}“ ist jetzt in deinem Plan.`; setTimeout(()=>{ $("#status").textContent=""; },5000);
 }
@@ -4506,7 +4576,7 @@ $("#dayForm").addEventListener("submit",e=>{
   if(d.ex&&!d.ex.length){ d.open="ex"; renderDay(); return err("Wähl mindestens eine Übung."); }
   const rep=r.type==="weekly"?{type:"weekly",days:r.days.slice().sort(),wn:r.wn>1?r.wn:null,start:r.wn>1?r.start:null,until:r.until||null}:r.type==="every"?{type:"every",n:r.n,start:r.start,until:r.until||null}:{type:"once",date:r.date};
   const id=d.wid||uid(), al=(d.al||[]).filter(v=>v!=null);
-  const data={tpl:d.tpl,time:/^\d{2}:\d{2}$/.test(d.time)?d.time:null,dur:d.dur||60,rep,at:(d.wid&&workouts[id].at)||Date.now(),al:al.length?al:null,ex:d.ex||null,place:(d.place||"").trim()||null,note:(d.note||"").trim()||null};
+  const data={cal:d.wid?(workouts[d.wid].cal||null):(activeCal!=="main"?activeCal:null),tpl:d.tpl,time:/^\d{2}:\d{2}$/.test(d.time)?d.time:null,dur:d.dur||60,rep,at:(d.wid&&workouts[id].at)||Date.now(),al:al.length?al:null,ex:d.ex||null,place:(d.place||"").trim()||null,note:(d.note||"").trim()||null};
   workouts[id]=data; root.child("workouts/"+id).set(data).catch(showErr);
   openKey=occurs(data,d.onDi)?`${d.onDi}|${id}`:null;
   const sv=$("#dayForm .dy-save"); if(sv) sv.disabled=true;
@@ -5103,6 +5173,8 @@ Auth.start(firebaseConfig,"gym",(r,info)=>{
   if(!root){ $("#status").textContent="Die Datenbank konnte nicht geladen werden. Prüf die Internetverbindung und lade die Seite neu."; return; }
   root.child("exercises").on("value",s=>{ exercises=s.val()||{}; render(); },showErr);
   root.child("workouts").on("value",s=>{ workouts=s.val()||{}; wLoaded=true; migrateWeek(); migratePlan(); render(); });
+  root.child("cals").on("value",s=>{ cals=s.val()||{}; if(activeCal!=="main"&&!cals[activeCal]) activeCal="main"; render(); if(calSheetOpen()) renderCalSheet(); });
+  root.child("meta/activeCal").on("value",s=>{ const v=s.val(); if(v&&v!==activeCal){ activeCal=v; try{ localStorage.setItem("gym.activeCal",v); }catch(e){} render(); } });
   root.child("templates").on("value",s=>{ templates=s.val()||{}; tLoaded=true; migratePlan(); render(); });
   root.child("sessions").on("value",s=>{ sessions=s.val()||{}; render(); });
   if(myUid) fdb().ref(`users/${myUid}/home/budget/cons`).on("value",s=>{ budCons=s.val()||null; if(view==="week"||view==="prog") render(); },()=>{});

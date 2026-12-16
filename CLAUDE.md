@@ -41,3 +41,4 @@ Seiten lokal mit `python3 -m http.server` ausliefern und mit Playwright (Chromiu
 - Wichtig: im Kontext `service_workers="block"` setzen und die Route als Regex `gstatic\.com/firebasejs/` angeben (ein Glob `**/gstatic.com/…` trifft `www.gstatic.com` nicht).
 
 
+- Mehrere Kalender (seit 16.12.2026): Titel oben im Plan = Name des aktiven Kalenders → Fenster „Kalender“ (`openCalSheet()`/`renderCalSheet()`): wechseln, umbenennen, löschen, „＋ Neuer Kalender“ (leer oder Kopie). Daten `spaces/<gym>/cals/<id>`={name,at,gone?}, Plan-Eintrag `workouts/<id>.cal` (fehlt = `main`, Standardname „Mein Plan“), aktiver Kalender `meta/activeCal` + `localStorage gym.activeCal`; `calOf(w)`, `calList()`, `onDate()` zeigt nur den aktiven Kalender. Pfeil neben dem Seitentitel ist im Eigenständig-Modus ausgeblendet.
