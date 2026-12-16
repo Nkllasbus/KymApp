@@ -827,6 +827,25 @@ body #dayModal{grid-template-columns:minmax(0,560px)!important}body #dayModal>#d
 .dy-card>.dy-opt2+.dy-opt2{border-top:.5px solid var(--sep,#d1d1d6)}
 .dy-ck{color:var(--tint);display:grid;width:18px;height:18px;font-style:normal}
 .dy-card>.dy-h+.dy-h,.dy-card>.dy-s+.dy-h,.dy-card>.dy-h+.dy-s{border-top:.5px solid var(--sep,#d1d1d6)}
+.wlist{background:var(--surface);border-radius:16px;overflow:hidden}
+.wl-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;padding:6px 10px 6px 6px;position:relative}
+.wl-row+.wl-row::before{content:"";position:absolute;top:0;left:62px;right:0;border-top:.5px solid var(--sep,#d1d1d6)}
+.wl-row.past{opacity:.55}
+.wl-d{text-align:center;line-height:1.1}.wl-d small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}.wl-d b{font-size:19px;font-weight:600}
+.wl-row.today .wl-d small{color:var(--tint)}.wl-row.today .wl-d b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);color:#fff;font-size:17px}
+.wl-c{display:flex;flex-direction:column;gap:4px;position:relative}
+.wl-ev{display:flex;align-items:center;gap:9px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:6px 10px;border-radius:10px;
+  background:color-mix(in srgb,var(--tc) 12%,var(--surface));border-left:4px solid var(--tc)}
+.wl-ev.is-done{opacity:.75}.wl-e{font-size:18px;flex:none}.wl-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.wl-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl-t small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-mk{flex:none;font-weight:700}.wl-mk.ok{color:#3e9e60}.wl-mk.miss{color:#e5484d}
+.wl-rest{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;font:inherit;color:var(--muted);font-size:14px;padding:8px 4px;cursor:pointer}
+.wl-rest i{font-style:normal;color:var(--tint);font-weight:600;font-size:18px}
+.wl-add{position:absolute;right:-4px;top:50%;transform:translateY(-50%);display:none}
+.wl-open .pblock{margin:2px 0}
+.wl-row:has(.wl-open){grid-template-columns:minmax(0,1fr);padding:8px 10px}.wl-row:has(.wl-open) .wl-d{display:flex;gap:6px;align-items:baseline;text-align:left;padding-left:4px}.wl-row:has(.wl-open) .wl-d b{font-size:17px}
+.wgrid.two{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.wgrid.two>.wcol{grid-column:span 3}.wgrid.two>.wcol:nth-child(n+5){grid-column:span 4}
+.wgrid.two .wb b{font-size:13px}.wgrid.two .wb small{font-size:12px}
 @keyframes mPeek{from{transform:translateX(-110%) rotate(-12deg)}to{transform:none}}
 .m-say{display:flex;align-items:flex-end;gap:10px}
 .m-bub{position:relative;margin:0 0 24px;background:var(--surface,#fff);border-radius:16px;padding:10px 13px;font-size:.92rem;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:220px}
@@ -2001,7 +2020,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-213142";
+  const APP_VERSION="2026-12-16-214132";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3536,7 +3555,7 @@ function renderWeek(){
     const sn=streakOf(workouts,sessions,myUid), st=tierOf(sn);
   if(sn>0) html=`<div class="streak-card${st?" "+st.cls:""}"><span class="sc-emo">${st?"🔥".repeat(Math.min(3,st.flames)):"💪"}</span><span class="pb-txt"><b>${sn} ${sn===1?"Workout":"Workouts"} in Folge</b><small>${st?st.txt:`Noch ${3-sn} bis zur Streak. Schaff deine geplanten Workouts!`}</small></span></div>`+html;
   html=invitesHtml()+html;
-  html+=weekGrid(dates,todayIso,occ);
+  html+=calView==="list"?weekList(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"',calView==="two"?'class="wgrid two"':'class="wgrid"');
   if(weekOff===0&&!activeSession()) html+=runCardHome();
   html+=deloadHtml()+muscleHtml(occ)+trainingHtml(todayIso)+historyHtml();
   // was gerade eingetippt wird, bleibt beim Neuzeichnen erhalten
@@ -3558,6 +3577,21 @@ function weekGrid(dates,todayIso,occ){
     return `<div class="wcol${di===todayIso?" today":""}${past?" past":""}" id="day-${i}"><div class="wch"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></div>
       <div class="wcb">${blocks}<button type="button" class="wadd" data-new-on="${di}" aria-label="Training am ${DAYS[i]} planen">${occ[i].length?"+":`<span>Ruhe</span>+`}</button></div></div>`; }).join("");
   return `<div class="wgrid">${cols}</div>${det?`<div class="plan">${det}</div>`:""}`;
+}
+/* ---------- Kalenderansicht: Liste (Standard), zwei Reihen oder kompakt (Einstellung „Kalenderansicht“) ---------- */
+const CAL_VIEWS=[["list","Liste"],["two","Zwei Reihen"],["grid","Kompakt"]];
+let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){}
+function weekList(dates,todayIso,occ){
+  return `<div class="wlist">${dates.map((d,i)=>{ const di=iso(d), past=di<todayIso, lg=log[di]||{};
+    const ev=occ[i].map(([wid,w])=>{ const key=`${di}|${wid}`, open=openKey===key, ty=typeOf(w)||{col:"#888",emo:"🏋️"}, t=timeOfW(w), ex=wEx(w);
+      const done=mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
+      const missed=!done&&di<todayIso&&di>=iso(new Date(w.at||0));
+      return open?`<div class="wl-open">${wBlock(wid,w,di,lg)}</div>`
+        :`<button type="button" class="wl-ev${done?" is-done":missed?" is-miss":""}" style="--tc:${ty.col}" data-open-w="${esc(key)}" aria-expanded="false">
+          <span class="wl-e" aria-hidden="true">${ty.emo}</span><span class="wl-t"><b>${esc(wTitle(w))}</b><small>${[t,durOfW(w)?DUR_TXT(durOfW(w)):"",ex.length?`${ex.length} ${ex.length===1?"Übung":"Übungen"}`:""].filter(Boolean).join(" · ")}</small></span>
+          ${done?`<span class="wl-mk ok">✓</span>`:missed?`<span class="wl-mk miss">✗</span>`:""}</button>`; }).join("");
+    return `<div class="wl-row${di===todayIso?" today":""}${past?" past":""}" id="day-${i}"><div class="wl-d"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></div>
+      <div class="wl-c">${ev||`<button type="button" class="wl-rest" data-new-on="${di}"><span>Ruhetag</span><i aria-label="Training planen">＋</i></button>`}${ev&&!occ[i].some(([wid])=>openKey===`${di}|${wid}`)?`<button type="button" class="wl-add" data-new-on="${di}" aria-label="Weiteres Training am ${DAYS[i]}">＋</button>`:""}</div></div>`; }).join("")}</div>`;
 }
 function dayRow(d,i,todayIso,list){
   const di=iso(d), lg=log[di]||{}, past=di<todayIso;
@@ -4676,6 +4710,8 @@ function migratePlan(){
 }
 
 // Schalter „Freunde dürfen meinen Gymplan sehen“ steht in den Einstellungen
+Auth.pageSettings.push({sec:"Anzeige",label:"Kalenderansicht",button:()=>"Ändern",note:()=>(CAL_VIEWS.find(v=>v[0]===calView)||CAL_VIEWS[0])[1]+(calView==="list"?" (Standard)":""),
+  action:()=>{ const i=CAL_VIEWS.findIndex(v=>v[0]===calView); calView=CAL_VIEWS[(i+1)%CAL_VIEWS.length][0]; try{ localStorage.setItem("gym.calView",calView); }catch(e){} render(); }});
 Auth.pageSettings.push({sec:"Gym",label:"Meine Angaben",button:()=>"Öffnen",note:()=>"",action:()=>{ const sc=document.querySelector(".auth-done"); if(sc) sc.click(); setView("me"); }});
 Auth.pageSettings.push({sec:"Freunde",label:"Plan für Freunde sichtbar",get:()=>shareOn,disabled:()=>!root||!myUid,
   note:()=>"",
