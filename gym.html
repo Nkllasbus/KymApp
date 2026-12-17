@@ -2347,7 +2347,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-233558";
+  const APP_VERSION="2026-12-17-233735";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -4263,7 +4263,7 @@ function deloadHtml(){
 }
 document.addEventListener("click",e=>{ if(!e.target.closest("#deloadOff")) return; try{ localStorage.setItem("gym.deloadOff",iso(monday(0))); }catch(err){} render(); });
 function muscleSets(occ){
-  const n={}; occ.forEach(list=>list.forEach(([,w])=>wEx(w).forEach(x=>{ if(x.group==="cardio") return; const k=+x.sets||3; n[x.group]=(n[x.group]||0)+k; secOf(x).forEach(g=>n[g]=(n[g]||0)+k/2); })));
+  const n={}; occ.forEach(list=>list.forEach(([,w])=>{ const tp=tplOf(w)||{}; if(tp.akt||tp.team||tp.game) return; wEx(w).forEach(x=>{ if(x.group==="cardio") return; const k=+x.sets||3; n[x.group]=(n[x.group]||0)+k; secOf(x).forEach(g=>n[g]=(n[g]||0)+k/2); }); }));
   Object.keys(n).forEach(g=>n[g]=Math.round(n[g]*2)/2); return n;
 }
 function muscleHtml(occ){
@@ -5628,6 +5628,8 @@ const kLegs=id=>!!(KM[id]&&KM[id][3]);
 const kName=id=>(KM[id]||[0,id])[1];
 const kCnt=F=>({30:4,45:5,60:6,90:7})[F.dur]||5;
 const kMain=P=>P.tage.flat().filter(e=>!e.akt).length;
+// Wochenumfang: höchstens so viele Sätze pro Muskelgruppe (das Mannschaftstraining belastet zusätzlich)
+const kCap=F=>F.niv==="Fortgeschritten"&&F.alt==="ab 18"?14:10;
 // Feste Regeln (Verletzungsschutz) prüft der Code. Wünsche wie „offene Tage zuerst“ sind nur Empfehlungen (Feld tipp).
 // Prüfung: liefert Verstöße. fix=true streicht betroffene Einheiten und Übungen.
 function kCheck(P,F,fix){
@@ -5649,6 +5651,11 @@ function kCheck(P,F,fix){
   }
   if(fix)P.tage[i]=P.tage[i].filter(e=>e.uebungen.length>=2);
  });
+ const cap=kCap(F),vol={},over={};
+ P.tage.forEach(t=>t.forEach(e=>{if(e.akt)return;const keep=[];e.uebungen.forEach(x=>{const g=(KM[x.id]||[])[2],s=Math.max(1,parseInt(x.s)||3),lim=g==="Bauch"?Math.min(10,cap):cap;
+  if(g&&(vol[g]||0)+s>lim){over[g]=lim;if(!fix)keep.push(x)}else{if(g)vol[g]=(vol[g]||0)+s;keep.push(x)}});if(fix)e.uebungen=keep}));
+ Object.entries(over).forEach(([g,l])=>bad.push(`${g}: höchstens ${l} Sätze pro Woche (zu viel Umfang).`));
+ if(fix)P.tage=P.tage.map(t=>t.filter(e=>e.akt||e.uebungen.length>=2));
  let n=kMain(P);const drop=i=>{P.tage[i]=P.tage[i].filter(e=>e.akt);n--};
  if(n>F.n){bad.push(`Höchstens ${F.n} normale Einheiten pro Woche.`);if(fix)for(let i=6;i>=0&&n>F.n;i--)if(P.tage[i].some(e=>!e.akt)&&F.fest[i]==="Training")drop(i);if(fix)for(let i=6;i>=0&&n>F.n;i--)if(P.tage[i].some(e=>!e.akt))drop(i)}
  if(!P.tage.some((t,i)=>!t.length&&!["Training","Spiel"].includes(F.fest[i]))&&F.fest.filter(v=>!["Training","Spiel"].includes(v)).length>1)bad.push("Mindestens ein Tag pro Woche muss ganz frei sein.");
@@ -5711,6 +5718,7 @@ FESTE REGELN (Verletzungsschutz, nie brechen)
 - Beinlastige Übungen (B) in normalen Einheiten nicht an den zwei Tagen vor dem ${S.sp}, nicht am Tag nach dem ${S.sp} und nie an zwei Tagen hintereinander (auch So und Mo).
 - ${F.n} normale Einheiten pro Woche (weniger nur, wenn die festen Regeln es verlangen), höchstens eine normale Einheit pro Tag.
 - ${F.akt==="ja"?`Aktivierung: an jedem Tag mit ${S.tr} zusätzlich eine kurze Einheit davor mit "akt": true (Name z. B. "Aktivierung", 3 bis 5 Übungen nur aus: ${KAKT.filter(x=>kPool(F).includes(x)).join(", ")}; je 2 lockere Sätze). Sie zählt nicht zu den normalen Einheiten.`:`Keine Aktivierungen: bei allen Einheiten "akt": false.`}
+- Wochenumfang: pro Muskelgruppe (Spalte Muskelgruppe) zusammen höchstens ${kCap(F)} Sätze pro Woche, Bauch höchstens ${Math.min(10,kCap(F))}. Das ${S.tr} belastet zusätzlich. Lieber kürzere Einheiten als zu viele Sätze; Muskelgruppen über die Woche verteilen statt mehrfach Oberkörper.
 - Bei Schmerzen oder Verletzung: keine Diagnose, betroffene Stelle nicht belasten, in "hinweis" zu Pause und ärztlicher Abklärung raten.
 
 WÜNSCHE UND EMPFEHLUNGEN
@@ -5902,7 +5910,7 @@ async function pzAsk(sp,F){
     const o=await r.json().catch(()=>null); if(r.ok&&o&&o.plan){ const p=o.plan; P=kNorm(Array.isArray(p.tage)&&p.tage.every(Array.isArray)?{...p,tage:p.tage.map((t,i)=>({tag:KD[i],einheiten:t}))}:p); ai=true; } else why=(o&&o.error)||("Fehler "+r.status); }
   catch(e){ why=e&&e.name==="AbortError"?"Zeitüberschreitung":"Helfer nicht erreichbar"; }
   if(P){ kCheck(P,F,true); if(!P.tage.flat().length){ P=null; ai=false; why="Plan leer"; } }
-  if(!P) P=kLocal(sp,F);
+  if(!P){ P=kLocal(sp,F); kCheck(P,F,true); }
   return {P,ai,why};
 }
 // Uhrzeiten der Einheiten: Aktivierung kurz vor dem Mannschaftstraining, Gym an Trainingstagen mit Abstand (≥5 Std. davor) oder direkt danach, sonst Lieblingszeit
@@ -5935,7 +5943,7 @@ async function pzMake(){
   const r0=await pzAsk(sp,F), vars=[];
   for(const [pi,p] of pats.entries()){ if(pzW!==W) break; const F2={...F,fest:pzVarFest(F.fest,p.days),n:nFor(p.days)};
     if(pi<3){ phase=`Woche mit ${S.sp} am ${p.days.map(i=>KDN[i]).join(" + ")} …`; const e=$("#pzSay"); if(e) e.textContent=phase; const r=await pzAsk(sp,F2); vars.push({days:p.days,weeks:p.weeks,plan:r.P,ai:r.ai}); }
-    else vars.push({days:p.days,weeks:p.weeks,plan:kLocal(sp,F2),ai:false}); }   // seltene Wochenarten ohne KI (kostenlos)
+    else { const lp=kLocal(sp,F2); kCheck(lp,F2,true); vars.push({days:p.days,weeks:p.weeks,plan:lp,ai:false}); } }   // seltene Wochenarten ohne KI (kostenlos)
   const wait=Math.max(0,1800-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait)); clearInterval(tick); clearInterval(btick);
   if(pzW!==W) return;
   const bb=$("#pzBar"); if(bb){ bb.classList.add("done"); const say=$("#pzSay"); if(say) say.textContent="Fertig!"; pzHap(); await new Promise(r=>setTimeout(r,1100)); }
