@@ -827,7 +827,7 @@ body #dayModal{grid-template-columns:minmax(0,560px)!important}body #dayModal>#d
 .dy-card>.dy-opt2+.dy-opt2{border-top:.5px solid var(--sep,#d1d1d6)}
 .dy-ck{color:var(--tint);display:grid;width:18px;height:18px;font-style:normal}
 .dy-card>.dy-h+.dy-h,.dy-card>.dy-s+.dy-h,.dy-card>.dy-h+.dy-s{border-top:.5px solid var(--sep,#d1d1d6)}
-.wlist{background:var(--surface);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100dvh - var(--tab-total,96px) - 178px - env(safe-area-inset-top,0px))}
+.wlist{background:var(--surface);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:var(--cal-h,calc(100dvh - var(--tab-total,96px) - 178px - env(safe-area-inset-top,0px)))}
 .wlist>.wl-row{flex:1 0 auto}
 .wl-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;padding:6px 12px 6px 8px;position:relative}
 .wl-row+.wl-row::before{content:"";position:absolute;top:0;left:74px;right:0;border-top:.5px solid var(--sep,#d1d1d6)}
@@ -848,7 +848,7 @@ body #dayModal{grid-template-columns:minmax(0,560px)!important}body #dayModal>#d
 .wl-add{position:absolute;right:-4px;top:50%;transform:translateY(-50%);display:none}
 .wl-open .pblock{margin:2px 0}
 .wl-row:has(.wl-open){grid-template-columns:minmax(0,1fr);padding:8px 10px}.wl-row:has(.wl-open) .wl-d{display:flex;gap:6px;align-items:baseline;text-align:left;padding-left:4px}.wl-row:has(.wl-open) .wl-d b{font-size:17px}
-.wgrid:not(.two){min-height:calc(100dvh - var(--tab-total,96px) - 178px - env(safe-area-inset-top,0px))}
+.wgrid:not(.two){min-height:var(--cal-h,calc(100dvh - var(--tab-total,96px) - 178px - env(safe-area-inset-top,0px)))}
 .wgrid:not(.two)>.wcol{min-height:0}
 .wgrid.two{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.wgrid.two>.wcol{grid-column:span 3}.wgrid.two>.wcol:nth-child(n+5){grid-column:span 4}
 .wgrid.two .wb b{font-size:13px}.wgrid.two .wb small{font-size:12px}
@@ -1078,6 +1078,9 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .pz-rmok{flex:none;border:0;border-radius:10px;background:#c25b5b;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0;max-width:0;opacity:0;overflow:hidden;cursor:pointer;transition:max-width .25s,padding .25s,opacity .2s}
 .pz-hr.rm .pz-rmok{max-width:90px;padding:9px 12px;opacity:1}
 .pz-hr.gone{transform:translateX(-30px);opacity:0;max-height:0;padding-block:0;margin:0}
+.cal-grip{display:flex;justify-content:center;align-items:center;height:26px;margin:-4px 0 6px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.cal-grip i{width:40px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .2s,background-color .2s}
+.cal-grip.on i{width:56px;background:var(--tint)}
 /* Kalenderdesign C: Wochenleiste + großer Tag */
 .ws{margin:4px 0 10px}
 .ws-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--surface);border-radius:18px;padding:8px 6px}
@@ -2262,7 +2265,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-001227";
+  const APP_VERSION="2026-12-17-002157";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3847,6 +3850,18 @@ const durOfW=w=>w&&+w.dur>0?+w.dur:60;
 const endTime=(t,m)=>{ const [h,mi]=t.split(":").map(Number), x=h*60+mi+m; return `${String(Math.floor(x/60)%24).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`; };
 let openKey=null;
 let wcWeek=null;
+// Kalenderhöhe selbst ziehen (Griff unter dem Kalender); gespeichert je Ansicht in localStorage gym.calH, Doppeltippen = zurücksetzen
+let calH={}; try{ calH=JSON.parse(localStorage.getItem("gym.calH")||"{}")||{}; }catch(e){}
+const calEl=()=>document.querySelector("#list :is(.wlist,.wgrid:not(.two),.wt-body)");
+function calHApply(){ const l=$("#list"); if(!l) return; const h=calH[calView]; if(h) l.style.setProperty("--cal-h",h+"px"); else l.style.removeProperty("--cal-h"); }
+(()=>{ let d=null;
+  document.addEventListener("pointerdown",e=>{ const g=e.target.closest("[data-calgrip]"), el=g&&calEl(); if(!el) return; e.preventDefault();
+    d={y:e.clientY,h:el.getBoundingClientRect().height,id:e.pointerId,g}; g.classList.add("on"); try{ g.setPointerCapture(e.pointerId); }catch(err){} if(window.OursHaptic) OursHaptic(); });
+  document.addEventListener("pointermove",e=>{ if(!d||e.pointerId!==d.id) return; const h=Math.round(Math.max(170,Math.min(1600,d.h+e.clientY-d.y))); calH[calView]=h; $("#list").style.setProperty("--cal-h",h+"px"); });
+  const end=e=>{ if(!d||e.pointerId!==d.id) return; d.g.classList.remove("on"); d=null; try{ localStorage.setItem("gym.calH",JSON.stringify(calH)); }catch(err){} };
+  document.addEventListener("pointerup",end); document.addEventListener("pointercancel",end);
+  document.addEventListener("dblclick",e=>{ if(!e.target.closest("[data-calgrip]")) return; delete calH[calView]; try{ localStorage.setItem("gym.calH",JSON.stringify(calH)); }catch(err){} calHApply(); if(window.OursHaptic) OursHaptic(); });
+})();
 function renderWeek(){
   const mon=monday(weekOff), todayIso=iso(new Date()), dates=DAYS.map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
   const sun=dates[6], label=weekOff===0?"Diese Woche":weekOff===1?"Nächste Woche":weekOff===-1?"Letzte Woche":`KW ${kw(mon)}`;
@@ -3861,11 +3876,12 @@ function renderWeek(){
   if(sn>0) html=`<div class="streak-card${st?" "+st.cls:""}"><span class="sc-emo">${st?"🔥".repeat(Math.min(3,st.flames)):"💪"}</span><span class="pb-txt"><b>${sn} ${sn===1?"Workout":"Workouts"} in Folge</b><small>${st?st.txt:`Noch ${3-sn} bis zur Streak. Schaff deine geplanten Workouts!`}</small></span></div>`+html;
   html=invitesHtml()+html;
   html+=calView==="list"?weekList(dates,todayIso,occ):calView==="strip"?weekStrip(dates,todayIso,occ):calView==="cards"?weekCards(dates,todayIso,occ):calView==="time"?weekTime(dates,todayIso,occ):calView==="grid"?weekGrid(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"','class="wgrid two"');
+  if(["list","grid","time"].includes(calView)) html+=`<div class="cal-grip" data-calgrip role="separator" aria-label="Kalenderhöhe ziehen"><i></i></div>`;
   if(weekOff===0&&!activeSession()) html+=runCardHome();
   html+=deloadHtml()+muscleHtml(occ)+trainingHtml(todayIso)+historyHtml();
   // was gerade eingetippt wird, bleibt beim Neuzeichnen erhalten
   const act=document.activeElement, keep=act&&act.id&&$("#list").contains(act)&&act.matches("input")?act:null, wcs=$("#wcScroll"), wcx=wcs?wcs.scrollLeft:null;
-  $("#list").innerHTML=html;
+  $("#list").innerHTML=html; calHApply();
   { const sc=$("#wcScroll"); if(sc){ if(wcx!=null&&wcWeek===weekOff) sc.scrollLeft=wcx; else { const t=sc.querySelector(".wc-card.today"); sc.scrollLeft=t?t.offsetLeft-sc.offsetLeft-4:0; } wcWeek=weekOff; } }
   if(keep){ const n=document.getElementById(keep.id); if(n){ n.replaceWith(keep); keep.focus(); } }
   runTimer();
@@ -3974,7 +3990,7 @@ function weekTime(dates,todayIso,occ){
       return `<button type="button" class="wt-ev${open?" open":""}${done?" is-done":""}" style="--tc:${ty.col};top:${top};height:${ht};min-height:22px" data-open-w="${esc(key)}" aria-label="${esc(wTitle(w))} ${DAYS[i]}${t?" "+t:""}"><b>${esc(wTitle(w))}</b>${t?`<small>${t}</small>`:""}</button>`; }).join("");
     const nl=di===todayIso&&nowM>=h0*60&&nowM<=h1*60?`<i class="wt-now" style="top:${P(nowM)}"></i>`:"";
     return `<div class="wt-col${di===todayIso?" today":""}" data-new-on="${di}">${ev}${nl}</div>`; }).join("");
-  return `<div class="wt"><div class="wt-head"><span></span>${head}</div><div class="wt-body" style="--n:${N};height:max(${N*36}px,calc(100dvh - var(--tab-total,96px) - 250px - env(safe-area-inset-top,0px)))"><div class="wt-hrs">${hours}</div><div class="wt-grid">${cols}</div></div></div>${det?`<div class="plan">${det}</div>`:""}`;
+  return `<div class="wt"><div class="wt-head"><span></span>${head}</div><div class="wt-body" style="--n:${N};height:max(${N*16}px,var(--cal-h,max(${N*36}px,calc(100dvh - var(--tab-total,96px) - 250px - env(safe-area-inset-top,0px)))))"><div class="wt-hrs">${hours}</div><div class="wt-grid">${cols}</div></div></div>${det?`<div class="plan">${det}</div>`:""}`;
 }
 // D: große Tageskarten zum Wischen (zwei sichtbar), darunter Details und Wochen-Zusammenfassung
 function weekCards(dates,todayIso,occ){
