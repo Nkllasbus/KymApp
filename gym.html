@@ -848,6 +848,8 @@ body #dayModal{grid-template-columns:minmax(0,560px)!important}body #dayModal>#d
 .wl-add{position:absolute;right:-4px;top:50%;transform:translateY(-50%);display:none}
 .wl-open .pblock{margin:2px 0}
 .wl-row:has(.wl-open){grid-template-columns:minmax(0,1fr);padding:8px 10px}.wl-row:has(.wl-open) .wl-d{display:flex;gap:6px;align-items:baseline;text-align:left;padding-left:4px}.wl-row:has(.wl-open) .wl-d b{font-size:17px}
+.wgrid:not(.two){min-height:calc(100dvh - var(--tab-total,96px) - 178px - env(safe-area-inset-top,0px))}
+.wgrid:not(.two)>.wcol{min-height:0}
 .wgrid.two{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.wgrid.two>.wcol{grid-column:span 3}.wgrid.two>.wcol:nth-child(n+5){grid-column:span 4}
 .wgrid.two .wb b{font-size:13px}.wgrid.two .wb small{font-size:12px}
 .cal-ttl{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);cursor:pointer;max-width:100%}
@@ -1113,12 +1115,13 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .wt-body{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);margin-top:6px}
 .wt-hrs{position:relative}.wt-hrs span{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 .wt-hrs span:first-child{transform:none}
-.wt-grid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 9%,transparent) 0 .5px,transparent .5px var(--hh))}
+.wt-grid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 9%,transparent) 0 .5px,transparent .5px) 0 0/100% calc(100% / var(--n))}
 .wt-col{position:relative;border-left:.5px solid color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer}
 .wt-col.today{background:color-mix(in srgb,var(--tint) 5%,transparent)}
 .wt-ev{position:absolute;left:1.5px;right:1.5px;border:0;border-radius:6px;background:color-mix(in srgb,var(--tc) 22%,var(--surface));border-left:2.5px solid var(--tc);padding:2px 3px;text-align:left;font:inherit;color:var(--ink);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;z-index:1}
 .wt-ev b{font-size:10px;line-height:1.2;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
 .wt-ev small{font-size:9.5px;color:var(--muted);margin-top:auto}
+.wt-ev:not([style*="%"]) small{display:none}
 .wt-ev.open{box-shadow:0 0 0 1.5px var(--tc)}.wt-ev.is-done{opacity:.6}
 .wt-now{position:absolute;left:-2px;right:0;height:2px;background:#c25b5b;z-index:2}.wt-now::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#c25b5b}
 .cdp.q{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -2259,7 +2262,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-000917";
+  const APP_VERSION="2026-12-17-001227";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3960,18 +3963,18 @@ function weekTime(dates,todayIso,occ){
   occ.forEach(l=>l.forEach(([,w])=>{ const t=timeOfW(w); if(!t) return; lo=Math.min(lo,mins(t)); hi=Math.max(hi,mins(t)+durOfW(w)); }));
   if(hi<0){ lo=16*60; hi=20*60; }
   let h0=Math.max(0,Math.floor(lo/60)-1), h1=Math.min(24,Math.ceil(hi/60)+1); while(h1-h0<6){ if(h0>0) h0--; if(h1-h0<6&&h1<24) h1++; }
-  const H=(h1-h0)*HH, now=new Date(), nowM=now.getHours()*60+now.getMinutes();
+  const N=h1-h0, P=m=>((m-h0*60)/(N*60)*100).toFixed(3)+"%", now=new Date(), nowM=now.getHours()*60+now.getMinutes();
   const head=dates.map((d,i)=>{ const di=iso(d); return `<span class="wt-dh${di===todayIso?" today":""}"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></span>`; }).join("");
-  const hours=Array.from({length:h1-h0},(_,k)=>`<span style="top:${k*HH}px">${String(h0+k).padStart(2,"0")}:00</span>`).join("");
+  const hours=Array.from({length:N},(_,k)=>`<span style="top:${(k/N*100).toFixed(3)}%">${String(h0+k).padStart(2,"0")}:00</span>`).join("");
   const cols=dates.map((d,i)=>{ const di=iso(d), lg=log[di]||{}, noTime=[];
     const ev=occ[i].map(([wid,w])=>{ const t=timeOfW(w), key=`${di}|${wid}`, open=openKey===key, ty=typeOf(w)||{col:"#888",emo:"🏋️"};
       const done=mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
       if(open) det=`<p class="wdet-h">${DAYS[i]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>`+wBlock(wid,w,di,lg);
-      const nt=t?0:noTime.push(1)-1, top=t?(mins(t)-h0*60)/60*HH:2+nt*26, ht=Math.max(22,durOfW(w)/60*HH-2);
-      return `<button type="button" class="wt-ev${open?" open":""}${done?" is-done":""}" style="--tc:${ty.col};top:${top}px;height:${t?ht:24}px" data-open-w="${esc(key)}" aria-label="${esc(wTitle(w))} ${DAYS[i]}${t?" "+t:""}"><b>${esc(wTitle(w))}</b>${ht>40&&t?`<small>${t}</small>`:""}</button>`; }).join("");
-    const nl=di===todayIso&&nowM>=h0*60&&nowM<=h1*60?`<i class="wt-now" style="top:${(nowM-h0*60)/60*HH}px"></i>`:"";
+      const nt=t?0:noTime.push(1)-1, top=t?P(mins(t)):(2+nt*26)+"px", ht=t?`calc(${(durOfW(w)/(N*60)*100).toFixed(3)}% - 2px)`:"24px";
+      return `<button type="button" class="wt-ev${open?" open":""}${done?" is-done":""}" style="--tc:${ty.col};top:${top};height:${ht};min-height:22px" data-open-w="${esc(key)}" aria-label="${esc(wTitle(w))} ${DAYS[i]}${t?" "+t:""}"><b>${esc(wTitle(w))}</b>${t?`<small>${t}</small>`:""}</button>`; }).join("");
+    const nl=di===todayIso&&nowM>=h0*60&&nowM<=h1*60?`<i class="wt-now" style="top:${P(nowM)}"></i>`:"";
     return `<div class="wt-col${di===todayIso?" today":""}" data-new-on="${di}">${ev}${nl}</div>`; }).join("");
-  return `<div class="wt"><div class="wt-head"><span></span>${head}</div><div class="wt-body" style="height:${H}px"><div class="wt-hrs">${hours}</div><div class="wt-grid" style="--hh:${HH}px">${cols}</div></div></div>${det?`<div class="plan">${det}</div>`:""}`;
+  return `<div class="wt"><div class="wt-head"><span></span>${head}</div><div class="wt-body" style="--n:${N};height:max(${N*36}px,calc(100dvh - var(--tab-total,96px) - 250px - env(safe-area-inset-top,0px)))"><div class="wt-hrs">${hours}</div><div class="wt-grid">${cols}</div></div></div>${det?`<div class="plan">${det}</div>`:""}`;
 }
 // D: große Tageskarten zum Wischen (zwei sichtbar), darunter Details und Wochen-Zusammenfassung
 function weekCards(dates,todayIso,occ){
