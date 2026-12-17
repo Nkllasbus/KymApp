@@ -1061,6 +1061,11 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 @keyframes pzCk{to{transform:scale(1)}}
 @keyframes pzGlow{from{box-shadow:0 0 0 0 rgba(106,165,124,.45)}to{box-shadow:0 0 0 16px rgba(106,165,124,0)}}
 .pz-u.akt{border-left-color:#c9a46a}
+.pz-vseg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px 0 2px;padding:2px}
+.pz-vseg::-webkit-scrollbar{display:none}
+.pz-vseg button{flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;cursor:pointer;transition:background-color .2s,color .2s}
+.pz-vseg button[aria-pressed="true"]{background:var(--tint);color:#fff}
+.pz-games{margin:8px 0 0!important;font-size:14px!important;color:var(--muted)!important;background:var(--surface);border-radius:14px;padding:10px 12px}
 .pz-tipp{background:color-mix(in srgb,var(--tint) 9%,var(--surface));border-radius:16px;padding:12px 14px;margin:8px 0 4px;display:grid;gap:4px;animation:pzUp .4s .1s both}
 .pz-tipp b{font-size:14px;color:var(--ink)}.pz-tipp p{margin:0;font-size:15px;color:var(--ink);line-height:1.35}
 .pz-tipp button{justify-self:start;margin-top:6px;border:0;border-radius:999px;background:var(--tint);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:8px 14px;cursor:pointer;transition:transform .15s}
@@ -2265,7 +2270,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-002157";
+  const APP_VERSION="2026-12-17-003017";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -5618,7 +5623,10 @@ let pzPlans={}, pzRef=null, pzW=null, pzDel=null, pzEdit=false, pzRm=null;
 const pzHap=()=>{ if(window.OursHaptic) OursHaptic(); };
 // Firebase speichert leere Listen nicht und macht aus Listen mit Lücken Objekte – beim Lesen wieder herstellen
 const pzArr=x=>Array.isArray(x)?x.filter(v=>v!=null):x&&typeof x==="object"?Object.keys(x).sort((a,b)=>a-b).map(k=>x[k]).filter(v=>v!=null):[];
-const pzFix=d=>{ if(!d||!d.plan) return d; const t=d.plan.tage||{}; d.plan.tage=KD.map((_,i)=>pzArr(t[i]).map(e=>({...e,uebungen:pzArr(e&&e.uebungen)})).filter(e=>e.uebungen.length));
+const pzFixPlan=p=>{ if(!p) return p; const t=p.tage||{}; p.tage=KD.map((_,i)=>pzArr(t[i]).map(e=>({...e,uebungen:pzArr(e&&e.uebungen)})).filter(e=>e.uebungen.length)); return p; };
+const pzFix=d=>{ if(d&&d.vars) d.vars=pzArr(d.vars).map(v=>({...v,days:pzArr(v.days),weeks:pzArr(v.weeks),plan:pzFixPlan(v.plan)})).filter(v=>v.plan&&v.days.length);
+  if(d&&d.form&&d.form.games) d.form.games=pzArr(d.form.games);
+  if(!d||!d.plan) return d; const t=d.plan.tage||{}; d.plan.tage=KD.map((_,i)=>pzArr(t[i]).map(e=>({...e,uebungen:pzArr(e&&e.uebungen)})).filter(e=>e.uebungen.length));
   if(d.form){ const f=d.form.fest||{}; d.form.fest=KD.map((_,i)=>f[i]||""); } return d; };
 // Pläne: users/<uid>/plans/<id> = {sport, form, plan, ai, at, kept, cal, applied}; nicht behaltene = Entwurf (nur der neueste bleibt)
 const pzList=()=>Object.entries(pzPlans).filter(([,p])=>p&&p.plan&&KSP[p.sport]).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
@@ -5653,7 +5661,7 @@ function pzSteps(sp){ const S=KSP[sp]; return [
   {k:"txt",t:"Noch etwas, das wichtig ist?",text:1}]; }
 function pzOpen(sp,showId){
   const P0=showId&&pzPlans[showId], last=P0||(pzList().find(([,p])=>p.sport===sp)||[])[1], old=last&&last.form?JSON.parse(JSON.stringify(last.form)):null;
-  pzW={sp,id:P0?showId:null,i:P0?"res":0,dir:"",f:old||{ziel:"",niv:"",alt:"",fest:["","","","","","",""],n:0,dur:"",ort:"",txt:""},plan:P0?P0.plan:null,ai:P0?!!P0.ai:false,saved:!!P0,target:"new"}; pzDel=null;
+  pzW={sp,id:P0?showId:null,i:P0?"res":0,dir:"",vars:P0&&P0.vars?P0.vars:[],vi:-1,f:old||{ziel:"",niv:"",alt:"",fest:["","","","","","",""],n:0,dur:"",ort:"",txt:""},plan:P0?P0.plan:null,ai:P0?!!P0.ai:false,saved:!!P0,target:"new"}; pzDel=null;
   if(!Array.isArray(pzW.f.fest)) pzW.f.fest=["","","","","","",""];
   let el=$("#pzWiz"); if(el) el.remove();
   document.body.insertAdjacentHTML("beforeend",`<div id="pzWiz" class="pz-wiz" role="dialog" aria-modal="true" aria-label="Planer" style="--c:${(PZ_SPORTS.find(x=>x[0]===sp)||[])[1]}">
@@ -5668,9 +5676,11 @@ function pzDraw(){
   document.querySelector("#pzWiz .pz-prog i").style.width=(typeof W.i==="number"?(W.i+1)/(steps.length+1)*100:100)+"%";
   body.scrollTop=0;
   if(W.i==="make"){ body.innerHTML=`<div class="pz-make"><div class="pz-orb"><span>${emo}</span></div><b>Claude plant deine Woche</b><div class="pz-bar" id="pzBar"><i></i><span class="pz-barck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><small id="pzSay">Termine prüfen …</small></div>`; foot.innerHTML=""; return; }
-  if(W.i==="res"){ const P=W.plan, dur=+W.f.dur||60, fest=W.f.fest||[];
+  if(W.i==="res"){ const V=W.vars||[], CV=W.vi>=0&&V[W.vi]?V[W.vi]:null, P=CV?CV.plan:W.plan, dur=+W.f.dur||60, fest=CV?pzVarFest(W.f.fest||[],CV.days):(W.f.fest||[]);
+    const mainD=(W.f.fest||[]).map((v,i)=>v==="Spiel"?KD[i]:"").filter(Boolean).join("+");
     let h=`<div class="${cls} pz-res">
-      ${W.ai?"":`<span class="pz-noai">Ohne KI erstellt${W.why?" · "+esc(W.why):""}</span>`}<h1>${esc(P.titel)}</h1>${P.begruendung?`<p>${esc(P.begruendung)}</p>`:""}${P.hinweis?`<p class="pz-warn">${esc(P.hinweis)}</p>`:""}${P.tipp?`<div class="pz-tipp"><b>💡 Tipp</b><p>${esc(P.tipp)}</p><button type="button" data-pztipp>Tipp übernehmen</button></div>`:""}<div class="pz-week">`;
+      ${W.ai?"":`<span class="pz-noai">Ohne KI erstellt${W.why?" · "+esc(W.why):""}</span>`}<h1>${esc(P.titel)}</h1>${P.begruendung?`<p>${esc(P.begruendung)}</p>`:""}${P.hinweis?`<p class="pz-warn">${esc(P.hinweis)}</p>`:""}${V.length?`<div class="pz-vseg" role="group"><button type="button" data-pzvi="-1" aria-pressed="${!CV}">Spiel ${mainD||"–"}</button>${V.map((v,i)=>`<button type="button" data-pzvi="${i}" aria-pressed="${W.vi===i}">Spiel ${v.days.map(d=>KD[d]).join("+")} · ${v.weeks.length}×</button>`).join("")}</div>`:""}
+      ${(W.f.games||[]).length?`<p class="pz-games">📅 ${W.f.games.length} Spiele kommen am echten Datum in den Kalender.${V.length?" Wochen mit anderem Spieltag bekommen ihren eigenen Plan.":""}</p>`:""}${P.tipp?`<div class="pz-tipp"><b>💡 Tipp</b><p>${esc(P.tipp)}</p><button type="button" data-pztipp>Tipp übernehmen</button></div>`:""}<div class="pz-week">`;
     KD.forEach((d,i)=>{ const u=(P.tage[i]||[]), v=fest[i]; let c="";
       if(v==="Training") c+=`<div class="pz-chip">${emo} ${esc(S.tr)}</div>`; else if(v==="Spiel") c+=`<div class="pz-chip game">🏆 ${esc(S.sp)}</div>`; else if(v==="Frei") c+=`<div class="pz-chip off">Keine Zeit</div>`;
       u.forEach(e=>{ c+=`<details class="pz-u${e.akt?" akt":""}"><summary><span><b>${esc(e.name)}</b><small>${e.akt?"Vor dem Training · ":""}${e.uebungen.length} Übungen · ${e.akt?25:dur} Min.</small></span><i>›</i></summary><ol>${e.uebungen.map(x=>`<li>${esc(kName(x.id))}<small>${esc(x.s)} × ${esc(x.r)}</small></li>`).join("")}</ol></details>`; });
@@ -5710,12 +5720,12 @@ function pzReadIcs(txt){ const L=String(txt).replace(/\r?\n[ \t]/g,"").split(/\r
     if(k==="SUMMARY") e.g=un(v); else if(k==="STATUS"&&/CANCELLED/i.test(v)) e.x=1;
     else if(k==="DTSTART"){ const m=v.match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z?))?/); if(m){ if(m[6]){ const d=new Date(Date.UTC(m[1],m[2]-1,m[3],m[4],m[5])); e.d=iso(d); e.t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); } else { e.d=`${m[1]}-${m[2]}-${m[3]}`; e.t=m[4]?m[4]+":"+m[5]:""; } } } } }
   const today=iso(new Date()); return out.filter(x=>x.d>=today).sort((a,b)=>a.d<b.d?-1:1).slice(0,60).map(x=>({d:x.d,t:x.t||"",g:String(x.g||"Spiel").slice(0,60)})); }
-const pzGamesTxt=G=>{ if(!G||!G.length) return "Keine künftigen Spiele in der Datei."; const c=[0,0,0,0,0,0,0]; G.forEach(x=>c[dowOf(x.d)]++); const top=c.indexOf(Math.max(...c));
-  return `${G.length} ${G.length===1?"Spiel":"Spiele"} geladen · meist ${KDN[top]}`; };
+const pzGamesTxt=G=>{ if(!G||!G.length) return "Keine künftigen Spiele in der Datei."; const c=[0,0,0,0,0,0,0]; G.forEach(x=>c[dowOf(x.d)]++); const top=c.indexOf(Math.max(...c)), more=c.map((n,i)=>n&&i!==top?KD[i]:"").filter(Boolean);
+  return `${G.length} ${G.length===1?"Spiel":"Spiele"} geladen · meist ${KDN[top]}${more.length?` · auch ${more.join(", ")}`:""}`; };
 document.addEventListener("change",e=>{ if(e.target.id!=="pzIcs"||!pzW) return; const f=e.target.files&&e.target.files[0]; if(!f) return;
   f.text().then(txt=>{ if(!pzW) return; const G=pzReadIcs(txt), info=$("#pzIcsInfo"); pzW.f.games=G;
     if(G.length){ const c=[0,0,0,0,0,0,0]; G.forEach(x=>c[dowOf(x.d)]++); const mx=Math.max(...c);
-      c.forEach((n,i)=>{ if(n>=Math.max(1,mx*.3)) pzW.f.fest[i]="Spiel"; else if(pzW.f.fest[i]==="Spiel") pzW.f.fest[i]=""; }); pzHap(); pzDaysUpd(); }
+      const top=c.indexOf(mx); pzW.f.fest=pzW.f.fest.map((v,i)=>i===top?"Spiel":v==="Spiel"?"":v); pzHap(); pzDaysUpd(); }
     if(info) info.textContent=pzGamesTxt(G); e.target.value=""; }); });
 // Trainingstage aus einer Datei: erst selbst lesen (kostenlos), nur bei Bild/PDF/unklarem Text kurz Claude fragen (ca. 1–3 Cent, große Dateien werden abgelehnt)
 const PZ_WD=[/\b(montags?|mo)\b/i,/\b(dienstags?|di)\b/i,/\b(mittwochs?|mi)\b/i,/\b(donnerstags?|do)\b/i,/\b(freitags?|fr)\b/i,/\b(samstags?|sa)\b/i,/\b(sonntags?|so)\b/i];
@@ -5751,50 +5761,75 @@ document.addEventListener("change",e=>{ if(e.target.id!=="pzTrf"||!pzW) return; 
 function pzGo(d){ if(!pzW) return; const n=pzSteps(pzW.sp).length; if(typeof pzW.i!=="number") return;
   const st=pzSteps(pzW.sp); let j=pzW.i+d; while(j>=0&&j<n&&st[j].cond&&!st[j].cond(pzW.f)) j+=d;
   if(j<0){ pzClose(); return; } if(j>=n){ pzMake(); return; } pzW.i=j; pzW.dir=d<0?"l":""; pzHap(); pzDraw(); }
-function pzForm(){ const f=pzW.f; return {niv:f.niv||"Einsteiger",alt:f.alt||"ab 18",ziel:f.ziel||"fit",fest:f.fest.slice(0,7),n:+f.n||2,dur:+f.dur||60,ort:f.ort||"gym",txt:String(f.txt||"").slice(0,600),akt:f.akt==="ja"&&f.fest.includes("Training")?"ja":"nein",tipp:pzW.tippReq||""}; }
-async function pzMake(){
-  const t=$("#pzTxt"); if(t) pzW.f.txt=t.value.trim();
-  const W=pzW, F=pzForm(), sp=W.sp; W.i="make"; W.dir=""; pzHap(); pzDraw();
-  const says=["Termine prüfen …","Übungen auswählen …","Woche verteilen …","Regeln prüfen …"]; let si=0;
-  const tick=setInterval(()=>{ const e=$("#pzSay"); if(e){ si=(si+1)%says.length; e.textContent=says[si]; e.style.animation="none"; void e.offsetWidth; e.style.animation=""; } },1600);
-  const t0=Date.now(); let P=null, ai=false, why="";
-  // Ladebalken: nähert sich langsam 92 % (Claude braucht meist 10–25 Sek.), springt am Ende auf 100 %
-  const bar=()=>$("#pzBar i"); let pct=0; const btick=setInterval(()=>{ const sec=(Date.now()-t0)/1000; pct=92*(1-Math.exp(-sec/9)); const b=bar(); if(b) b.style.width=pct.toFixed(1)+"%"; },200);
+function pzForm(){ const f=pzW.f; return {niv:f.niv||"Einsteiger",alt:f.alt||"ab 18",ziel:f.ziel||"fit",fest:f.fest.slice(0,7),n:+f.n||2,dur:+f.dur||60,ort:f.ort||"gym",txt:String(f.txt||"").slice(0,600),akt:f.akt==="ja"&&f.fest.includes("Training")?"ja":"nein",tipp:pzW.tippReq||"",...(Array.isArray(f.games)&&f.games.length?{games:f.games.slice(0,60)}:{})}; }
+// Spielwochen aus dem Spielplan: Spiele nach Woche (Montag als Tageszahl) gruppieren → Muster der Spieltage
+const pzIsoN=n=>{ const d=new Date(Date.UTC(1970,0,1)); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+function pzWeeks(G){ const m={}; (G||[]).forEach(g=>{ if(!g||!/^\d{4}-\d\d-\d\d$/.test(g.d)||g.d<iso(new Date())) return; const mon=dayNum(g.d)-dowOf(g.d); (m[mon]=m[mon]||new Set()).add(dowOf(g.d)); });
+  const pat={}; Object.entries(m).forEach(([mon,set])=>{ const key=[...set].sort().join(","); (pat[key]=pat[key]||[]).push(+mon); });
+  return Object.entries(pat).map(([key,weeks])=>({days:key.split(",").map(Number),weeks:weeks.sort((a,b)=>a-b)})).sort((a,b)=>b.weeks.length-a.weeks.length); }
+const pzVarFest=(fest,days)=>fest.map((v,i)=>days.includes(i)?"Spiel":v==="Spiel"?"":v);
+// Ein Plan vom Helfer (Claude), sonst Ersatzplan
+async function pzAsk(sp,F){
+  let P=null, ai=false, why="";
   try{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),90000);
-    const r=await fetch(PZ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"gym-plan",sport:sp,form:F}),signal:ctl.signal}); clearTimeout(to);
+    const r=await fetch(PZ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"gym-plan",sport:sp,form:{...F,games:undefined}}),signal:ctl.signal}); clearTimeout(to);
     const o=await r.json().catch(()=>null); if(r.ok&&o&&o.plan){ const p=o.plan; P=kNorm(Array.isArray(p.tage)&&p.tage.every(Array.isArray)?{...p,tage:p.tage.map((t,i)=>({tag:KD[i],einheiten:t}))}:p); ai=true; } else why=(o&&o.error)||("Fehler "+r.status); }
   catch(e){ why=e&&e.name==="AbortError"?"Zeitüberschreitung":"Helfer nicht erreichbar"; }
   if(P){ kCheck(P,F,true); if(!P.tage.flat().length){ P=null; ai=false; why="Plan leer"; } }
   if(!P) P=kLocal(sp,F);
+  return {P,ai,why};
+}
+async function pzMake(){
+  const t=$("#pzTxt"); if(t) pzW.f.txt=t.value.trim();
+  const W=pzW, F=pzForm(), sp=W.sp, S=KSP[sp]; W.i="make"; W.dir=""; pzHap(); pzDraw();
+  // Wochen mit anderem Spieltag bekommen einen eigenen Plan (höchstens 3 weitere)
+  const main=F.fest.map((v,i)=>v==="Spiel"?i:-1).filter(i=>i>=0).join(","), pats=pzWeeks(F.games).filter(p=>p.days.join(",")!==main).slice(0,3);
+  const says=["Termine prüfen …","Übungen auswählen …","Woche verteilen …","Regeln prüfen …"]; let si=0, phase="";
+  const tick=setInterval(()=>{ const e=$("#pzSay"); if(e){ si=(si+1)%says.length; e.textContent=phase||says[si]; e.style.animation="none"; void e.offsetWidth; e.style.animation=""; } },1600);
+  const t0=Date.now(), tau=9*(1+pats.length);
+  // Ladebalken: nähert sich langsam 92 % (Claude braucht meist 10–25 Sek. pro Plan), springt am Ende auf 100 %
+  const bar=()=>$("#pzBar i"); const btick=setInterval(()=>{ const sec=(Date.now()-t0)/1000, b=bar(); if(b) b.style.width=(92*(1-Math.exp(-sec/tau))).toFixed(1)+"%"; },200);
+  const r0=await pzAsk(sp,F), vars=[];
+  for(const p of pats){ if(pzW!==W) break; phase=`Woche mit ${S.sp} am ${p.days.map(i=>KDN[i]).join(" + ")} …`; const e=$("#pzSay"); if(e) e.textContent=phase;
+    const F2={...F,fest:pzVarFest(F.fest,p.days)}, r=await pzAsk(sp,F2); vars.push({days:p.days,weeks:p.weeks,plan:r.P,ai:r.ai}); }
   const wait=Math.max(0,1800-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait)); clearInterval(tick); clearInterval(btick);
   if(pzW!==W) return;
   const bb=$("#pzBar"); if(bb){ bb.classList.add("done"); const say=$("#pzSay"); if(say) say.textContent="Fertig!"; pzHap(); await new Promise(r=>setTimeout(r,1100)); }
   if(pzW!==W) return; W.tippReq="";
-  const id=uid()+"z", rec={sport:sp,form:F,plan:P,ai,at:Date.now(),kept:false}, upd={["plans/"+id]:rec};
+  const id=uid()+"z", rec={sport:sp,form:F,plan:r0.P,ai:r0.ai,at:Date.now(),kept:false,...(vars.length?{vars}:{})}, upd={["plans/"+id]:rec};
   pzList().forEach(([k,p])=>{ if(!p.kept&&!p.applied){ upd["plans/"+k]=null; delete pzPlans[k]; } }); pzPlans[id]=rec;   // alten Entwurf ersetzen
-  W.plan=P; W.ai=ai; W.why=why; W.saved=false; W.id=id; W.i="res"; pzHap(); pzDraw();
+  W.plan=r0.P; W.ai=r0.ai; W.why=r0.why; W.vars=vars; W.vi=-1; W.saved=false; W.id=id; W.i="res"; pzHap(); pzDraw();
   if(myUid) fdb().ref(`users/${myUid}`).update(upd).catch(()=>{});
 }
 function pzApply(){
-  const W=pzW; if(!W||!W.plan||!root) return; const F=pzForm(), upd={}, byImg={}, now=Date.now();
+  const W=pzW; if(!W||!W.plan||!root) return; const F=pzForm(), upd={}, byImg={}, now=Date.now(), S=KSP[W.sp];
   exList().forEach(x=>{ if(x.img&&!byImg[x.img]) byImg[x.img]=x.id; });
   let cal=activeCal;
-  if(W.target==="new"){ cal=uid()+"c"; const c={name:KSP[W.sp].n,at:now}; cals[cal]=c; upd["cals/"+cal]=c; }
-  let k=0;
-  W.plan.tage.forEach((t,i)=>t.forEach(e=>{ k++;
-    const ex=e.uebungen.map(x=>{ if(byImg[x.id]) return byImg[x.id]; const c=catByImg(x.id); if(!c) return null; const nid=uid()+"p"+k;
+  if(W.target==="new"){ cal=uid()+"c"; const c={name:S.n,at:now}; cals[cal]=c; upd["cals/"+cal]=c; }
+  let k=0, n=0; const put=(w)=>{ k++; const wid=uid()+"w"+k; if(cal!=="main") w.cal=cal; w.at=now+k; workouts[wid]=w; upd["workouts/"+wid]=w; return w; };
+  const tplFromUnit=e=>{ const ex=e.uebungen.map(x=>{ if(byImg[x.id]) return byImg[x.id]; const c=catByImg(x.id); if(!c) return null; const nid=uid()+"p"+(k++);
       const d={name:c.n,img:c.img,group:c.g,sets:parseInt(x.s)||(c.s?+c.s:3),reps:x.r||c.r||null,kg:null,at:now}; exercises[nid]=d; upd["exercises/"+nid]=d; byImg[x.id]=nid; return nid; }).filter(Boolean);
-    if(!ex.length) return;
-    const tid=uid()+"t"+k, tp={title:e.name,ex,sport:W.sp,at:now+k}; templates[tid]=tp; upd["templates/"+tid]=tp;
-    const wid=uid()+"w"+k, w={tpl:tid,time:"18:00",dur:e.akt?25:F.dur,rep:{type:"weekly",days:[i]},at:now+k}; if(cal!=="main") w.cal=cal; workouts[wid]=w; upd["workouts/"+wid]=w; }));
-  // Mannschaftstrainings (Tage „Training“) ebenfalls in den Plan, als Sport-Termin ohne Gym-Übungen
+    if(!ex.length) return null; const tid=uid()+"t"+(k++), tp={title:e.name,ex,sport:W.sp,at:now+k,...(e.akt?{akt:true}:{})}; templates[tid]=tp; upd["templates/"+tid]=tp; return tid; };
+  const vars=W.vars||[], varWeeks=vars.flatMap(v=>v.weeks);
+  // Hauptplan: jede Woche – außer in Wochen mit anderem Spieltag (dort gilt der eigene Plan)
+  W.plan.tage.forEach((t,i)=>t.forEach(e=>{ const tid=tplFromUnit(e); if(!tid) return; n++;
+    const skip={}; varWeeks.forEach(mon=>{ skip[pzIsoN(mon+i)]=true; });
+    put({tpl:tid,time:"18:00",dur:e.akt?25:F.dur,rep:{type:"weekly",days:[i]},...(varWeeks.length?{skip}:{})}); }));
+  // Pläne für Wochen mit anderem Spieltag: Einheiten als einzelne Termine in genau diesen Wochen
+  vars.forEach(v=>{ const fest=pzVarFest(F.fest,v.days); v.plan.tage.forEach((t,i)=>t.forEach(e=>{ const tid=tplFromUnit(e); if(!tid) return;
+    v.weeks.forEach(mon=>{ const d=pzIsoN(mon+i); if(d<iso(new Date())) return; n++; put({tpl:tid,time:"18:00",dur:e.akt?25:F.dur,rep:{type:"once",date:d}}); }); })); });
+  // Mannschaftstrainings jede Woche (nicht an einem Spieltag)
+  const G=(F.games||[]).filter(g=>g&&/^\d{4}-\d\d-\d\d$/.test(g.d)&&g.d>=iso(new Date())), gDays={}; G.forEach(g=>gDays[g.d]=true);
   const trD=F.fest.map((v,i)=>v==="Training"?i:-1).filter(i=>i>=0);
-  if(trD.length){ const tid=uid()+"tm", tp={title:KSP[W.sp].tr,ex:[],sport:W.sp,team:true,at:now}; templates[tid]=tp; upd["templates/"+tid]=tp;
-    trD.forEach(i=>{ k++; const wid=uid()+"m"+i, w={tpl:tid,time:"19:00",dur:90,rep:{type:"weekly",days:[i]},at:now+k}; if(cal!=="main") w.cal=cal; workouts[wid]=w; upd["workouts/"+wid]=w; }); }
+  if(trD.length){ const tid=uid()+"tm", tp={title:S.tr,ex:[],sport:W.sp,team:true,at:now}; templates[tid]=tp; upd["templates/"+tid]=tp;
+    trD.forEach(i=>{ n++; const sk={}; Object.keys(gDays).forEach(d=>{ if(dowOf(d)===i) sk[d]=true; }); put({tpl:tid,time:"19:00",dur:90,rep:{type:"weekly",days:[i]},...(Object.keys(sk).length?{skip:sk}:{})}); }); }
+  // Spiele am echten Datum
+  G.forEach((g,gi)=>{ n++; const tid=uid()+"sp"+gi, tp={title:(g.g||S.sp).slice(0,60),ex:[],sport:W.sp,team:true,game:true,at:now}; templates[tid]=tp; upd["templates/"+tid]=tp;
+    put({tpl:tid,time:g.t||"15:00",dur:120,rep:{type:"once",date:g.d}}); });
   root.update(upd).catch(showErr);
   if(myUid&&W.id){ Object.assign(pzPlans[W.id]||{}, {cal,applied:now,kept:true}); fdb().ref(`users/${myUid}/plans/${W.id}`).update({cal,applied:now,kept:true}).catch(()=>{}); }
   pzClose(); setActiveCal(cal); setView("week");
-  $("#status").textContent=`${k} ${k===1?"Training":"Trainings"} im Kalender „${calName(cal)}“.`; setTimeout(()=>{ $("#status").textContent=""; },5000);
+  $("#status").textContent=`Plan im Kalender „${calName(cal)}“.`; setTimeout(()=>{ $("#status").textContent=""; },5000);
 }
 document.addEventListener("click",e=>{
   const t=e.target; let b;
@@ -5815,6 +5850,7 @@ document.addEventListener("click",e=>{
   if(t.closest("[data-pzmake]")){ pzMake(); return; }
   if(t.closest("[data-pztipp]")){ const p=pzW.plan; if(!p||!p.tipp) return; pzW.tippReq=p.tipp; pzW.saved=false; pzW.id=null; pzHap(); pzMake(); return; }
   if(b=t.closest("[data-pztarget]")){ pzW.target=b.dataset.pztarget; pzHap(); document.querySelectorAll("#pzWiz [data-pztarget]").forEach(x=>x.setAttribute("aria-pressed",x===b)); return; }
+  if(b=t.closest("[data-pzvi]")){ pzW.vi=+b.dataset.pzvi; pzHap(); const y=$("#pzBody").scrollTop; pzW.dir="none"; pzDraw(); $("#pzBody").scrollTop=y; return; }
   if(t.closest("[data-pzapply]")){ pzHap(); pzApply(); return; }
   if(t.closest("[data-pzagain]")){ pzW.i=0; pzW.dir="l"; pzW.saved=false; pzW.id=null; pzDraw(); return; }
   if(t.closest("[data-pzopencal]")){ const c=pzW.id&&pzPlans[pzW.id]&&pzPlans[pzW.id].cal; pzClose(); if(c) setActiveCal(c); setView("week"); return; }
