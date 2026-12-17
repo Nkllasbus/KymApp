@@ -1105,6 +1105,25 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .wc-add{margin-top:auto;align-self:flex-start;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--tint);font-size:18px;cursor:pointer}
 .wc-sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:18px;padding:12px 6px;margin:4px 0 12px;text-align:center}
 .wc-sum b{display:block;font-size:22px;color:var(--ink)}.wc-sum small{font-size:12px;color:var(--muted)}
+/* Kalenderdesign E: Zeitraster */
+.wt{background:var(--surface);border-radius:18px;padding:6px 6px 10px 0;margin:4px 0 10px;overflow:hidden}
+.wt-head{display:grid;grid-template-columns:40px repeat(7,minmax(0,1fr));position:sticky;top:0;background:var(--surface);z-index:2;padding-bottom:4px;border-bottom:.5px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.wt-dh{display:grid;justify-items:center;gap:1px}.wt-dh small{font-size:11px;font-weight:600;color:var(--muted)}.wt-dh b{font-size:16px;color:var(--ink);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.wt-dh.today small{color:var(--tint)}.wt-dh.today b{background:var(--tint);color:#fff}
+.wt-body{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);margin-top:6px}
+.wt-hrs{position:relative}.wt-hrs span{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wt-hrs span:first-child{transform:none}
+.wt-grid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 9%,transparent) 0 .5px,transparent .5px var(--hh))}
+.wt-col{position:relative;border-left:.5px solid color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer}
+.wt-col.today{background:color-mix(in srgb,var(--tint) 5%,transparent)}
+.wt-ev{position:absolute;left:1.5px;right:1.5px;border:0;border-radius:6px;background:color-mix(in srgb,var(--tc) 22%,var(--surface));border-left:2.5px solid var(--tc);padding:2px 3px;text-align:left;font:inherit;color:var(--ink);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;z-index:1}
+.wt-ev b{font-size:10.5px;line-height:1.2;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
+.wt-ev small{font-size:9.5px;color:var(--muted);margin-top:auto}
+.wt-ev.open{box-shadow:0 0 0 1.5px var(--tc)}.wt-ev.is-done{opacity:.6}
+.wt-now{position:absolute;left:-2px;right:0;height:2px;background:#c25b5b;z-index:2}.wt-now::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#c25b5b}
+.cdp.z .zh{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:5px}.cdp.z .zh b{height:9px;border-radius:3px;background:color-mix(in srgb,var(--ink,#000) 10%,transparent)}
+.cdp.z .zb{position:relative;flex:1;border-radius:6px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink,#000) 8%,transparent) 0 1px,transparent 1px 14px)}
+.cdp.z .zb em{position:absolute;width:calc(100%/7 - 2px);border-radius:3px;background:var(--tint)}
 /* Vorschauen im Kalenderdesign-Fenster */
 .cdp{display:flex;flex-direction:column;gap:5px;height:100%}
 .cdp i{display:block;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink,#000) 12%,transparent)}
@@ -2237,7 +2256,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-000039";
+  const APP_VERSION="2026-12-17-000711";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3835,7 +3854,7 @@ function renderWeek(){
     const sn=streakOf(workouts,sessions,myUid), st=tierOf(sn);
   if(sn>0) html=`<div class="streak-card${st?" "+st.cls:""}"><span class="sc-emo">${st?"🔥".repeat(Math.min(3,st.flames)):"💪"}</span><span class="pb-txt"><b>${sn} ${sn===1?"Workout":"Workouts"} in Folge</b><small>${st?st.txt:`Noch ${3-sn} bis zur Streak. Schaff deine geplanten Workouts!`}</small></span></div>`+html;
   html=invitesHtml()+html;
-  html+=calView==="list"?weekList(dates,todayIso,occ):calView==="strip"?weekStrip(dates,todayIso,occ):calView==="cards"?weekCards(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"','class="wgrid two"');
+  html+=calView==="list"?weekList(dates,todayIso,occ):calView==="strip"?weekStrip(dates,todayIso,occ):calView==="cards"?weekCards(dates,todayIso,occ):calView==="time"?weekTime(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"','class="wgrid two"');
   if(weekOff===0&&!activeSession()) html+=runCardHome();
   html+=deloadHtml()+muscleHtml(occ)+trainingHtml(todayIso)+historyHtml();
   // was gerade eingetippt wird, bleibt beim Neuzeichnen erhalten
@@ -3910,7 +3929,7 @@ function calSave(){
 }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-calsheet]")) openCalSheet(); });
 /* ---------- Kalenderansicht: Liste (Standard), zwei Reihen oder kompakt (Einstellung „Kalenderansicht“) ---------- */
-const CAL_VIEWS=[["list","Tagesliste"],["two","Zwei Reihen"],["strip","Wochenleiste"],["cards","Karussell"]];
+const CAL_VIEWS=[["list","Tagesliste"],["two","Zwei Reihen"],["strip","Wochenleiste"],["cards","Karussell"],["time","Zeitraster"]];
 let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){} if(!CAL_VIEWS.some(v=>v[0]===calView)) calView=calView==="grid"?"strip":"list";
 let stripSel=null;   // gewählter Tag in der Wochenleiste
 // Einstellungen → Anzeige → Kalenderdesign: minimalistische Vorschau der vier Ansichten
@@ -3920,6 +3939,7 @@ Auth.calDesign={get:()=>calView, set:v=>{ calView=v; stripSel=null; try{ localSt
     {id:"list",name:"Tagesliste",prev:cdP("l",[1,0,1,0,1,0,0].map((x,i)=>`<span class="r${i===2?" t":""}"><b></b>${x?cdBar(70,"var(--tint)"):cdBar(40)}</span>`).join(""))},
     {id:"two",name:"Zwei Reihen",prev:cdP("g",[1,0,1,0,1,0,0,0].map((x,i)=>`<span class="c${i===7?" e":""}"><b></b>${x?cdBar(80,"var(--tint)"):""}</span>`).join(""))},
     {id:"strip",name:"Wochenleiste",prev:cdP("s",`<span class="w">${[0,1,0,1,0,0,0].map((x,i)=>`<span class="${i===2?"on":""}">${x?"<em></em>":""}</span>`).join("")}</span><span class="big">${cdBar(85,"var(--tint)")}${cdBar(60)}${cdBar(70)}</span>`)},
+    {id:"time",name:"Zeitraster",prev:cdP("z",`<span class="zh">${"<b></b>".repeat(7)}</span><span class="zb">${[[0,30,25],[2,45,30],[4,20,22],[1,62,18],[3,62,18]].map(([d,t,h])=>`<em style="left:calc(${d}*(100%/7) + 1px);top:${t}%;height:${h}%"></em>`).join("")}</span>`)},
     {id:"cards",name:"Karussell",prev:cdP("k",`<span class="cs"><span class="cc">${cdBar(80,"var(--tint)")}${cdBar(50)}</span><span class="cc">${cdBar(70)}</span><span class="cc">${cdBar(60,"var(--tint)")}</span></span><span class="sum">${cdBar(90)}${cdBar(55)}</span>`)}]};
 // C: oben alle 7 Tage kompakt mit Punkten, darunter der gewählte Tag groß
 function weekStrip(dates,todayIso,occ){
@@ -3928,6 +3948,24 @@ function weekStrip(dates,todayIso,occ){
   const body=occ[si].length?occ[si].map(([wid,w])=>wBlock(wid,w,sel,lg)).join("")+`<button type="button" class="ws-add" data-new-on="${sel}">＋ Training planen</button>`
     :`<button type="button" class="ws-rest" data-new-on="${sel}"><span>Ruhetag</span><small>＋ Training planen</small></button>`;
   return `<div class="ws"><div class="ws-bar">${bar}</div><div class="ws-big"><p class="ws-h">${sel===todayIso?"Heute · ":""}${DAYS[si]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>${body}</div></div>`;
+}
+// E: Zeitraster wie die Wochenansicht im iPhone-Kalender – alle Tage nebeneinander, Uhrzeiten links, Trainings nach Uhrzeit und Dauer
+function weekTime(dates,todayIso,occ){
+  const HH=46, mins=t=>{ const [h,m]=t.split(":").map(Number); return h*60+m; };
+  let lo=7*60, hi=21*60, det="";
+  occ.forEach(l=>l.forEach(([,w])=>{ const t=timeOfW(w); if(!t) return; lo=Math.min(lo,mins(t)); hi=Math.max(hi,mins(t)+durOfW(w)); }));
+  const h0=Math.max(0,Math.floor(lo/60)-1), h1=Math.min(24,Math.ceil(hi/60)+1), H=(h1-h0)*HH, now=new Date(), nowM=now.getHours()*60+now.getMinutes();
+  const head=dates.map((d,i)=>{ const di=iso(d); return `<span class="wt-dh${di===todayIso?" today":""}"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></span>`; }).join("");
+  const hours=Array.from({length:h1-h0},(_,k)=>`<span style="top:${k*HH}px">${String(h0+k).padStart(2,"0")}:00</span>`).join("");
+  const cols=dates.map((d,i)=>{ const di=iso(d), lg=log[di]||{}, noTime=[];
+    const ev=occ[i].map(([wid,w])=>{ const t=timeOfW(w), key=`${di}|${wid}`, open=openKey===key, ty=typeOf(w)||{col:"#888",emo:"🏋️"};
+      const done=mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
+      if(open) det=`<p class="wdet-h">${DAYS[i]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>`+wBlock(wid,w,di,lg);
+      const nt=t?0:noTime.push(1)-1, top=t?(mins(t)-h0*60)/60*HH:2+nt*26, ht=Math.max(22,durOfW(w)/60*HH-2);
+      return `<button type="button" class="wt-ev${open?" open":""}${done?" is-done":""}" style="--tc:${ty.col};top:${top}px;height:${t?ht:24}px" data-open-w="${esc(key)}" aria-label="${esc(wTitle(w))} ${DAYS[i]}${t?" "+t:""}"><b>${esc(wTitle(w))}</b>${ht>40&&t?`<small>${t}</small>`:""}</button>`; }).join("");
+    const nl=di===todayIso&&nowM>=h0*60&&nowM<=h1*60?`<i class="wt-now" style="top:${(nowM-h0*60)/60*HH}px"></i>`:"";
+    return `<div class="wt-col${di===todayIso?" today":""}" data-new-on="${di}">${ev}${nl}</div>`; }).join("");
+  return `<div class="wt"><div class="wt-head"><span></span>${head}</div><div class="wt-body" style="height:${H}px"><div class="wt-hrs">${hours}</div><div class="wt-grid" style="--hh:${HH}px">${cols}</div></div></div>${det?`<div class="plan">${det}</div>`:""}`;
 }
 // D: große Tageskarten zum Wischen (zwei sichtbar), darunter Details und Wochen-Zusammenfassung
 function weekCards(dates,todayIso,occ){
