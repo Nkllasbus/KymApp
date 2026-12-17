@@ -1076,6 +1076,50 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .pz-rmok{flex:none;border:0;border-radius:10px;background:#c25b5b;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0;max-width:0;opacity:0;overflow:hidden;cursor:pointer;transition:max-width .25s,padding .25s,opacity .2s}
 .pz-hr.rm .pz-rmok{max-width:90px;padding:9px 12px;opacity:1}
 .pz-hr.gone{transform:translateX(-30px);opacity:0;max-height:0;padding-block:0;margin:0}
+/* Kalenderdesign C: Wochenleiste + großer Tag */
+.ws{margin:4px 0 10px}
+.ws-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--surface);border-radius:18px;padding:8px 6px}
+.ws-d{display:grid;justify-items:center;gap:2px;border:0;background:none;font:inherit;color:var(--ink);padding:6px 0;border-radius:12px;cursor:pointer;transition:background-color .2s,color .2s}
+.ws-d small{font-size:11px;color:var(--muted);font-weight:600}.ws-d b{font-size:18px}
+.ws-d.today b{color:var(--tint)}
+.ws-d.on{background:var(--tint);color:#fff}.ws-d.on small,.ws-d.on b{color:#fff}
+.ws-dots{display:flex;gap:3px;height:6px}.ws-dots i{width:6px;height:6px;border-radius:50%}
+.ws-d.on .ws-dots i{background:#fff!important}
+.ws-h{margin:16px 4px 8px;font-size:20px;font-weight:700;color:var(--ink)}
+.ws-big{animation:pzUp .3s both}
+.ws-rest{width:100%;display:grid;gap:4px;justify-items:center;padding:34px 12px;border:0;border-radius:18px;background:var(--surface);font:inherit;color:var(--muted);cursor:pointer}
+.ws-rest span{font-size:17px;font-weight:600;color:var(--ink)}.ws-rest small{color:var(--tint);font-size:15px}
+.ws-add{width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--surface);color:var(--tint);font:inherit;font-weight:600;padding:12px;cursor:pointer}
+/* Kalenderdesign D: Karussell */
+.wc-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wc-scroll::-webkit-scrollbar{display:none}
+.wc-card{flex:0 0 calc(50% - 5px);scroll-snap-align:start;min-height:210px;background:var(--surface);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.wc-card.today{background:color-mix(in srgb,var(--tint) 8%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tint) 35%,transparent)}
+.wc-h small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.wc-card.today .wc-h small{color:var(--tint)}
+.wc-h b{font-size:28px;color:var(--ink)}
+.wc-b{flex:1;display:flex;flex-direction:column;gap:6px}
+.wc-ev{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;text-align:left;border:0;border-left:3px solid var(--tc);border-radius:10px;background:color-mix(in srgb,var(--tc) 9%,var(--surface));padding:7px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.wc-ev span{grid-row:span 2;font-size:18px}.wc-ev b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc-ev small{font-size:12px;color:var(--muted)}
+.wc-ev.open{box-shadow:inset 0 0 0 1.5px var(--tc)}.wc-ev.is-done{opacity:.7}
+.wc-rest{color:var(--muted);font-size:14px;padding:8px 2px}
+.wc-add{margin-top:auto;align-self:flex-start;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--tint);font-size:18px;cursor:pointer}
+.wc-sum{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:18px;padding:12px 6px;margin:4px 0 12px;text-align:center}
+.wc-sum b{display:block;font-size:22px;color:var(--ink)}.wc-sum small{font-size:12px;color:var(--muted)}
+/* Vorschauen im Kalenderdesign-Fenster */
+.cdp{display:flex;flex-direction:column;gap:5px;height:100%}
+.cdp i{display:block;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink,#000) 12%,transparent)}
+.cdp.l .r{display:flex;align-items:center;gap:5px;flex:1;border-bottom:1px solid color-mix(in srgb,var(--ink,#000) 6%,transparent)}
+.cdp.l .r b{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink,#000) 10%,transparent);flex:none}.cdp.l .r.t b{background:var(--tint)}
+.cdp.g{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:4px}
+.cdp.g .c{background:color-mix(in srgb,var(--ink,#000) 4%,transparent);border-radius:6px;padding:4px 3px;display:flex;flex-direction:column;gap:4px}
+.cdp.g .c b{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink,#000) 12%,transparent)}.cdp.g .c.e{background:none}
+.cdp.s .w{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+.cdp.s .w span{height:22px;border-radius:6px;background:color-mix(in srgb,var(--ink,#000) 5%,transparent);display:grid;place-items:end center;padding-bottom:3px}
+.cdp.s .w span.on{background:var(--tint)}.cdp.s .w em{width:4px;height:4px;border-radius:50%;background:var(--tint)}.cdp.s .w span.on em{background:#fff}
+.cdp.s .big{flex:1;border-radius:8px;background:color-mix(in srgb,var(--ink,#000) 4%,transparent);padding:8px 6px;display:flex;flex-direction:column;gap:6px}
+.cdp.k .cs{display:flex;gap:4px;flex:1;overflow:hidden}
+.cdp.k .cc{flex:0 0 44%;border-radius:8px;background:color-mix(in srgb,var(--ink,#000) 5%,transparent);padding:6px 4px;display:flex;flex-direction:column;gap:4px}
+.cdp.k .sum{border-radius:8px;background:color-mix(in srgb,var(--ink,#000) 5%,transparent);padding:7px 6px;display:flex;flex-direction:column;gap:4px;margin-top:5px}
 @keyframes pzCover{from{transform:translateY(100%)}to{transform:none}}
 @keyframes pzCoverOut{to{transform:translateY(100%)}}
 @keyframes pzInR{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
@@ -1559,7 +1603,7 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
   window.OursHaptic=haptic;
   // Blätter von unten wie in iOS nach unten wegziehen (Einstellungen, Profil, Freunde und alle .modal-Fenster)
   (()=>{
-    const CARD='.auth-screen.dim>.auth-card,.modal:not([hidden])>*,.frx:not([hidden])>.frx-card';
+    const CARD='.auth-screen.dim:not(.page)>.auth-card,.modal:not([hidden])>*,.frx:not([hidden])>.frx-card';
     let d=null;
     const scroller=(el,card)=>{ for(let n=el;n&&n!==card.parentNode;n=n.parentNode){ if(n.nodeType!==1) continue; const cs=getComputedStyle(n);
       if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1) return n; if(n===card) break; } return null; };
@@ -1642,7 +1686,26 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 })();
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
-  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}`;
+  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}html.ours-sa .auth-screen.dim.page{background:var(--bg,#f2f2f7)!important;padding:0!important;place-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;animation:none!important}
+html.ours-sa .auth-screen.page>.auth-card{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--bg,#f2f2f7)!important;animation:none!important;padding-top:env(safe-area-inset-top,0px)}
+html.ours-sa .auth-screen.page>.auth-card::before{display:none!important}
+html.ours-sa .auth-screen.page.nav-in>.auth-card{animation:pgIn .34s cubic-bezier(.2,.9,.3,1) both!important}
+html.ours-sa .auth-screen.page.nav-back>.auth-card{animation:pgBack .34s cubic-bezier(.2,.9,.3,1) both!important}
+html.ours-sa .auth-screen.page.nav-out>.auth-card{animation:pgOut .26s ease-in both!important}
+@keyframes pgIn{from{transform:translateX(100%)}to{transform:none}}@keyframes pgBack{from{transform:translateX(-28%);opacity:.6}to{transform:none;opacity:1}}@keyframes pgOut{to{transform:translateX(100%)}}
+html.ours-sa .auth-screen.page .auth-head{display:block!important;background:var(--bg,#f2f2f7)!important;padding:6px 16px 4px!important}
+html.ours-sa .auth-screen.page .auth-head h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.02em;margin:6px 0 4px!important;text-align:left!important}
+html.ours-sa .auth-screen.page .auth-done,html.ours-sa .auth-screen.page #pfClose{display:none!important}
+html.ours-sa .pg-back{display:inline-flex;align-items:center;gap:0;margin-left:-8px;border:0;background:none;color:var(--tint,#5a5bb8);font:inherit;font-size:17px;padding:6px 4px;cursor:pointer}
+html.ours-sa .auth-screen.page .st-v{color:#8e8e93;font-size:15px;margin-left:auto;padding-right:4px;white-space:nowrap}
+html.ours-sa .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 2px}
+html.ours-sa .cd-opt{position:relative;display:grid;gap:8px;justify-items:center;border:0;background:none;font:inherit;color:var(--ink,#1c1c1e);cursor:pointer;padding:0}
+html.ours-sa .cd-prev{width:100%;aspect-ratio:3/4;border-radius:18px;background:var(--surface,#fff);border:2.5px solid transparent;box-sizing:border-box;padding:10px;display:block;overflow:hidden;transition:border-color .2s,transform .15s}
+html.ours-sa .cd-opt:active .cd-prev{transform:scale(.97)}
+html.ours-sa .cd-opt[aria-pressed="true"] .cd-prev{border-color:var(--tint,#5a5bb8)}
+html.ours-sa .cd-opt b{font-size:14px;font-weight:600}
+html.ours-sa .cd-ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--tint,#5a5bb8);display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+html.ours-sa .cd-opt[aria-pressed="true"] .cd-ck{transform:scale(1)}`;
   (document.head||document.documentElement).appendChild(st); })();
 /* ---------- Aussehen je Seite: Dunkelmodus und eigene Akzentfarbe ----------
    localStorage "ours.look.<seite>" = {dark, tint}; synchronisiert über users/<uid>/settings/look/<seite>. */
@@ -2174,7 +2237,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-234624";
+  const APP_VERSION="2026-12-17-000039";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -2302,10 +2365,12 @@ window.OursPush=(function(){
     /* ---------- Fenster (Anmelden und Pop-ups) ---------- */
     let screen=null;
     let bootT=null;
-    function show(title,sub,html,dim){ if(bootT){ clearTimeout(bootT); bootT=null; }
+    function show(title,sub,html,dim,dir){ if(bootT){ clearTimeout(bootT); bootT=null; }
       if(!screen){ screen=document.createElement("div"); screen.className="auth-screen"; document.body.appendChild(screen);
         screen.addEventListener("click",e=>{ if(e.target===screen && screen.classList.contains("dim")){ friendsOpen=false; frConfirm=null; fpUid=null; hide(); } }); }
       screen.classList.toggle("dim",!!dim);
+      // Eigenständige App: Profil und Einstellungen als ganze Seiten (wie iOS-Einstellungen), nicht als Blatt
+      const pg=!!dim&&!!window.OURS_STANDALONE; screen.classList.toggle("page",pg); screen.classList.remove("nav-in","nav-back"); if(pg){ void screen.offsetWidth; screen.classList.add(dir==="back"?"nav-back":"nav-in"); }
       screen.innerHTML=`<div class="auth-card" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="auth-head"><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div><div class="auth-body">${html}</div></div>`;
       screen.hidden=false; return screen;
     }
@@ -2409,7 +2474,59 @@ window.OursPush=(function(){
 
     /* ---------- Seitenprofil: Profil, Aussehen der Seite, Allgemein ---------- */
     const LOOK_COLORS=["#cf4b42","#d04d66","#e0703a","#d98e30","#d9b12a","#3e9e60","#25a199","#2fa7c7","#2f72c4","#5a5bb8","#9a60bd","#7d1426","#8a6d4e","#636366"];
+    // Zurück-Knopf oben links auf Seiten (Eigenständig-Modus)
+    function pageNav(fn,label){ const hd=screen.querySelector(".auth-head"); if(!hd||!screen.classList.contains("page")) return;
+      hd.insertAdjacentHTML("afterbegin",`<button type="button" class="pg-back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(label)}</button>`);
+      hd.querySelector(".pg-back").onclick=()=>{ if(window.OursHaptic) OursHaptic(); fn(); }; }
+    const pgClose=()=>{ if(!screen) return; screen.classList.remove("nav-in","nav-back"); screen.classList.add("nav-out"); setTimeout(()=>{ screen.classList.remove("nav-out"); hide(); },260); };
+    const saRow=(id,svg,c,t,v)=>`<button type="button" class="st-row" id="${id}"><span class="st-ic" style="background:${c}">${svg}</span><span class="st-t">${t}</span>${v?`<span class="st-v">${esc(v)}</span>`:""}<i class="chev">›</i></button>`;
+    const SA_IC={gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 12H20M17 12v3M20 12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      disp:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>',
+      cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3.5v4M15 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      body:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.6" fill="currentColor"/><path d="M6 10.5h12M12 10.5v5M9 21l3-5.5 3 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+    function saProfile(dir){
+      show("Profil","",`<div class="st-grp"><button type="button" class="st-row st-me" id="ppMe">${avatar(user.uid,profile.name||user.email,52)}<span class="st-t"><b>${esc(profile.name||"Ich")}</b><small>${esc(user.email)}</small></span><i class="chev">›</i></button></div>
+        <div class="st-grp">${saRow("ppSet",SA_IC.gear,"#8e8e93","Einstellungen")}</div>
+        <div class="st-grp"><button type="button" class="st-row st-out" id="ppOut">Abmelden</button></div>`,true,dir);
+      pageNav(pgClose,PAGE.label||"Zurück");
+      $a("#ppMe").onclick=()=>profileView(); $a("#ppSet").onclick=()=>saSettings(); $a("#ppOut").onclick=()=>auth.signOut();
+    }
+    function saSettings(dir){
+      const extra=(window.Auth.pageSettings||[]).filter(x=>x.button);
+      show("Einstellungen","",`<p class="auth-sec">Konto</p><div class="st-grp">${saRow("stPw",SA_IC.key,"#8e8e93","Passwort ändern")}</div>
+        <p class="auth-msg" id="authMsg" hidden></p>
+        <p class="auth-sec">App</p><div class="st-grp">${saRow("stDisp",SA_IC.disp,"#5a5bb8","Anzeigeeinstellungen")}${extra.map((x,i)=>saRow("stE"+i,SA_IC.body,"#4f8a74",esc(x.label))).join("")}</div>`,true,dir);
+      pageNav(()=>saProfile("back"),"Profil");
+      $a("#stDisp").onclick=()=>saDisplay();
+      extra.forEach((x,i)=>{ $a("#stE"+i).onclick=async()=>{ try{ await x.action(); }catch(e){} }; });
+      $a("#stPw").onclick=async()=>{ try{ await auth.sendPasswordResetEmail(user.email); msg(`Wir haben dir eine Mail an ${user.email} geschickt. Darüber legst du ein neues Passwort fest.`); }catch(err){ msg(errText(err),true); } };
+    }
+    function saDisplay(dir){
+      const lk=OursLook.get(), def=getComputedStyle(document.documentElement).getPropertyValue("--tint").trim(), tint=(lk.tint||"").toLowerCase(), own=tint&&!LOOK_COLORS.includes(tint), cd=window.Auth.calDesign;
+      const cur=cd?(cd.opts.find(o=>o.id===cd.get())||cd.opts[0]):null;
+      show("Anzeige","",`<div class="st-grp">
+          <label class="auth-sw" for="ppDark"><span class="st-ic" style="background:#48484a"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span><span>Dunkelmodus</span><input type="checkbox" id="ppDark" role="switch"${lk.dark?" checked":""}><i aria-hidden="true"></i></label>
+          <div class="pp-col"><span class="pp-lbl">Farbe</span>
+            <div class="pp-sw"><button type="button" class="pp-c pp-def" data-tint=""${!tint?' aria-pressed="true"':""} aria-label="Standard"><span style="background:${PAGE.color||def}"></span></button>
+            ${LOOK_COLORS.map(c=>`<button type="button" class="pp-c" data-tint="${c}"${tint===c?' aria-pressed="true"':""} aria-label="Farbe ${c}"><span style="background:${c}"></span></button>`).join("")}
+            <label class="pp-c pp-own"${own?' aria-pressed="true"':""} aria-label="Eigene Farbe"><span${own?` style="background:${tint}"`:""}></span><input type="color" id="ppOwn" value="${own?tint:"#ff2d55"}"></label></div></div></div>
+        ${cd?`<div class="st-grp">${saRow("stCal",SA_IC.cal,"#c25b5b","Kalenderdesign",cur&&cur.name)}</div>`:""}`,true,dir);
+      pageNav(()=>saSettings("back"),"Einstellungen");
+      $a("#ppDark").onchange=e=>OursLook.set({dark:e.target.checked});
+      const mark=t=>screen.querySelectorAll(".pp-c").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("pp-own")?String(!!t&&!LOOK_COLORS.includes(t)):String((b.dataset.tint||"")===(t||""))));
+      screen.querySelectorAll("button.pp-c").forEach(b=>b.onclick=()=>{ OursLook.set({tint:b.dataset.tint}); mark(b.dataset.tint); if(window.OursHaptic) OursHaptic(); });
+      const ow=$a("#ppOwn"); ow.oninput=ow.onchange=()=>{ const v=ow.value.toLowerCase(); OursLook.set({tint:v}); ow.previousElementSibling.style.background=v; mark(v); };
+      if(cd) $a("#stCal").onclick=()=>saCalDesign();
+    }
+    function saCalDesign(dir){
+      const cd=window.Auth.calDesign; if(!cd) return saDisplay("back"); const cur=cd.get();
+      show("Kalenderdesign","",`<div class="cd-grid">${cd.opts.map(o=>`<button type="button" class="cd-opt" data-cd="${esc(o.id)}" aria-pressed="${o.id===cur}"><span class="cd-prev">${o.prev}</span><b>${esc(o.name)}</b><i class="cd-ck"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("")}</div>`,true,dir);
+      pageNav(()=>saDisplay("back"),"Anzeige");
+      screen.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{ cd.set(b.dataset.cd); if(window.OursHaptic) OursHaptic(); screen.querySelectorAll("[data-cd]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
+    }
     function pageProfile(){
+      if(window.OURS_STANDALONE) return saProfile();
       const lk=OursLook.get(), PL=PAGE.label||"Diese Seite", def=getComputedStyle(document.documentElement).getPropertyValue("--tint").trim();
       const tint=(lk.tint||"").toLowerCase(), own=tint&&!LOOK_COLORS.includes(tint);
       const row=(id,svg,c,t)=>`<button type="button" class="st-row" id="${id}"><span class="st-ic" style="background:${c}">${svg}</span><span class="st-t">${t}</span><i class="chev">›</i></button>`;
@@ -2455,7 +2572,7 @@ window.OursPush=(function(){
         <button class="auth-link" type="button" id="pfClose" hidden>Abbrechen</button>
         <p class="fp-foot pf-note">Name, Bild und „Über mich“ sehen deine Freunde.</p>
         <div class="st-grp pf-prev"><button class="st-row" type="button" id="pfPreview"><span class="st-t"><b>So sehen dich deine Freunde</b></span><i class="chev">›</i></button></div>`,true);
-      $a("#pfClose").onclick=hide;
+      $a("#pfClose").onclick=hide; pageNav(()=>saProfile("back"),"Profil");
       { const hd=screen.querySelector(".auth-head"); if(hd&&!hd.querySelector(".auth-done")){ hd.insertAdjacentHTML("beforeend",'<button type="button" class="auth-done" id="pfDone">Fertig</button>'); hd.querySelector("#pfDone").onclick=hide; } }
       $a("#pfPreview").onclick=()=>friendProfile(user.uid,"profile");
       $a("#pfPick").onclick=()=>$a("#pfFile").click();
@@ -2496,6 +2613,7 @@ window.OursPush=(function(){
       screen.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent="Kopiert ✓"; }catch(e){ msg("Kopieren ging nicht. Halte den Link gedrückt.",true); } });
     }
     function settingsView(){
+      if(window.OURS_STANDALONE) return saSettings();
       const IC2={user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 12H20M17 12v3M20 12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         bell:'<svg viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -3703,6 +3821,7 @@ const timeOfW=w=>w&&/^\d{2}:\d{2}$/.test(w.time||"")?w.time:null;
 const durOfW=w=>w&&+w.dur>0?+w.dur:60;
 const endTime=(t,m)=>{ const [h,mi]=t.split(":").map(Number), x=h*60+mi+m; return `${String(Math.floor(x/60)%24).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`; };
 let openKey=null;
+let wcWeek=null;
 function renderWeek(){
   const mon=monday(weekOff), todayIso=iso(new Date()), dates=DAYS.map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
   const sun=dates[6], label=weekOff===0?"Diese Woche":weekOff===1?"Nächste Woche":weekOff===-1?"Letzte Woche":`KW ${kw(mon)}`;
@@ -3716,12 +3835,13 @@ function renderWeek(){
     const sn=streakOf(workouts,sessions,myUid), st=tierOf(sn);
   if(sn>0) html=`<div class="streak-card${st?" "+st.cls:""}"><span class="sc-emo">${st?"🔥".repeat(Math.min(3,st.flames)):"💪"}</span><span class="pb-txt"><b>${sn} ${sn===1?"Workout":"Workouts"} in Folge</b><small>${st?st.txt:`Noch ${3-sn} bis zur Streak. Schaff deine geplanten Workouts!`}</small></span></div>`+html;
   html=invitesHtml()+html;
-  html+=calView==="list"?weekList(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"',calView==="two"?'class="wgrid two"':'class="wgrid"');
+  html+=calView==="list"?weekList(dates,todayIso,occ):calView==="strip"?weekStrip(dates,todayIso,occ):calView==="cards"?weekCards(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"','class="wgrid two"');
   if(weekOff===0&&!activeSession()) html+=runCardHome();
   html+=deloadHtml()+muscleHtml(occ)+trainingHtml(todayIso)+historyHtml();
   // was gerade eingetippt wird, bleibt beim Neuzeichnen erhalten
-  const act=document.activeElement, keep=act&&act.id&&$("#list").contains(act)&&act.matches("input")?act:null;
+  const act=document.activeElement, keep=act&&act.id&&$("#list").contains(act)&&act.matches("input")?act:null, wcs=$("#wcScroll"), wcx=wcs?wcs.scrollLeft:null;
   $("#list").innerHTML=html;
+  { const sc=$("#wcScroll"); if(sc){ if(wcx!=null&&wcWeek===weekOff) sc.scrollLeft=wcx; else { const t=sc.querySelector(".wc-card.today"); sc.scrollLeft=t?t.offsetLeft-sc.offsetLeft-4:0; } wcWeek=weekOff; } }
   if(keep){ const n=document.getElementById(keep.id); if(n){ n.replaceWith(keep); keep.focus(); } }
   runTimer();
 }
@@ -3790,8 +3910,40 @@ function calSave(){
 }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-calsheet]")) openCalSheet(); });
 /* ---------- Kalenderansicht: Liste (Standard), zwei Reihen oder kompakt (Einstellung „Kalenderansicht“) ---------- */
-const CAL_VIEWS=[["list","Liste"],["two","Zwei Reihen"],["grid","Kompakt"]];
-let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){}
+const CAL_VIEWS=[["list","Tagesliste"],["two","Zwei Reihen"],["strip","Wochenleiste"],["cards","Karussell"]];
+let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){} if(!CAL_VIEWS.some(v=>v[0]===calView)) calView=calView==="grid"?"strip":"list";
+let stripSel=null;   // gewählter Tag in der Wochenleiste
+// Einstellungen → Anzeige → Kalenderdesign: minimalistische Vorschau der vier Ansichten
+const cdP=(cls,inner)=>`<span class="cdp ${cls}">${inner}</span>`, cdBar=(w,c)=>`<i style="width:${w}%;${c?`background:${c}`:""}"></i>`;
+Auth.calDesign={get:()=>calView, set:v=>{ calView=v; stripSel=null; try{ localStorage.setItem("gym.calView",v); }catch(e){} render(); },
+  opts:[
+    {id:"list",name:"Tagesliste",prev:cdP("l",[1,0,1,0,1,0,0].map((x,i)=>`<span class="r${i===2?" t":""}"><b></b>${x?cdBar(70,"var(--tint)"):cdBar(40)}</span>`).join(""))},
+    {id:"two",name:"Zwei Reihen",prev:cdP("g",[1,0,1,0,1,0,0,0].map((x,i)=>`<span class="c${i===7?" e":""}"><b></b>${x?cdBar(80,"var(--tint)"):""}</span>`).join(""))},
+    {id:"strip",name:"Wochenleiste",prev:cdP("s",`<span class="w">${[0,1,0,1,0,0,0].map((x,i)=>`<span class="${i===2?"on":""}">${x?"<em></em>":""}</span>`).join("")}</span><span class="big">${cdBar(85,"var(--tint)")}${cdBar(60)}${cdBar(70)}</span>`)},
+    {id:"cards",name:"Karussell",prev:cdP("k",`<span class="cs"><span class="cc">${cdBar(80,"var(--tint)")}${cdBar(50)}</span><span class="cc">${cdBar(70)}</span><span class="cc">${cdBar(60,"var(--tint)")}</span></span><span class="sum">${cdBar(90)}${cdBar(55)}</span>`)}]};
+// C: oben alle 7 Tage kompakt mit Punkten, darunter der gewählte Tag groß
+function weekStrip(dates,todayIso,occ){
+  const ids=dates.map(d=>iso(d)); let sel=stripSel&&ids.includes(stripSel)?stripSel:(ids.includes(todayIso)?todayIso:ids[0]); const si=ids.indexOf(sel), d=dates[si], lg=log[sel]||{};
+  const bar=dates.map((x,i)=>{ const di=ids[i]; return `<button type="button" class="ws-d${di===sel?" on":""}${di===todayIso?" today":""}" data-wsday="${di}"><small>${DSHORT[i]}</small><b>${x.getDate()}</b><span class="ws-dots">${occ[i].slice(0,3).map(([,w])=>`<i style="background:${(typeOf(w)||{col:"#888"}).col}"></i>`).join("")}</span></button>`; }).join("");
+  const body=occ[si].length?occ[si].map(([wid,w])=>wBlock(wid,w,sel,lg)).join("")+`<button type="button" class="ws-add" data-new-on="${sel}">＋ Training planen</button>`
+    :`<button type="button" class="ws-rest" data-new-on="${sel}"><span>Ruhetag</span><small>＋ Training planen</small></button>`;
+  return `<div class="ws"><div class="ws-bar">${bar}</div><div class="ws-big"><p class="ws-h">${sel===todayIso?"Heute · ":""}${DAYS[si]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>${body}</div></div>`;
+}
+// D: große Tageskarten zum Wischen (zwei sichtbar), darunter Details und Wochen-Zusammenfassung
+function weekCards(dates,todayIso,occ){
+  let det="";
+  const cards=dates.map((d,i)=>{ const di=iso(d), lg=log[di]||{};
+    const ev=occ[i].map(([wid,w])=>{ const key=`${di}|${wid}`, open=openKey===key, ty=typeOf(w)||{col:"#888",emo:"🏋️"}, t=timeOfW(w);
+      const done=mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
+      if(open) det=`<p class="wdet-h">${DAYS[i]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>`+wBlock(wid,w,di,lg);
+      return `<button type="button" class="wc-ev${open?" open":""}${done?" is-done":""}" style="--tc:${ty.col}" data-open-w="${esc(key)}"><span>${ty.emo}</span><b>${esc(wTitle(w))}</b><small>${t||""}${done?" · ✓":""}</small></button>`; }).join("");
+    return `<div class="wc-card${di===todayIso?" today":""}" data-wcday="${di}"><div class="wc-h"><small>${di===todayIso?"Heute":DAYS[i]}</small><b>${d.getDate()}.</b></div>
+      <div class="wc-b">${ev||`<span class="wc-rest">Ruhetag</span>`}<button type="button" class="wc-add" data-new-on="${di}" aria-label="Training am ${DAYS[i]} planen">＋</button></div></div>`; }).join("");
+  const n=occ.reduce((a,l)=>a+l.length,0), mins=occ.reduce((a,l)=>a+l.reduce((b,[,w])=>b+durOfW(w),0),0), rest=occ.filter(l=>!l.length).length;
+  return `<div class="wc-scroll" id="wcScroll">${cards}</div>${det?`<div class="plan">${det}</div>`:""}
+    <div class="wc-sum"><span><b>${n}</b><small>Trainings</small></span><span><b>${(mins/60).toLocaleString("de-DE",{maximumFractionDigits:1})}</b><small>Stunden</small></span><span><b>${rest}</b><small>Ruhetage</small></span></div>`;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-wsday]"); if(!b) return; stripSel=b.dataset.wsday; openKey=null; if(window.OursHaptic) OursHaptic(); render(); });
 function weekList(dates,todayIso,occ){
   return `<div class="wlist">${dates.map((d,i)=>{ const di=iso(d), past=di<todayIso, lg=log[di]||{};
     const ev=occ[i].map(([wid,w])=>{ const key=`${di}|${wid}`, open=openKey===key, ty=typeOf(w)||{col:"#888",emo:"🏋️"}, t=timeOfW(w), ex=wEx(w);
@@ -4922,12 +5074,8 @@ function migratePlan(){
 }
 
 // Schalter „Freunde dürfen meinen Gymplan sehen“ steht in den Einstellungen
-Auth.pageSettings.push({sec:"Anzeige",label:"Kalenderansicht",button:()=>"Ändern",note:()=>(CAL_VIEWS.find(v=>v[0]===calView)||CAL_VIEWS[0])[1]+(calView==="list"?" (Standard)":""),
-  action:()=>{ const i=CAL_VIEWS.findIndex(v=>v[0]===calView); calView=CAL_VIEWS[(i+1)%CAL_VIEWS.length][0]; try{ localStorage.setItem("gym.calView",calView); }catch(e){} render(); }});
-Auth.pageSettings.push({sec:"Gym",label:"Meine Angaben",button:()=>"Öffnen",note:()=>"",action:()=>{ const sc=document.querySelector(".auth-done"); if(sc) sc.click(); setView("me"); }});
-Auth.pageSettings.push({sec:"Freunde",label:"Plan für Freunde sichtbar",get:()=>shareOn,disabled:()=>!root||!myUid,
-  note:()=>"",
-  set:async on=>{ shareOn=on; await root.child("share/"+myUid).set(on); await applyShare(); render(); }});
+Auth.pageSettings.push({sec:"Gym",label:"Meine Angaben",button:()=>"Öffnen",note:()=>"",action:()=>{ const sc=document.querySelector(".auth-screen"); if(sc) sc.hidden=true; setView("me"); }});
+/* „Plan für Freunde sichtbar“ vorerst ausgeblendet (Niklas, 16.12.2026) */
 document.addEventListener("ours-pub",()=>{ if(view==="fr") render(); });
 
 document.addEventListener("ours-kcal",e=>{ if(e.detail.type==="gym"&&myUid) render(); });

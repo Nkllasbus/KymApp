@@ -396,7 +396,7 @@
   window.OursHaptic=haptic;
   // Blätter von unten wie in iOS nach unten wegziehen (Einstellungen, Profil, Freunde und alle .modal-Fenster)
   (()=>{
-    const CARD='.auth-screen.dim>.auth-card,.modal:not([hidden])>*,.frx:not([hidden])>.frx-card';
+    const CARD='.auth-screen.dim:not(.page)>.auth-card,.modal:not([hidden])>*,.frx:not([hidden])>.frx-card';
     let d=null;
     const scroller=(el,card)=>{ for(let n=el;n&&n!==card.parentNode;n=n.parentNode){ if(n.nodeType!==1) continue; const cs=getComputedStyle(n);
       if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1) return n; if(n===card) break; } return null; };
@@ -479,7 +479,26 @@
 })();
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
-  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}`;
+  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}html.ours-sa .auth-screen.dim.page{background:var(--bg,#f2f2f7)!important;padding:0!important;place-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;animation:none!important}
+html.ours-sa .auth-screen.page>.auth-card{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--bg,#f2f2f7)!important;animation:none!important;padding-top:env(safe-area-inset-top,0px)}
+html.ours-sa .auth-screen.page>.auth-card::before{display:none!important}
+html.ours-sa .auth-screen.page.nav-in>.auth-card{animation:pgIn .34s cubic-bezier(.2,.9,.3,1) both!important}
+html.ours-sa .auth-screen.page.nav-back>.auth-card{animation:pgBack .34s cubic-bezier(.2,.9,.3,1) both!important}
+html.ours-sa .auth-screen.page.nav-out>.auth-card{animation:pgOut .26s ease-in both!important}
+@keyframes pgIn{from{transform:translateX(100%)}to{transform:none}}@keyframes pgBack{from{transform:translateX(-28%);opacity:.6}to{transform:none;opacity:1}}@keyframes pgOut{to{transform:translateX(100%)}}
+html.ours-sa .auth-screen.page .auth-head{display:block!important;background:var(--bg,#f2f2f7)!important;padding:6px 16px 4px!important}
+html.ours-sa .auth-screen.page .auth-head h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.02em;margin:6px 0 4px!important;text-align:left!important}
+html.ours-sa .auth-screen.page .auth-done,html.ours-sa .auth-screen.page #pfClose{display:none!important}
+html.ours-sa .pg-back{display:inline-flex;align-items:center;gap:0;margin-left:-8px;border:0;background:none;color:var(--tint,#5a5bb8);font:inherit;font-size:17px;padding:6px 4px;cursor:pointer}
+html.ours-sa .auth-screen.page .st-v{color:#8e8e93;font-size:15px;margin-left:auto;padding-right:4px;white-space:nowrap}
+html.ours-sa .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 2px}
+html.ours-sa .cd-opt{position:relative;display:grid;gap:8px;justify-items:center;border:0;background:none;font:inherit;color:var(--ink,#1c1c1e);cursor:pointer;padding:0}
+html.ours-sa .cd-prev{width:100%;aspect-ratio:3/4;border-radius:18px;background:var(--surface,#fff);border:2.5px solid transparent;box-sizing:border-box;padding:10px;display:block;overflow:hidden;transition:border-color .2s,transform .15s}
+html.ours-sa .cd-opt:active .cd-prev{transform:scale(.97)}
+html.ours-sa .cd-opt[aria-pressed="true"] .cd-prev{border-color:var(--tint,#5a5bb8)}
+html.ours-sa .cd-opt b{font-size:14px;font-weight:600}
+html.ours-sa .cd-ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--tint,#5a5bb8);display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+html.ours-sa .cd-opt[aria-pressed="true"] .cd-ck{transform:scale(1)}`;
   (document.head||document.documentElement).appendChild(st); })();
 /* ---------- Aussehen je Seite: Dunkelmodus und eigene Akzentfarbe ----------
    localStorage "ours.look.<seite>" = {dark, tint}; synchronisiert über users/<uid>/settings/look/<seite>. */
@@ -1011,7 +1030,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-16-234624";
+  const APP_VERSION="2026-12-17-000039";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -1139,10 +1158,12 @@ window.OursPush=(function(){
     /* ---------- Fenster (Anmelden und Pop-ups) ---------- */
     let screen=null;
     let bootT=null;
-    function show(title,sub,html,dim){ if(bootT){ clearTimeout(bootT); bootT=null; }
+    function show(title,sub,html,dim,dir){ if(bootT){ clearTimeout(bootT); bootT=null; }
       if(!screen){ screen=document.createElement("div"); screen.className="auth-screen"; document.body.appendChild(screen);
         screen.addEventListener("click",e=>{ if(e.target===screen && screen.classList.contains("dim")){ friendsOpen=false; frConfirm=null; fpUid=null; hide(); } }); }
       screen.classList.toggle("dim",!!dim);
+      // Eigenständige App: Profil und Einstellungen als ganze Seiten (wie iOS-Einstellungen), nicht als Blatt
+      const pg=!!dim&&!!window.OURS_STANDALONE; screen.classList.toggle("page",pg); screen.classList.remove("nav-in","nav-back"); if(pg){ void screen.offsetWidth; screen.classList.add(dir==="back"?"nav-back":"nav-in"); }
       screen.innerHTML=`<div class="auth-card" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="auth-head"><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div><div class="auth-body">${html}</div></div>`;
       screen.hidden=false; return screen;
     }
@@ -1246,7 +1267,59 @@ window.OursPush=(function(){
 
     /* ---------- Seitenprofil: Profil, Aussehen der Seite, Allgemein ---------- */
     const LOOK_COLORS=["#cf4b42","#d04d66","#e0703a","#d98e30","#d9b12a","#3e9e60","#25a199","#2fa7c7","#2f72c4","#5a5bb8","#9a60bd","#7d1426","#8a6d4e","#636366"];
+    // Zurück-Knopf oben links auf Seiten (Eigenständig-Modus)
+    function pageNav(fn,label){ const hd=screen.querySelector(".auth-head"); if(!hd||!screen.classList.contains("page")) return;
+      hd.insertAdjacentHTML("afterbegin",`<button type="button" class="pg-back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(label)}</button>`);
+      hd.querySelector(".pg-back").onclick=()=>{ if(window.OursHaptic) OursHaptic(); fn(); }; }
+    const pgClose=()=>{ if(!screen) return; screen.classList.remove("nav-in","nav-back"); screen.classList.add("nav-out"); setTimeout(()=>{ screen.classList.remove("nav-out"); hide(); },260); };
+    const saRow=(id,svg,c,t,v)=>`<button type="button" class="st-row" id="${id}"><span class="st-ic" style="background:${c}">${svg}</span><span class="st-t">${t}</span>${v?`<span class="st-v">${esc(v)}</span>`:""}<i class="chev">›</i></button>`;
+    const SA_IC={gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 12H20M17 12v3M20 12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      disp:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>',
+      cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3.5v4M15 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      body:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.6" fill="currentColor"/><path d="M6 10.5h12M12 10.5v5M9 21l3-5.5 3 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+    function saProfile(dir){
+      show("Profil","",`<div class="st-grp"><button type="button" class="st-row st-me" id="ppMe">${avatar(user.uid,profile.name||user.email,52)}<span class="st-t"><b>${esc(profile.name||"Ich")}</b><small>${esc(user.email)}</small></span><i class="chev">›</i></button></div>
+        <div class="st-grp">${saRow("ppSet",SA_IC.gear,"#8e8e93","Einstellungen")}</div>
+        <div class="st-grp"><button type="button" class="st-row st-out" id="ppOut">Abmelden</button></div>`,true,dir);
+      pageNav(pgClose,PAGE.label||"Zurück");
+      $a("#ppMe").onclick=()=>profileView(); $a("#ppSet").onclick=()=>saSettings(); $a("#ppOut").onclick=()=>auth.signOut();
+    }
+    function saSettings(dir){
+      const extra=(window.Auth.pageSettings||[]).filter(x=>x.button);
+      show("Einstellungen","",`<p class="auth-sec">Konto</p><div class="st-grp">${saRow("stPw",SA_IC.key,"#8e8e93","Passwort ändern")}</div>
+        <p class="auth-msg" id="authMsg" hidden></p>
+        <p class="auth-sec">App</p><div class="st-grp">${saRow("stDisp",SA_IC.disp,"#5a5bb8","Anzeigeeinstellungen")}${extra.map((x,i)=>saRow("stE"+i,SA_IC.body,"#4f8a74",esc(x.label))).join("")}</div>`,true,dir);
+      pageNav(()=>saProfile("back"),"Profil");
+      $a("#stDisp").onclick=()=>saDisplay();
+      extra.forEach((x,i)=>{ $a("#stE"+i).onclick=async()=>{ try{ await x.action(); }catch(e){} }; });
+      $a("#stPw").onclick=async()=>{ try{ await auth.sendPasswordResetEmail(user.email); msg(`Wir haben dir eine Mail an ${user.email} geschickt. Darüber legst du ein neues Passwort fest.`); }catch(err){ msg(errText(err),true); } };
+    }
+    function saDisplay(dir){
+      const lk=OursLook.get(), def=getComputedStyle(document.documentElement).getPropertyValue("--tint").trim(), tint=(lk.tint||"").toLowerCase(), own=tint&&!LOOK_COLORS.includes(tint), cd=window.Auth.calDesign;
+      const cur=cd?(cd.opts.find(o=>o.id===cd.get())||cd.opts[0]):null;
+      show("Anzeige","",`<div class="st-grp">
+          <label class="auth-sw" for="ppDark"><span class="st-ic" style="background:#48484a"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></span><span>Dunkelmodus</span><input type="checkbox" id="ppDark" role="switch"${lk.dark?" checked":""}><i aria-hidden="true"></i></label>
+          <div class="pp-col"><span class="pp-lbl">Farbe</span>
+            <div class="pp-sw"><button type="button" class="pp-c pp-def" data-tint=""${!tint?' aria-pressed="true"':""} aria-label="Standard"><span style="background:${PAGE.color||def}"></span></button>
+            ${LOOK_COLORS.map(c=>`<button type="button" class="pp-c" data-tint="${c}"${tint===c?' aria-pressed="true"':""} aria-label="Farbe ${c}"><span style="background:${c}"></span></button>`).join("")}
+            <label class="pp-c pp-own"${own?' aria-pressed="true"':""} aria-label="Eigene Farbe"><span${own?` style="background:${tint}"`:""}></span><input type="color" id="ppOwn" value="${own?tint:"#ff2d55"}"></label></div></div></div>
+        ${cd?`<div class="st-grp">${saRow("stCal",SA_IC.cal,"#c25b5b","Kalenderdesign",cur&&cur.name)}</div>`:""}`,true,dir);
+      pageNav(()=>saSettings("back"),"Einstellungen");
+      $a("#ppDark").onchange=e=>OursLook.set({dark:e.target.checked});
+      const mark=t=>screen.querySelectorAll(".pp-c").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("pp-own")?String(!!t&&!LOOK_COLORS.includes(t)):String((b.dataset.tint||"")===(t||""))));
+      screen.querySelectorAll("button.pp-c").forEach(b=>b.onclick=()=>{ OursLook.set({tint:b.dataset.tint}); mark(b.dataset.tint); if(window.OursHaptic) OursHaptic(); });
+      const ow=$a("#ppOwn"); ow.oninput=ow.onchange=()=>{ const v=ow.value.toLowerCase(); OursLook.set({tint:v}); ow.previousElementSibling.style.background=v; mark(v); };
+      if(cd) $a("#stCal").onclick=()=>saCalDesign();
+    }
+    function saCalDesign(dir){
+      const cd=window.Auth.calDesign; if(!cd) return saDisplay("back"); const cur=cd.get();
+      show("Kalenderdesign","",`<div class="cd-grid">${cd.opts.map(o=>`<button type="button" class="cd-opt" data-cd="${esc(o.id)}" aria-pressed="${o.id===cur}"><span class="cd-prev">${o.prev}</span><b>${esc(o.name)}</b><i class="cd-ck"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("")}</div>`,true,dir);
+      pageNav(()=>saDisplay("back"),"Anzeige");
+      screen.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{ cd.set(b.dataset.cd); if(window.OursHaptic) OursHaptic(); screen.querySelectorAll("[data-cd]").forEach(x=>x.setAttribute("aria-pressed",x===b)); });
+    }
     function pageProfile(){
+      if(window.OURS_STANDALONE) return saProfile();
       const lk=OursLook.get(), PL=PAGE.label||"Diese Seite", def=getComputedStyle(document.documentElement).getPropertyValue("--tint").trim();
       const tint=(lk.tint||"").toLowerCase(), own=tint&&!LOOK_COLORS.includes(tint);
       const row=(id,svg,c,t)=>`<button type="button" class="st-row" id="${id}"><span class="st-ic" style="background:${c}">${svg}</span><span class="st-t">${t}</span><i class="chev">›</i></button>`;
@@ -1292,7 +1365,7 @@ window.OursPush=(function(){
         <button class="auth-link" type="button" id="pfClose" hidden>Abbrechen</button>
         <p class="fp-foot pf-note">Name, Bild und „Über mich“ sehen deine Freunde.</p>
         <div class="st-grp pf-prev"><button class="st-row" type="button" id="pfPreview"><span class="st-t"><b>So sehen dich deine Freunde</b></span><i class="chev">›</i></button></div>`,true);
-      $a("#pfClose").onclick=hide;
+      $a("#pfClose").onclick=hide; pageNav(()=>saProfile("back"),"Profil");
       { const hd=screen.querySelector(".auth-head"); if(hd&&!hd.querySelector(".auth-done")){ hd.insertAdjacentHTML("beforeend",'<button type="button" class="auth-done" id="pfDone">Fertig</button>'); hd.querySelector("#pfDone").onclick=hide; } }
       $a("#pfPreview").onclick=()=>friendProfile(user.uid,"profile");
       $a("#pfPick").onclick=()=>$a("#pfFile").click();
@@ -1333,6 +1406,7 @@ window.OursPush=(function(){
       screen.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); b.textContent="Kopiert ✓"; }catch(e){ msg("Kopieren ging nicht. Halte den Link gedrückt.",true); } });
     }
     function settingsView(){
+      if(window.OURS_STANDALONE) return saSettings();
       const IC2={user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         key:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 12H20M17 12v3M20 12v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         bell:'<svg viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14zM10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
