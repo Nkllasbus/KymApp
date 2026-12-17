@@ -2270,7 +2270,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-003017";
+  const APP_VERSION="2026-12-17-004219";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -5565,7 +5565,8 @@ function kLocal(sp,F){
  const ok=i=>!["Spiel","Frei"].includes(F.fest[i])&&kTo(F,i)!==1,open=[0,1,2,3,4,5,6].filter(i=>ok(i)&&F.fest[i]===""),club=[0,1,2,3,4,5,6].filter(i=>ok(i)&&F.fest[i]==="Training");
  const dist=(a,b)=>Math.min(Math.abs(a-b),7-Math.abs(a-b)),pick=[];
  const take=list=>{let best=null,bd=-1;for(const i of list){if(pick.includes(i))continue;const d=pick.length?Math.min(...pick.map(p=>dist(p,i))):9-i/10;if(d>bd){bd=d;best=i}}if(best!=null)pick.push(best);return best!=null};
- while(pick.length<F.n&&(take(open)||take(club)));
+ const multi=F.fest.filter(v=>v==="Spiel").length>1;
+ while(pick.length<F.n&&(take(open)||(!multi&&take(club))));
  // mindestens ein ganz freier Tag
  const freeDay=()=>[0,1,2,3,4,5,6].some(i=>!pick.includes(i)&&!["Training","Spiel"].includes(F.fest[i]));
  if(!freeDay()&&F.fest.some(v=>!["Training","Spiel"].includes(v))){const o=pick.filter(i=>F.fest[i]!=="Training"),c=club.filter(i=>!pick.includes(i));if(o.length){pick.splice(pick.indexOf(o[o.length-1]),1);if(c.length)pick.push(c[0]);else if(!pick.length)pick.push(o[o.length-1])}}
@@ -5783,15 +5784,19 @@ async function pzMake(){
   const t=$("#pzTxt"); if(t) pzW.f.txt=t.value.trim();
   const W=pzW, F=pzForm(), sp=W.sp, S=KSP[sp]; W.i="make"; W.dir=""; pzHap(); pzDraw();
   // Wochen mit anderem Spieltag bekommen einen eigenen Plan (höchstens 3 weitere)
-  const main=F.fest.map((v,i)=>v==="Spiel"?i:-1).filter(i=>i>=0).join(","), pats=pzWeeks(F.games).filter(p=>p.days.join(",")!==main).slice(0,3);
+  // Extra-Einheiten sind ein Höchstwert: pro weiterem Spiel in der Woche 2 weniger (mindestens 1)
+  const nFor=days=>Math.max(1,F.n-2*Math.max(0,days.length-1));
+  const mainDays=F.fest.map((v,i)=>v==="Spiel"?i:-1).filter(i=>i>=0), main=mainDays.join(","), pats=pzWeeks(F.games).filter(p=>p.days.join(",")!==main);
+  F.n=nFor(mainDays);
   const says=["Termine prüfen …","Übungen auswählen …","Woche verteilen …","Regeln prüfen …"]; let si=0, phase="";
   const tick=setInterval(()=>{ const e=$("#pzSay"); if(e){ si=(si+1)%says.length; e.textContent=phase||says[si]; e.style.animation="none"; void e.offsetWidth; e.style.animation=""; } },1600);
-  const t0=Date.now(), tau=9*(1+pats.length);
+  const t0=Date.now(), tau=9*(1+Math.min(3,pats.length));
   // Ladebalken: nähert sich langsam 92 % (Claude braucht meist 10–25 Sek. pro Plan), springt am Ende auf 100 %
   const bar=()=>$("#pzBar i"); const btick=setInterval(()=>{ const sec=(Date.now()-t0)/1000, b=bar(); if(b) b.style.width=(92*(1-Math.exp(-sec/tau))).toFixed(1)+"%"; },200);
   const r0=await pzAsk(sp,F), vars=[];
-  for(const p of pats){ if(pzW!==W) break; phase=`Woche mit ${S.sp} am ${p.days.map(i=>KDN[i]).join(" + ")} …`; const e=$("#pzSay"); if(e) e.textContent=phase;
-    const F2={...F,fest:pzVarFest(F.fest,p.days)}, r=await pzAsk(sp,F2); vars.push({days:p.days,weeks:p.weeks,plan:r.P,ai:r.ai}); }
+  for(const [pi,p] of pats.entries()){ if(pzW!==W) break; const F2={...F,fest:pzVarFest(F.fest,p.days),n:nFor(p.days)};
+    if(pi<3){ phase=`Woche mit ${S.sp} am ${p.days.map(i=>KDN[i]).join(" + ")} …`; const e=$("#pzSay"); if(e) e.textContent=phase; const r=await pzAsk(sp,F2); vars.push({days:p.days,weeks:p.weeks,plan:r.P,ai:r.ai}); }
+    else vars.push({days:p.days,weeks:p.weeks,plan:kLocal(sp,F2),ai:false}); }   // seltene Wochenarten ohne KI (kostenlos)
   const wait=Math.max(0,1800-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait)); clearInterval(tick); clearInterval(btick);
   if(pzW!==W) return;
   const bb=$("#pzBar"); if(bb){ bb.classList.add("done"); const say=$("#pzSay"); if(say) say.textContent="Fertig!"; pzHap(); await new Promise(r=>setTimeout(r,1100)); }
@@ -5823,6 +5828,10 @@ function pzApply(){
   const trD=F.fest.map((v,i)=>v==="Training"?i:-1).filter(i=>i>=0);
   if(trD.length){ const tid=uid()+"tm", tp={title:S.tr,ex:[],sport:W.sp,team:true,at:now}; templates[tid]=tp; upd["templates/"+tid]=tp;
     trD.forEach(i=>{ n++; const sk={}; Object.keys(gDays).forEach(d=>{ if(dowOf(d)===i) sk[d]=true; }); put({tpl:tid,time:"19:00",dur:90,rep:{type:"weekly",days:[i]},...(Object.keys(sk).length?{skip:sk}:{})}); }); }
+  // Sicherheitsnetz: wöchentliche Einheiten am echten Spieldatum prüfen (Spieltag, Tag davor, Beine 2 Tage davor / Tag danach)
+  Object.values(upd).filter(w=>w&&w.rep&&w.rep.type==="weekly").forEach(w=>{ const tp=templates[w.tpl]||{}, akt=!!tp.akt, legs=!akt&&(tp.ex||[]).some(id=>{ const x=exercises[id]; return x&&kLegs(x.img); });
+    G.forEach(g=>{ const gn=dayNum(g.d); [-2,-1,0,1].forEach(r=>{ const d=pzIsoN(gn+r); if(!w.rep.days.includes(dowOf(d))) return;
+      if((r===0)||(r===-1&&!akt&&!tp.team)||(legs&&(r===-2||r===1))) (w.skip=w.skip||{})[d]=true; }); }); });
   // Spiele am echten Datum
   G.forEach((g,gi)=>{ n++; const tid=uid()+"sp"+gi, tp={title:(g.g||S.sp).slice(0,60),ex:[],sport:W.sp,team:true,game:true,at:now}; templates[tid]=tp; upd["templates/"+tid]=tp;
     put({tpl:tid,time:g.t||"15:00",dur:120,rep:{type:"once",date:g.d}}); });
