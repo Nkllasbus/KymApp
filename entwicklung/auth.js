@@ -480,13 +480,13 @@
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
   const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}html.ours-sa .auth-screen.dim.page{background:var(--bg,#f2f2f7)!important;padding:0!important;place-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;animation:none!important}
-html.ours-sa .auth-screen.page>.auth-card{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--bg,#f2f2f7)!important;animation:none!important;padding-top:env(safe-area-inset-top,0px)}
+html.ours-sa .auth-screen.page.dim>.auth-card{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--bg,#f2f2f7)!important;animation:none!important;padding-top:env(safe-area-inset-top,0px)}
 html.ours-sa .auth-screen.page>.auth-card::before{display:none!important}
 html.ours-sa .auth-screen.page.nav-in>.auth-card{animation:pgIn .34s cubic-bezier(.2,.9,.3,1) both!important}
 html.ours-sa .auth-screen.page.nav-back>.auth-card{animation:pgBack .34s cubic-bezier(.2,.9,.3,1) both!important}
 html.ours-sa .auth-screen.page.nav-out>.auth-card{animation:pgOut .26s ease-in both!important}
 @keyframes pgIn{from{transform:translateX(100%)}to{transform:none}}@keyframes pgBack{from{transform:translateX(-28%);opacity:.6}to{transform:none;opacity:1}}@keyframes pgOut{to{transform:translateX(100%)}}
-html.ours-sa .auth-screen.page .auth-head{display:block!important;background:var(--bg,#f2f2f7)!important;padding:6px 16px 4px!important}
+html.ours-sa .auth-screen.page.dim .auth-head{display:block!important;background:var(--bg,#f2f2f7)!important;padding:6px 16px 4px!important}
 html.ours-sa .auth-screen.page .auth-head h2{font-size:34px!important;font-weight:800!important;letter-spacing:-.02em;margin:6px 0 4px!important;text-align:left!important}
 html.ours-sa .auth-screen.page .auth-done,html.ours-sa .auth-screen.page #pfClose{display:none!important}
 html.ours-sa .pg-back{display:inline-flex;align-items:center;gap:0;margin-left:-8px;border:0;background:none;color:var(--tint,#5a5bb8);font:inherit;font-size:17px;padding:6px 4px;cursor:pointer}
@@ -505,6 +505,9 @@ html.ours-sa .cd-opt[aria-pressed="true"] .cd-ck{transform:scale(1)}`;
 (function(){
   const root=document.documentElement, pg=root.dataset.higPage||"index", KEY="ours.look."+pg;
   let look={}; try{ look=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){}
+  // Eigenständige App: standardmäßig dunkel (Schwarz + weiches Rot), einmalig; danach entscheidet die Einstellung (v:2 = schon umgestellt)
+  const saDark=v=>window.OURS_STANDALONE&&!(v&&v.v)?{...(v||{}),dark:true,v:2}:v;
+  look=saDark(look);
   const css=document.createElement("style"); css.id="ours-look";
   css.textContent=`
   :root:root:root:root[data-pgdark]{--page:#000;--bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--cell:#1c1c1e;--grouped:#000;--ink:#fff;--muted:#98989f;--line:#38383a;--frame-line:#2c2c2e;--sep:#38383a;
@@ -542,7 +545,12 @@ html.ours-sa .cd-opt[aria-pressed="true"] .cd-ck{transform:scale(1)}`;
     root.toggleAttribute("data-pgdark",!!look.dark);
     root.style.removeProperty("--tint"); let t=look.tint||"";
     if(look.dark){ const base=rgb(t||getComputedStyle(root).getPropertyValue("--tint"));   // dunkle Akzente auf Schwarz aufhellen
-      if(base&&lum(base)<.42){ const k=(.42-lum(base))/(1-lum(base))+.12; t="#"+base.slice(0,3).map(v=>Math.round(v+(255-v)*Math.min(.6,k)).toString(16).padStart(2,"0")).join(""); } }
+      if(base&&lum(base)<.42){ // gleicher Farbton, aber hell und kräftig (z. B. Dunkelrot → weiches Rot)
+        const [r,g,b]=base.slice(0,3).map(v=>v/255), mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn; let h=0;
+        if(d) h=(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60; if(h<0) h+=360;
+        const L=.66, S=d?Math.max(.55,Math.min(.75,d/(1-Math.abs(mx+mn-1)))):0, C=(1-Math.abs(2*L-1))*S, X=C*(1-Math.abs((h/60)%2-1)), m=L-C/2;
+        const [R,G,B]=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];
+        t="#"+[R,G,B].map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join(""); } }
     if(t) root.style.setProperty("--tint",t);
     const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=look.dark?"#000000":"#f2f2f7";
     if(look.dark){ if(document.readyState==="loading") addEventListener("DOMContentLoaded",()=>setTimeout(build,0),{once:true}); else build(); }
@@ -550,7 +558,7 @@ html.ours-sa .cd-opt[aria-pressed="true"] .cd-ck{transform:scale(1)}`;
   put(); addEventListener("DOMContentLoaded",put); apply();
   window.OursLook={page:pg,get:()=>({...look}),set(v,save){ look={...look,...v}; Object.keys(look).forEach(k=>{ if(look[k]==null||look[k]===false||look[k]==="") delete look[k]; });
     try{ localStorage.setItem(KEY,JSON.stringify(look)); }catch(e){} apply(); document.dispatchEvent(new CustomEvent("ours-look",{detail:look})); if(save!==false&&window.OursLook._save) window.OursLook._save(pg,look); },
-    _load(all){ const v=(all||{})[pg]||{}; if(JSON.stringify(v)!==JSON.stringify(look)){ look={}; this.set(v,false); } }};
+    _load(all){ const raw=(all||{})[pg]||{}, v=saDark(raw); if(v!==raw&&window.OursLook._save) window.OursLook._save(pg,v); if(JSON.stringify(v)!==JSON.stringify(look)){ look={}; this.set(v,false); } }};
 })();
 /* ---------- Mitteilungen aufs Handy (Web Push über den Helfer in Cloudflare) ----------
    Auf dem iPhone nur, wenn Ours vom Home-Bildschirm geöffnet wird (ab iOS 16.4). */
@@ -1030,7 +1038,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-232538";
+  const APP_VERSION="2026-12-17-232817";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
