@@ -1086,6 +1086,61 @@ body:has(.modal:not([hidden])) .gpf-btn,body:has(#onb:not([hidden])) .gpf-btn{di
 .cal-grip{display:flex;justify-content:center;align-items:center;height:26px;margin:-4px 0 6px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none}
 .cal-grip i{width:40px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .2s,background-color .2s}
 .cal-grip.on i{width:56px;background:var(--tint)}
+/* Farben je Art (matt) */
+:root{--k-gym:#5f75ad;--k-akt:#bf8f4a;--k-team:#55896c;--k-game:#b5555b}
+html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d9878c}
+.k-gym{--kc:var(--k-gym)}.k-akt{--kc:var(--k-akt)}.k-team{--kc:var(--k-team)}.k-game{--kc:var(--k-game)}
+/* Kompakt */
+.wgrid .wb.kb{background:color-mix(in srgb,var(--kc) 16%,var(--surface));border:0;border-top:3px solid var(--kc);color:var(--ink);padding:7px 3px 6px;gap:2px}
+.wgrid .wb.kb b{color:var(--ink)}.wgrid .wb.kb small{color:var(--muted)}
+.wgrid .wb.kb.open{box-shadow:0 0 0 2px var(--kc)}
+.wgrid .wb.kb.done{background:color-mix(in srgb,var(--kc) 34%,var(--surface))}.wgrid .wb.kb.miss{opacity:.55}
+.wgrid .wb.kb .wmk{color:var(--kc)}
+/* Heute & Als Nächstes */
+.ht{display:grid;gap:10px;margin:4px 0 12px}
+.ht-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--surface);border-radius:18px;padding:8px 4px}
+.ht-d{display:grid;justify-items:center;gap:3px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:2px 0}
+.ht-d small{font-size:11px;font-weight:600;color:var(--muted)}.ht-d b{font-size:17px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;transition:background-color .2s}
+.ht-d.today b{color:var(--tint)}.ht-d.on b{background:var(--tint);color:#fff}
+.ht-d span{display:flex;gap:2px;height:7px}.ht-d span i{width:7px;height:7px;border-radius:50%;background:var(--kc)}
+.ht-big{display:grid;gap:10px;animation:pzUp .3s both}
+.ht-c{background:var(--surface);border-radius:20px;padding:16px;border-left:5px solid var(--kc);display:grid;gap:8px}
+.ht-l{font-size:13px;font-weight:700;color:var(--kc)}.ht-c>b{font-size:23px;line-height:1.15;color:var(--ink)}
+.ht-p{display:flex;flex-wrap:wrap;gap:6px}.ht-p span{font-size:13px;border-radius:999px;padding:4px 10px;background:color-mix(in srgb,var(--kc) 14%,transparent);color:var(--ink)}
+.ht-a{display:flex;gap:8px;margin-top:2px}
+.ht-go{flex:1;border:0;border-radius:999px;background:var(--kc);color:#fff;font:inherit;font-weight:700;padding:11px;cursor:pointer}
+.ht-more{border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;font-weight:600;padding:11px 16px;cursor:pointer}
+.ht-det .pblock{margin:4px 0 0}
+.ht-rest{display:grid;gap:4px;justify-items:center;border:0;border-radius:20px;background:var(--surface);padding:30px;font:inherit;cursor:pointer}.ht-rest b{font-size:18px;color:var(--ink)}.ht-rest small{color:var(--tint);font-size:15px}
+.ht-s{margin:6px 6px -2px;font-size:14px;font-weight:600;color:var(--muted)}
+.ht-n{background:var(--surface);border-radius:18px;padding:2px 14px}
+.ht-r{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:.5px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;padding:12px 0;cursor:pointer}.ht-r:last-child{border:0}
+.ht-r i{width:9px;height:9px;border-radius:50%;background:var(--kc);flex:none}.ht-r b{flex:1;font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht-r span{font-size:13px;color:var(--muted);white-space:nowrap}
+/* Ein Tag, eine Zeile */
+.trs{background:var(--surface);border-radius:18px;padding:2px 12px;margin:4px 0 10px}
+.tr{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-bottom:.5px solid var(--line)}
+.trs>.tr:last-of-type{border:0}
+.tr.rest{padding:6px 0}
+.tr-d{display:grid;justify-items:center;line-height:1.1}.tr-d small{font-size:11px;font-weight:600;color:var(--muted)}.tr-d b{font-size:18px;color:var(--ink)}
+.tr.today .tr-d b,.tr.today .tr-d small{color:var(--tint)}
+.tr-f{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.tr-c{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;background:color-mix(in srgb,var(--kc) 15%,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 10px;cursor:pointer;max-width:100%}
+.tr-c i{width:8px;height:8px;border-radius:50%;background:var(--kc);flex:none}.tr-c small{font-size:12px;font-weight:500;color:var(--muted)}
+.tr-c.open{box-shadow:inset 0 0 0 1.5px var(--kc)}.tr-c.done{background:color-mix(in srgb,var(--kc) 30%,transparent)}
+.tr-ar{color:var(--muted);font-size:12px}
+.tr-rest{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);padding:2px 0;cursor:pointer}
+.tr-det{padding:0 0 10px}
+.tr-sum{display:flex;justify-content:space-around;background:var(--surface);border-radius:18px;padding:12px 6px;margin:0 0 12px;text-align:center}
+.tr-sum b{display:block;font-size:22px;color:var(--kc)}.tr-sum small{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}.tr-sum small i{width:7px;height:7px;border-radius:50%;background:var(--kc)}
+/* Vorschauen */
+.cdp em{display:block;border-radius:3px;background:var(--kc)}
+.cdp.h .hs{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}.cdp.h .hs span{height:20px;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;gap:1px;padding-bottom:3px;background:color-mix(in srgb,var(--ink,#000) 5%,transparent)}
+.cdp.h .hs span.on{background:var(--tint)}.cdp.h .hs em{width:4px;height:4px;border-radius:50%}
+.cdp.h .hc{flex:1;border-radius:8px;background:color-mix(in srgb,var(--ink,#000) 4%,transparent);border-left:4px solid var(--kc);padding:8px 6px;display:flex;flex-direction:column;gap:6px}.cdp.h .hc b{margin-top:auto;height:12px;border-radius:6px;background:var(--kc)}
+.cdp.h .hn{display:flex;align-items:center;gap:5px}.cdp.h .hn em{width:7px;height:7px;border-radius:50%;flex:none}
+.cdp.r .rr{flex:1;display:flex;align-items:center;gap:3px;border-bottom:1px solid color-mix(in srgb,var(--ink,#000) 6%,transparent);padding-left:14px}
+.cdp.r .rr em{height:10px;width:30%}.cdp.r .rr i{width:4px;height:2px;background:color-mix(in srgb,var(--ink,#000) 25%,transparent)}.cdp.r .rr s{display:block;width:18%;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink,#000) 10%,transparent)}
+.cdp.q .c em{width:80%;height:16px;border-radius:4px}
 /* Kalenderdesign C: Wochenleiste + großer Tag */
 .ws{margin:4px 0 10px}
 .ws-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--surface);border-radius:18px;padding:8px 6px}
@@ -2270,7 +2325,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-004219";
+  const APP_VERSION="2026-12-17-232538";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3880,8 +3935,8 @@ function renderWeek(){
     const sn=streakOf(workouts,sessions,myUid), st=tierOf(sn);
   if(sn>0) html=`<div class="streak-card${st?" "+st.cls:""}"><span class="sc-emo">${st?"🔥".repeat(Math.min(3,st.flames)):"💪"}</span><span class="pb-txt"><b>${sn} ${sn===1?"Workout":"Workouts"} in Folge</b><small>${st?st.txt:`Noch ${3-sn} bis zur Streak. Schaff deine geplanten Workouts!`}</small></span></div>`+html;
   html=invitesHtml()+html;
-  html+=calView==="list"?weekList(dates,todayIso,occ):calView==="strip"?weekStrip(dates,todayIso,occ):calView==="cards"?weekCards(dates,todayIso,occ):calView==="time"?weekTime(dates,todayIso,occ):calView==="grid"?weekGrid(dates,todayIso,occ):weekGrid(dates,todayIso,occ).replace('class="wgrid"','class="wgrid two"');
-  if(["list","grid","time"].includes(calView)) html+=`<div class="cal-grip" data-calgrip role="separator" aria-label="Kalenderhöhe ziehen"><i></i></div>`;
+  html+=calView==="today"?weekToday(dates,todayIso,occ):calView==="rows"?weekRows(dates,todayIso,occ):weekGrid(dates,todayIso,occ);
+  if(calView==="grid") html+=`<div class="cal-grip" data-calgrip role="separator" aria-label="Kalenderhöhe ziehen"><i></i></div>`;
   if(weekOff===0&&!activeSession()) html+=runCardHome();
   html+=deloadHtml()+muscleHtml(occ)+trainingHtml(todayIso)+historyHtml();
   // was gerade eingetippt wird, bleibt beim Neuzeichnen erhalten
@@ -3899,8 +3954,8 @@ function weekGrid(dates,todayIso,occ){
       const done=mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
       const missed=!done&&di<todayIso&&di>=iso(new Date(w.at||0));
       if(open) det=`<p class="wdet-h">${DAYS[i]}, ${d.getDate()}. ${d.toLocaleDateString("de-DE",{month:"long"})}</p>`+wBlock(wid,w,di,lg);
-      return `<button type="button" class="wb${open?" open":""}${done?" is-done":missed?" is-miss":""}" style="--tc:${ty.col}" data-open-w="${esc(key)}" aria-expanded="${open}" aria-label="${esc(wTitle(w))} am ${DAYS[i]}${t?` um ${t}`:""}${done?", erledigt":missed?", verpasst":""}">
-        ${done?`<span class="wmk">✓</span>`:missed?`<span class="wmk">✗</span>`:""}<span class="wb-e" aria-hidden="true">${ty.emo}</span><b>${esc(wTitle(w))}</b><small>${t||"–"}</small></button>`; }).join("");
+      return `<button type="button" class="wb kb k-${kindOf(w)}${open?" open":""}${done?" done":missed?" miss":""}" data-open-w="${esc(key)}" aria-expanded="${open}" aria-label="${esc(wTitle(w))} am ${DAYS[i]}${t?` um ${t}`:""}${done?", erledigt":missed?", verpasst":""}">
+        ${done?`<span class="wmk">✓</span>`:missed?`<span class="wmk">✗</span>`:""}<b>${esc(kindOf(w)==="team"?"Mannschaft":kindOf(w)==="game"?"Spiel":wTitle(w))}</b><small>${t||"–"}</small></button>`; }).join("");
     return `<div class="wcol${di===todayIso?" today":""}${past?" past":""}" id="day-${i}"><div class="wch"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></div>
       <div class="wcb">${blocks}<button type="button" class="wadd" data-new-on="${di}" aria-label="Training am ${DAYS[i]} planen">${occ[i].length?"+":`<span>Ruhe</span>+`}</button></div></div>`; }).join("");
   return `<div class="wgrid">${cols}</div>${det?`<div class="plan">${det}</div>`:""}`;
@@ -3956,19 +4011,47 @@ function calSave(){
 }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-calsheet]")) openCalSheet(); });
 /* ---------- Kalenderansicht: Liste (Standard), zwei Reihen oder kompakt (Einstellung „Kalenderansicht“) ---------- */
-const CAL_VIEWS=[["list","Tagesliste"],["two","Zwei Reihen"],["grid","Kompakt"],["strip","Wochenleiste"],["cards","Karussell"],["time","Zeitraster"]];
-let calView="list"; try{ calView=localStorage.getItem("gym.calView")||"list"; }catch(e){} if(!CAL_VIEWS.some(v=>v[0]===calView)) calView="list";
-let stripSel=null;   // gewählter Tag in der Wochenleiste
+const CAL_VIEWS=[["today","Heute & Als Nächstes"],["rows","Ein Tag, eine Zeile"],["grid","Kompakt"]];
+let calView="grid"; try{ calView=localStorage.getItem("gym.calView")||"grid"; }catch(e){} if(!CAL_VIEWS.some(v=>v[0]===calView)) calView="grid";
+let stripSel=null;
+// Art eines Plan-Eintrags für die Farben: Spiel, Mannschaftstraining, Aktivierung, sonst Gym
+const kindOf=w=>{ const t=tplOf(w)||{}; return t.game?"game":t.team?"team":t.akt?"akt":"gym"; };
+const KIND_N={gym:"Gym",akt:"Aktivierung",team:"Mannschaft",game:"Spiel"};
+const doneOf=(wid,w,di)=>mySessions().find(x=>x.end&&x.date===di&&(x.plan===wid||(w.tpl&&x.tpl===w.tpl)));
+// Design „Heute & Als Nächstes“: Woche als Punkte, darunter der gewählte Tag groß und die nächsten drei Termine
+function weekToday(dates,todayIso,occ){
+  const ids=dates.map(d=>iso(d)), sel=stripSel&&ids.includes(stripSel)?stripSel:(ids.includes(todayIso)?todayIso:ids[0]), si=ids.indexOf(sel), d=dates[si], lg=log[sel]||{};
+  const bar=dates.map((x,i)=>`<button type="button" class="ht-d${ids[i]===sel?" on":""}${ids[i]===todayIso?" today":""}" data-wsday="${ids[i]}"><small>${DSHORT[i]}</small><b>${x.getDate()}</b><span>${occ[i].map(([,w])=>`<i class="k-${kindOf(w)}"></i>`).join("")}</span></button>`).join("");
+  const big=occ[si].map(([wid,w])=>{ const k=kindOf(w), t=timeOfW(w), ex=wEx(w), key=`${sel}|${wid}`, done=doneOf(wid,w,sel), grp=[...new Set(ex.map(x=>grpOf(x.group).name))].slice(0,3);
+    return `<div class="ht-c k-${k}"><span class="ht-l">${sel===todayIso?"Heute":DAYS[si]}${t?" · "+t:""} · ${KIND_N[k]}${done?" · ✓ erledigt":""}</span><b>${esc(wTitle(w))}</b>
+      <div class="ht-p"><span>${DUR_TXT(durOfW(w))}</span>${ex.length?`<span>${ex.length} ${ex.length===1?"Übung":"Übungen"}</span>`:""}${grp.map(g=>`<span>${esc(g)}</span>`).join("")}</div>
+      <div class="ht-a">${!done&&sel===todayIso?`<button type="button" class="ht-go" data-start="${esc(w.tpl||"")}" data-plan="${esc(wid)}">Starten</button>`:""}<button type="button" class="ht-more" data-open-w="${esc(key)}">${openKey===key?"Weniger":"Details"}</button></div>
+      ${openKey===key?`<div class="ht-det">${wBlock(wid,w,sel,lg)}</div>`:""}</div>`; }).join("")
+    ||`<button type="button" class="ht-rest" data-new-on="${sel}"><b>Ruhetag</b><small>＋ Training planen</small></button>`;
+  // die nächsten drei Termine nach dem gewählten Tag (bis zu 3 Wochen voraus)
+  const nx=[]; for(let k=1;k<=21&&nx.length<3;k++){ const dd=new Date(d); dd.setDate(d.getDate()+k); const di=iso(dd); onDate(di).forEach(([wid,w])=>{ if(nx.length<3) nx.push([di,dd,w]); }); }
+  const merge=[]; nx.forEach(x=>{ const l=merge[merge.length-1]; if(l&&l[0]===x[0]&&kindOf(l[2][0])==="akt"&&kindOf(x[2])==="team") l[2].push(x[2]); else merge.push([x[0],x[1],[x[2]]]); });
+  return `<div class="ht"><div class="ht-bar">${bar}</div><div class="ht-big">${big}</div>
+    ${merge.length?`<p class="ht-s">Als Nächstes</p><div class="ht-n">${merge.map(([di,dd,ws])=>`<button type="button" class="ht-r" data-wsday="${di}"><i class="k-${kindOf(ws[0])}"></i><b>${ws.map(w=>esc(kindOf(w)==="team"?"Mannschaft":wTitle(w))).join(" → ")}</b><span>${dd.toLocaleDateString("de-DE",{weekday:"short"})} · ${timeOfW(ws[0])||""}</span></button>`).join("")}</div>`:""}</div>`;
+}
+// Design „Ein Tag, eine Zeile“: Termine eines Tages als kleine Kette, Ruhetage schmal
+function weekRows(dates,todayIso,occ){
+  const cnt={gym:0,akt:0,team:0,game:0};
+  const rows=dates.map((d,i)=>{ const di=iso(d), lg=log[di]||{}; let det="";
+    const ch=occ[i].map(([wid,w])=>{ const k=kindOf(w), key=`${di}|${wid}`, done=doneOf(wid,w,di); cnt[k]++; if(openKey===key) det=`<div class="tr-det">${wBlock(wid,w,di,lg)}</div>`;
+      return `<button type="button" class="tr-c k-${k}${openKey===key?" open":""}${done?" done":""}" data-open-w="${esc(key)}"><i></i>${esc(k==="team"?"Mannschaft":k==="game"?"Spiel":wTitle(w))}<small>${timeOfW(w)||""}${done?" ✓":""}</small></button>`; }).join('<span class="tr-ar">→</span>');
+    return `<div class="tr${di===todayIso?" today":""}${occ[i].length?"":" rest"}"><span class="tr-d"><small>${DSHORT[i]}</small><b>${d.getDate()}</b></span>
+      <div class="tr-f">${ch||`<button type="button" class="tr-rest" data-new-on="${di}">Ruhetag</button>`}</div></div>${det}`; }).join("");
+  const sum=Object.entries(cnt).filter(([,n])=>n).map(([k,n])=>`<span class="k-${k}"><b>${n}</b><small><i></i>${KIND_N[k]}</small></span>`).join("");
+  return `<div class="trs">${rows}</div>${sum?`<div class="tr-sum">${sum}</div>`:""}`;
+}   // gewählter Tag in der Wochenleiste
 // Einstellungen → Anzeige → Kalenderdesign: minimalistische Vorschau der vier Ansichten
 const cdP=(cls,inner)=>`<span class="cdp ${cls}">${inner}</span>`, cdBar=(w,c)=>`<i style="width:${w}%;${c?`background:${c}`:""}"></i>`;
 Auth.calDesign={get:()=>calView, set:v=>{ calView=v; stripSel=null; try{ localStorage.setItem("gym.calView",v); }catch(e){} render(); },
   opts:[
-    {id:"list",name:"Tagesliste",prev:cdP("l",[1,0,1,0,1,0,0].map((x,i)=>`<span class="r${i===2?" t":""}"><b></b>${x?cdBar(70,"var(--tint)"):cdBar(40)}</span>`).join(""))},
-    {id:"two",name:"Zwei Reihen",prev:cdP("g",[1,0,1,0,1,0,0,0].map((x,i)=>`<span class="c${i===7?" e":""}"><b></b>${x?cdBar(80,"var(--tint)"):""}</span>`).join(""))},
-    {id:"grid",name:"Kompakt",prev:cdP("q",[1,0,1,0,1,0,1].map((x,i)=>`<span class="c${i===3?" t":""}"><b></b>${x?cdBar(100,"var(--tint)"):""}</span>`).join(""))},
-    {id:"strip",name:"Wochenleiste",prev:cdP("s",`<span class="w">${[0,1,0,1,0,0,0].map((x,i)=>`<span class="${i===2?"on":""}">${x?"<em></em>":""}</span>`).join("")}</span><span class="big">${cdBar(85,"var(--tint)")}${cdBar(60)}${cdBar(70)}</span>`)},
-    {id:"time",name:"Zeitraster",prev:cdP("z",`<span class="zh">${"<b></b>".repeat(7)}</span><span class="zb">${[[0,30,25],[2,45,30],[4,20,22],[1,62,18],[3,62,18]].map(([d,t,h])=>`<em style="left:calc(${d}*(100%/7) + 1px);top:${t}%;height:${h}%"></em>`).join("")}</span>`)},
-    {id:"cards",name:"Karussell",prev:cdP("k",`<span class="cs"><span class="cc">${cdBar(80,"var(--tint)")}${cdBar(50)}</span><span class="cc">${cdBar(70)}</span><span class="cc">${cdBar(60,"var(--tint)")}</span></span><span class="sum">${cdBar(90)}${cdBar(55)}</span>`)}]};
+    {id:"today",name:"Heute & Als Nächstes",prev:cdP("h",`<span class="hs">${["gym","akt team","gym","akt team","gym","","game"].map((k,i)=>`<span class="${i===4?"on":""}">${k.split(" ").filter(Boolean).map(x=>`<em class="k-${x}"></em>`).join("")}</span>`).join("")}</span><span class="hc k-gym">${cdBar(70,"var(--kc)")}${cdBar(45)}<b></b></span>${["game","akt","gym"].map(k=>`<span class="hn"><em class="k-${k}"></em>${cdBar(60)}</span>`).join("")}`)},
+    {id:"rows",name:"Ein Tag, eine Zeile",prev:cdP("r",[["gym"],["akt","team"],["gym"],["akt","team"],["gym"],[],["game"]].map(r=>`<span class="rr">${r.length?r.map(k=>`<em class="k-${k}"></em>`).join("<i></i>"):"<s></s>"}</span>`).join(""))},
+    {id:"grid",name:"Kompakt",prev:cdP("q",[["gym"],["akt","team"],["gym"],["akt","team"],["gym"],[],["game"]].map((r,i)=>`<span class="c${i===4?" t":""}"><b></b>${r.map(k=>`<em class="k-${k}"></em>`).join("")}</span>`).join(""))}]};
 // C: oben alle 7 Tage kompakt mit Punkten, darunter der gewählte Tag groß
 function weekStrip(dates,todayIso,occ){
   const ids=dates.map(d=>iso(d)); let sel=stripSel&&ids.includes(stripSel)?stripSel:(ids.includes(todayIso)?todayIso:ids[0]); const si=ids.indexOf(sel), d=dates[si], lg=log[sel]||{};
