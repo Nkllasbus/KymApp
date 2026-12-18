@@ -479,7 +479,32 @@
 })();
 /* ---------- Eigenständige App (z. B. Finanzen als eigene Webseite): window.OURS_STANDALONE={name} ---------- */
 (function(){ if(!window.OURS_STANDALONE) return; document.documentElement.classList.add("ours-sa");
-  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}html.ours-sa .auth-screen.dim.page{background:var(--bg,#f2f2f7)!important;padding:0!important;place-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;animation:none!important}
+  const st=document.createElement("style"); st.textContent=`html.ours-sa :is(.pg-center,#pgBtn,#pgMenu,#newMenu){display:none!important}html.ours-sa .ours-tabs.page-tabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}html.ours-sa header .wordmark.pg-title::after{display:none!important}html.ours-sa header .wordmark.pg-title{pointer-events:none!important;cursor:default}html.ours-sa .auth-screen.sa-welcome{background:#000!important;padding:0!important;display:block!important;place-items:initial!important;animation:none!important;color:#fff}
+html.ours-sa .auth-screen.sa-welcome>.auth-card{position:absolute;inset:0;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;animation:none!important;display:block!important;overflow:hidden}
+html.ours-sa .auth-screen.sa-welcome>.auth-card::before,html.ours-sa .auth-screen.sa-welcome .auth-head{display:none!important}
+html.ours-sa .auth-screen.sa-welcome .auth-body{position:absolute;inset:0;padding:0!important;display:block!important}
+html.ours-sa .sw-art{position:absolute;inset:0 0 auto 0;height:68%;animation:swRise 1.6s cubic-bezier(.2,.8,.2,1) both}
+html.ours-sa .sw-art svg{width:100%;height:100%;display:block}
+@keyframes swRise{from{opacity:0;transform:translateY(16px) scale(1.04)}to{opacity:1;transform:none}}
+html.ours-sa .sw-low{position:absolute;left:0;right:0;bottom:0;padding:0 max(24px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;max-width:520px;margin:0 auto;animation:pzUp .8s .5s both}
+html.ours-sa .sw-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:22px;color:#fff}
+html.ours-sa .sw-brand svg{width:34px;height:34px;fill:#fff}.sw-brand b{font-size:32px;font-weight:700;letter-spacing:-.02em}
+html.ours-sa .sw-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:transform .15s,opacity .2s}
+html.ours-sa .sw-btn:active{transform:scale(.98);opacity:.85}
+html.ours-sa .auth-screen .sw-btn.light{background:var(--sw-w,#fff)!important;color:var(--sw-k,#000)!important}html.ours-sa .auth-screen .sw-btn.dark{background:#2c2c2e!important;color:#fff!important}
+html.ours-sa .sa-welcome .auth-msg{color:#ff9a9a!important;text-align:center;margin:0!important}
+html.ours-sa .auth-screen.sa-mail{background:#000 radial-gradient(120% 60% at 50% 30%,rgba(255,140,80,.22),transparent 60%)!important}
+html.ours-sa .auth-screen.sa-mail>.auth-card{background:#1c1c1e!important;color:#fff;position:relative}
+html.ours-sa .auth-screen.sa-mail .auth-head{background:#1c1c1e!important;padding-left:56px!important}
+html.ours-sa .auth-screen.sa-mail .auth-head h2{color:#fff!important}
+html.ours-sa .auth-screen.sa-mail .auth-head p{display:none}
+html.ours-sa .auth-screen.sa-mail :is(input){background:#2c2c2e!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:48px;font-size:16px!important}
+html.ours-sa .auth-screen.sa-mail label{color:#c7c7cc}
+html.ours-sa .auth-screen.sa-mail .auth-tabs{background:#2c2c2e!important}
+html.ours-sa .auth-screen.sa-mail .auth-card .auth-btn{background:var(--sw-w,#fff)!important;color:var(--sw-k,#000)!important;border-radius:14px!important;min-height:52px}
+html.ours-sa .auth-screen.sa-mail .auth-link{color:#c7c7cc!important}
+html.ours-sa .sw-back{position:absolute;top:14px;left:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#2c2c2e;color:#fff;display:grid;place-items:center;cursor:pointer}
+html.ours-sa .auth-screen.dim.page{background:var(--bg,#f2f2f7)!important;padding:0!important;place-items:stretch!important;align-items:stretch!important;justify-content:stretch!important;animation:none!important}
 html.ours-sa .auth-screen.page.dim>.auth-card{width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--bg,#f2f2f7)!important;animation:none!important;padding-top:env(safe-area-inset-top,0px)}
 html.ours-sa .auth-screen.page>.auth-card::before{display:none!important}
 html.ours-sa .auth-screen.page.nav-in>.auth-card{animation:pgIn .34s cubic-bezier(.2,.9,.3,1) both!important}
@@ -1038,7 +1063,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-17-233735";
+  const APP_VERSION="2026-12-18-161910";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -1181,6 +1206,29 @@ window.OursPush=(function(){
     document.addEventListener("keydown",e=>{ if(e.key==="Escape" && screen && !screen.hidden && screen.classList.contains("dim")) hide(); });
 
     /* ---------- Anmelden / Konto erstellen ---------- */
+    // Eigenständige App: Startbildschirm wie eine iOS-App – Sternenhimmel mit leuchtendem Horizont, Name, Knöpfe unten
+    function saWelcome(){
+      const rnd=i=>{ const x=Math.sin(i*12.9898+78.233)*43758.5453; return x-Math.floor(x); };
+      const stars=Array.from({length:90},(_,i)=>`<circle cx="${(rnd(i)*100).toFixed(2)}" cy="${(rnd(i+500)*54).toFixed(2)}" r="${(.08+rnd(i+900)*.18).toFixed(2)}" opacity="${(.25+rnd(i+1300)*.7).toFixed(2)}"/>`).join("");
+      show("","",`<div class="sw-art" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs>
+          <radialGradient id="swGlow" cx="50%" cy="57%" r="50%"><stop offset="0" stop-color="#fff2dc" stop-opacity="1"/><stop offset=".08" stop-color="#ffc27a" stop-opacity=".85"/><stop offset=".3" stop-color="#e2683a" stop-opacity=".35"/><stop offset=".65" stop-color="#7a2418" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <radialGradient id="swSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe2b8" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="swPlanet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1410"/><stop offset=".25" stop-color="#050505"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <linearGradient id="swRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffe3c2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <g fill="#fff">${stars}</g><ellipse cx="50" cy="57" rx="70" ry="30" fill="url(#swGlow)"/>
+          <path d="M-20 70 Q50 44 120 70 L120 120 L-20 120Z" fill="url(#swPlanet)"/><path d="M-20 70 Q50 44 120 70" fill="none" stroke="url(#swRim)" stroke-width=".45"/>
+          <ellipse cx="50" cy="57" rx="16" ry="3.2" fill="url(#swSun)"/><ellipse cx="50" cy="57.1" rx="40" ry=".35" fill="#ffe8c8" opacity=".55"/></svg></div>
+        <div class="sw-low"><div class="sw-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="9" width="3" height="6" rx="1"/><rect x="5.8" y="6.8" width="3.2" height="10.4" rx="1.2"/><rect x="15" y="6.8" width="3.2" height="10.4" rx="1.2"/><rect x="18.2" y="9" width="3" height="6" rx="1"/><path d="M9 12h6" stroke="currentColor" stroke-width="2"/></svg><b>${esc(PAGE.label||"Gym")}</b></div>
+          <button type="button" class="sw-btn light" id="swGoogle">${GOOGLE}Mit Google fortfahren</button>
+          <button type="button" class="sw-btn dark" id="swMail"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Mit E-Mail fortfahren</button>
+          <p class="auth-msg" id="authMsg" hidden></p></div>`);
+      screen.classList.add("sa-welcome"); screen.classList.remove("sa-mail");
+      $a("#swMail").onclick=()=>{ if(window.OursHaptic) OursHaptic(); loginView("login"); };
+      $a("#swGoogle").onclick=async()=>{ msg(""); const prov=new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
+        try{ await auth.signInWithPopup(prov); }
+        catch(err){ if(err&&(err.code==="auth/popup-closed-by-user"||err.code==="auth/cancelled-popup-request")) return;
+          if(err&&err.code==="auth/popup-blocked"){ try{ await auth.signInWithRedirect(prov); return; }catch(e){} } msg(errText(err),true); } };
+    }
     function loginView(mode){
       const reg=mode==="register", join=parseJoin();
       show("Ours",
@@ -1198,6 +1246,11 @@ window.OursPush=(function(){
         ${reg?"":`<button class="auth-link" type="button" id="authForgot">Passwort vergessen?</button>`}
         <div class="auth-or"><span>oder</span></div>
         <button class="auth-btn alt auth-google" type="button" id="authGoogle">${GOOGLE}Mit Google ${reg?"registrieren":"anmelden"}</button>`);
+      screen.classList.remove("sa-welcome"); screen.classList.toggle("sa-mail",!!window.OURS_STANDALONE&&!join);
+      if(window.OURS_STANDALONE&&!join){ const h=screen.querySelector(".auth-head h2"); if(h) h.textContent=reg?"Konto erstellen":"Mit E-Mail anmelden";
+        const g=$a("#authGoogle"), o=screen.querySelector(".auth-or"); if(g) g.remove(); if(o) o.remove();
+        screen.querySelector(".auth-card").insertAdjacentHTML("afterbegin",'<button type="button" class="sw-back" id="swBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+        $a("#swBack").onclick=()=>saWelcome(); }
       screen.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>loginView(b.dataset.mode));
       // in der iPhone-App nicht automatisch fokussieren (sonst verrutschen die Felder unter der Tastatur)
       if(!window.Capacitor) (reg?$a("#authName"):$a("#authMail")).focus();
@@ -1217,7 +1270,7 @@ window.OursPush=(function(){
         try{ reg ? await auth.createUserWithEmailAndPassword(mail,pw) : await auth.signInWithEmailAndPassword(mail,pw); }
         catch(err){ msg(errText(err),true); $a("#authGo").disabled=false; }
       };
-      $a("#authGoogle").onclick=async()=>{
+      if($a("#authGoogle")) $a("#authGoogle").onclick=async()=>{
         msg(""); const prov=new firebase.auth.GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
         try{ await auth.signInWithPopup(prov); }
         catch(err){
@@ -1900,7 +1953,7 @@ window.OursPush=(function(){
     }
 
     auth.onAuthStateChanged(async u=>{
-      if(!u){ if(user){ location.reload(); return; } loginView(parseJoin()||/^#friend-/.test(location.hash)?"register":"login"); return; }
+      if(!u){ if(user){ location.reload(); return; } if(window.OURS_STANDALONE&&!parseJoin()&&!/^#friend-/.test(location.hash)){ saWelcome(); return; } loginView(parseJoin()||/^#friend-/.test(location.hash)?"register":"login"); return; }
       user=u;
       if(bootT) clearTimeout(bootT); bootT=setTimeout(()=>{ bootT=null; if(!started) show(PAGE.label,"",`<p class="auth-note">Lädt …</p>`); },1500);
       try{
