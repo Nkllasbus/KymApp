@@ -1,6 +1,6 @@
 # Übungs-Animationen (Gemini)
 
-Ablauf: Niklas schreibt „nächster“ → Claude gibt den fertigen Prompt der nächsten offenen Übung (Reihenfolge unten). Niklas schickt das GIF im Chat (oder lädt es nach `entwicklung/gemini/<img>_v2.gif`) → `python3 entwicklung/gif2webp.py entwicklung/gemini/<img>_v2.gif gym-anim/<img>.webp 150`, `<img>` in `ANIM` eintragen, `GA_V` hochzählen, Status hier auf „fertig“ setzen.
+Ablauf: Niklas schreibt „nächster“ → Claude gibt den fertigen Prompt der nächsten offenen Übung (Reihenfolge unten). Niklas schickt das GIF im Chat (oder lädt es nach `entwicklung/gemini/<img>_v2.gif`) → `python3 entwicklung/gif2webp.py entwicklung/gemini/<img>_v2.gif gym-anim/<img>.webp 150`, `<img>` in `ANIM` eintragen, `GA_V` hochzählen, Status hier auf „fertig“ setzen. Zeigt ein GIF in die falsche Richtung (Kopf rechts / Blick nach links), mit `--flip` spiegeln.
 
 ## Grund-Prompt ({ex} und {mv} ersetzen)
 
@@ -15,6 +15,8 @@ Style: clean modern 2D illustration with soft shading and smooth outlines, like 
 
 Equipment: only what the exercise needs in medium gray or dark gray metal tones. Nothing white or very light.
 
+Direction: the person always faces the right side of the image. Standing or sitting upright: face and chest point to the right. Lying or reclining on a bench or the floor: head on the left side, feet on the right side.
+
 Camera: fixed side view, the whole body and all equipment fully visible and centered, nothing cut off at the edges, square 1:1 format, a little empty space around everything.
 
 Background: completely plain pure white (#FFFFFF), perfectly flat. No floor, no shadow under the person, no gradient, no vignette, no text, no logo, no watermark.
@@ -27,7 +29,7 @@ Background: completely plain pure white (#FFFFFF), perfectly flat. No floor, no 
 | 0 | Barbell_Squat | Kniebeugen | fertig (18.12.2026) | barbell back squat | – |
 | 1 | Pullups | Klimmzüge | fertig (18.12.2026) | pull-up | hangs from the bar with straight arms and feet off the ground, knees slightly bent and crossed behind, then pulls the body up until the chin is above the bar, then lowers back down to a full hang. The feet never touch the floor |
 | 2 | Barbell_Bench_Press_-_Medium_Grip | Bankdrücken | fertig (18.12.2026) | barbell bench press | lies on a flat bench, lowers the barbell slowly to the middle of the chest, then presses it up until the arms are straight |
-| 3 | Barbell_Incline_Bench_Press_-_Medium_Grip | Schrägbankdrücken | neu im neuen Stil | incline barbell bench press | lies on a bench tilted about 30 degrees, lowers the barbell to the upper chest, then presses it up until the arms are straight |
+| 3 | Barbell_Incline_Bench_Press_-_Medium_Grip | Schrägbankdrücken | fertig (18.12.2026, gespiegelt mit --flip) | incline barbell bench press | lies on a bench tilted about 30 degrees, lowers the barbell to the upper chest, then presses it up until the arms are straight |
 | 4 | Butterfly | Butterfly | neu im neuen Stil | butterfly machine chest fly | sits upright in a butterfly (pec deck) machine, arms open to the sides, then brings the handles together in front of the chest and opens them slowly again |
 | 5 | Dumbbell_Bench_Press | Kurzhantel-Bankdrücken | offen | dumbbell bench press | lies on a flat bench with a dumbbell in each hand, lowers them to the sides of the chest, then presses them up until the arms are straight |
 | 6 | Dumbbell_Flyes | Kurzhantel-Flys | offen | dumbbell chest fly | lies on a flat bench with dumbbells above the chest, opens the arms wide in an arc with slightly bent elbows, then brings them back together above the chest |

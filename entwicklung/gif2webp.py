@@ -1,6 +1,7 @@
 """Gemini-GIF → kleines animiertes WebP mit durchsichtigem Hintergrund.
-Aufruf: python3 entwicklung/gif2webp.py <eingabe.gif|.mp4> <ausgabe.webp> <größe> [--edge] [--half]
---edge: Figur schaut über eine Kante (die gezeichnete Linie unten wird abgeschnitten)."""
+Aufruf: python3 entwicklung/gif2webp.py <eingabe.gif|.mp4> <ausgabe.webp> <größe> [--edge] [--half] [--flip]
+--edge: Figur schaut über eine Kante (die gezeichnete Linie unten wird abgeschnitten).
+--flip: spiegelt die Animation (Kopf links / Blick nach rechts wie bei den anderen Übungen)."""
 import sys
 from PIL import Image, ImageSequence
 src, dst, size = sys.argv[1], sys.argv[2], int(sys.argv[3]); edge = "--edge" in sys.argv; still = "--still" in sys.argv
@@ -17,6 +18,8 @@ else:
     im = Image.open(src)
     frames = [f.convert("RGBA").copy() for f in ImageSequence.Iterator(im)]
     durs = [f.info.get("duration", 100) for f in ImageSequence.Iterator(Image.open(src))]
+if "--flip" in sys.argv:  # spiegeln, damit alle Übungen in dieselbe Richtung zeigen
+    frames = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames]
 if "--half" in sys.argv:  # nur wenn die Datei zu groß wird: jedes 2. Bild
     frames = frames[::2]; durs = [d * 2 for d in durs[::2]]
 bb = None
