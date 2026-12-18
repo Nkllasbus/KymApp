@@ -26,7 +26,7 @@ Background: completely plain pure white (#FFFFFF), perfectly flat. No floor, no 
 |---|---|---|---|---|---|
 | 0 | Barbell_Squat | Kniebeugen | fertig (18.12.2026) | barbell back squat | – |
 | 1 | Pullups | Klimmzüge | fertig (18.12.2026) | pull-up | hangs from the bar with straight arms and feet off the ground, knees slightly bent and crossed behind, then pulls the body up until the chin is above the bar, then lowers back down to a full hang. The feet never touch the floor |
-| 2 | Barbell_Bench_Press_-_Medium_Grip | Bankdrücken | neu im neuen Stil | barbell bench press | lies on a flat bench, lowers the barbell slowly to the middle of the chest, then presses it up until the arms are straight |
+| 2 | Barbell_Bench_Press_-_Medium_Grip | Bankdrücken | fertig (18.12.2026) | barbell bench press | lies on a flat bench, lowers the barbell slowly to the middle of the chest, then presses it up until the arms are straight |
 | 3 | Barbell_Incline_Bench_Press_-_Medium_Grip | Schrägbankdrücken | neu im neuen Stil | incline barbell bench press | lies on a bench tilted about 30 degrees, lowers the barbell to the upper chest, then presses it up until the arms are straight |
 | 4 | Butterfly | Butterfly | neu im neuen Stil | butterfly machine chest fly | sits upright in a butterfly (pec deck) machine, arms open to the sides, then brings the handles together in front of the chest and opens them slowly again |
 | 5 | Dumbbell_Bench_Press | Kurzhantel-Bankdrücken | offen | dumbbell bench press | lies on a flat bench with a dumbbell in each hand, lowers them to the sides of the chest, then presses them up until the arms are straight |
