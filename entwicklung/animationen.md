@@ -17,7 +17,7 @@ Equipment: only what the exercise needs in medium gray or dark gray metal tones.
 
 Direction: the person always faces the right side of the image. Standing or sitting upright: face and chest point to the right. Lying or reclining on a bench or the floor: head on the left side, feet on the right side.
 
-Camera: fixed side view, the whole body and all equipment fully visible and centered, nothing cut off at the edges, square 1:1 format, a little empty space around everything.
+Camera: fixed side view, the whole body and all equipment fully visible and centered, nothing cut off at the edges, square 1:1 format, a little empty space around everything – also above the highest point of the movement (arms or weights overhead must stay fully inside the image).
 
 Background: completely plain pure white (#FFFFFF), perfectly flat. No floor, no shadow under the person, no gradient, no vignette, no text, no logo, no watermark.
 ```
@@ -42,7 +42,7 @@ Background: completely plain pure white (#FFFFFF), perfectly flat. No floor, no 
 | 13 | One-Arm_Dumbbell_Row | Kurzhantelrudern einarmig | fertig (18.12.2026) | one-arm dumbbell row | supports one knee and one hand on a bench, pulls a dumbbell with the other arm up to the side of the body, then lowers it again |
 | 14 | Barbell_Deadlift | Kreuzheben | fertig (18.12.2026) | barbell deadlift | stands behind a barbell on the floor, bends down with a straight back, grips it and stands up tall, then lowers it back to the floor |
 | 15 | Hyperextensions_Back_Extensions | Hyperextensions | fertig (18.12.2026) | back extension on a hyperextension bench | lies face down on a back extension bench with the hips on the pad, lowers the upper body forward, then raises it until the body is straight |
-| 16 | Barbell_Shoulder_Press | Schulterdrücken (Langhantel) | offen | standing barbell overhead press | stands upright holding a barbell at shoulder height, presses it straight overhead until the arms are straight, then lowers it back to the shoulders |
+| 16 | Barbell_Shoulder_Press | Schulterdrücken (Langhantel) | fertig (18.12.2026) | standing barbell overhead press | stands upright holding a barbell at shoulder height, presses it straight overhead until the arms are straight, then lowers it back to the shoulders |
 | 17 | Dumbbell_Shoulder_Press | Schulterdrücken (Kurzhantel) | offen | seated dumbbell shoulder press | sits on a bench with back support, presses two dumbbells from shoulder height up overhead, then lowers them again |
 | 18 | Side_Lateral_Raise | Seitheben | offen | dumbbell lateral raise | stands upright with a dumbbell in each hand, raises the arms out to the sides up to shoulder height, then lowers them slowly |
 | 19 | Front_Dumbbell_Raise | Frontheben | offen | dumbbell front raise | stands upright with dumbbells in front of the thighs, raises the arms straight forward up to shoulder height, then lowers them slowly |
