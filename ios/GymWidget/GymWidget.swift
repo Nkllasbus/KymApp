@@ -1,53 +1,6 @@
 import WidgetKit
 import SwiftUI
 
-// MARK: - Daten (legt die App über WidgetBridge in die App Group)
-
-let appGroup = "group.de.nkllasbus.kym"
-
-struct WColors: Decodable {
-    var bg = "#0b0b0d", card = "#1c1c1f", ink = "#f2f2f7", muted = "#8e8e93", tint = "#B0303A", on = "#ffffff"
-    var gym = "#5f75ad", akt = "#bf8f4a", team = "#55896c", game = "#b5555b"
-}
-struct WItem: Decodable, Hashable {
-    var n: String
-    var t: String
-    var dur: Int
-    var k: String
-    var ok: Bool
-    var ex: Int
-}
-struct WDay: Decodable, Hashable {
-    var d: String
-    var items: [WItem]
-}
-struct WPlan: Decodable {
-    var v: Int = 1
-    var c = WColors()
-    var dark = true
-    var days: [WDay] = []
-}
-
-func loadPlan() -> WPlan? {
-    var raw: Data?
-    if let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) {
-        raw = try? Data(contentsOf: dir.appendingPathComponent("plan.json"))
-    }
-    if raw == nil, let s = UserDefaults(suiteName: appGroup)?.string(forKey: "plan") { raw = s.data(using: .utf8) }
-    guard let data = raw else { return nil }
-    return try? JSONDecoder().decode(WPlan.self, from: data)
-}
-
-extension Color {
-    init(hex: String) {
-        var s = hex.trimmingCharacters(in: .whitespaces)
-        if s.hasPrefix("#") { s.removeFirst() }
-        if s.count == 3 { s = s.map { "\($0)\($0)" }.joined() }
-        let v = UInt64(s, radix: 16) ?? 0
-        self.init(.sRGB, red: Double((v >> 16) & 255) / 255, green: Double((v >> 8) & 255) / 255, blue: Double(v & 255) / 255, opacity: 1)
-    }
-}
-
 let isoFmt: DateFormatter = {
     let f = DateFormatter(); f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"; return f
 }()
@@ -77,10 +30,10 @@ struct PlanEntry: TimelineEntry {
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> PlanEntry { PlanEntry(date: Date(), plan: samplePlan()) }
     func getSnapshot(in context: Context, completion: @escaping (PlanEntry) -> Void) {
-        completion(PlanEntry(date: Date(), plan: loadPlan() ?? (context.isPreview ? samplePlan() : nil)))
+        completion(PlanEntry(date: Date(), plan: WPlan.load() ?? (context.isPreview ? samplePlan() : nil)))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PlanEntry>) -> Void) {
-        let plan = loadPlan(), now = Date(), cal = Calendar.current
+        let plan = WPlan.load(), now = Date(), cal = Calendar.current
         var dates: [Date] = [now]
         // nach jedem Training des Tages weiterschalten, außerdem jede Mitternacht
         if let p = plan {
