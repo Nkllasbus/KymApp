@@ -1,9 +1,37 @@
 import Foundation
 import SwiftUI
+import UIKit
+import CryptoKit
 
-/// Gemeinsame Daten von App und Widget (App Group). Die App schreibt den Plan der nächsten 14 Tage, das Widget liest ihn.
+/// Gemeinsame Daten von App und Widget. Die App schreibt den Plan der nächsten 14 Tage, das Widget liest ihn:
+/// 1. über die App Group (Name aus dem Signaturprofil, Sideloadly kann ihn ändern)
+/// 2. sonst über das Internet: Firebase widget/<schlüssel> (Schlüssel aus der Geräte-ID des Herstellers, gleich für App und Widget)
 enum Shared {
-    static let group = "group.de.nkllasbus.kym"
+    static let defaultGroup = "group.de.nkllasbus.kym"
+    static let dbURL = "https://oursapp-ff4cf-default-rtdb.europe-west1.firebasedatabase.app"
+
+    /// tatsächliche App Group aus embedded.mobileprovision (sonst der eingetragene Name)
+    static let group: String = {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url),
+              let start = data.range(of: Data("<?xml".utf8)),
+              let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex) else { return defaultGroup }
+        let plistData = data.subdata(in: start.lowerBound..<end.upperBound)
+        guard let pl = try? PropertyListSerialization.propertyList(from: plistData, format: nil) as? [String: Any],
+              let ent = pl["Entitlements"] as? [String: Any],
+              let groups = ent["com.apple.security.application-groups"] as? [String] else { return defaultGroup }
+        return groups.first { $0.contains("kym") } ?? groups.first ?? defaultGroup
+    }()
+
+    /// ob der gemeinsame Ordner wirklich da ist
+    static var groupWorks: Bool { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil }
+
+    /// Schlüssel für den Weg übers Internet (nicht zu erraten, gleich in App und Widget)
+    static var webKey: String? {
+        guard let v = UIDevice.current.identifierForVendor?.uuidString else { return nil }
+        let h = SHA256.hash(data: Data(("kym-widget-" + v).utf8))
+        return h.map { String(format: "%02x", $0) }.joined().prefix(32).description
+    }
 }
 
 struct WColors: Codable, Hashable {
@@ -31,6 +59,18 @@ struct WPlan: Codable {
     private static var fileURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: Shared.group)?.appendingPathComponent("plan.json")
     }
+
+    /// Plan übers Internet (Firebase widget/<schlüssel>.j)
+    static func loadWeb() async -> WPlan? {
+        guard let k = Shared.webKey, let url = URL(string: "\(Shared.dbURL)/widget/\(k)/j.json") else { return nil }
+        var req = URLRequest(url: url); req.timeoutInterval = 12; req.cachePolicy = .reloadIgnoringLocalCacheData
+        guard let (data, _) = try? await URLSession.shared.data(for: req),
+              let str = try? JSONDecoder().decode(String.self, from: data),
+              let d = str.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(WPlan.self, from: d)
+    }
+
+    var json: String { (try? JSONEncoder().encode(self)).flatMap { String(data: $0, encoding: .utf8) } ?? "" }
 
     static func load() -> WPlan? {
         var raw: Data?

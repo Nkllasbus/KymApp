@@ -4,6 +4,7 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(Session.self) private var session
     @Environment(Looks.self) private var looks
+    @Environment(GymStore.self) private var gym
     @Environment(\.theme) private var th
     @Environment(\.dismiss) private var dismiss
     @State private var askOut = false
@@ -25,6 +26,15 @@ struct ProfileView: View {
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                         ForEach(Theme.all) { t in ThemeTile(t: t, on: t.id == looks.theme.id) { looks.set(t) } }
                     }
+                    SectionLabel(text: "Widget")
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(Shared.groupWorks ? "Direkt verbunden" : "Direkt: nicht verfügbar", systemImage: Shared.groupWorks ? "checkmark.circle.fill" : "xmark.circle")
+                        Label(gym.widgetWeb == true ? "Über Internet: verbunden" : gym.widgetWeb == false ? "Über Internet: keine Berechtigung" : "Über Internet: wartet …",
+                              systemImage: gym.widgetWeb == true ? "checkmark.circle.fill" : "xmark.circle")
+                    }
+                    .font(.subheadline).foregroundStyle(th.inkC)
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(th.surfaceC, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     Button(role: .destructive) { askOut = true } label: {
                         Text("Abmelden").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
                             .foregroundStyle(.red).background(th.surfaceC, in: RoundedRectangle(cornerRadius: 16, style: .continuous))

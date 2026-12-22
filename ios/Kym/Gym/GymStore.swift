@@ -33,6 +33,9 @@ final class GymStore {
     private(set) var uid = ""
     @ObservationIgnored private var handles: [(DatabaseReference, DatabaseHandle)] = []
     @ObservationIgnored private var widgetTask: Task<Void, Never>?
+    @ObservationIgnored private var lastWidget = ""
+    /// Widget-Daten zuletzt erfolgreich übers Internet abgelegt
+    var widgetWeb: Bool?
     private var db: DatabaseReference { DB.root }
 
     // MARK: Laden
@@ -329,7 +332,20 @@ final class GymStore {
             }
             let th = self.widgetTheme
             let p = WPlan(v: 1, c: th.widgetColors, dark: th.dark, days: days)
-            if p.save() { WidgetCenter.shared.reloadAllTimelines() }
+            let j = p.json
+            guard j != self.lastWidget else { return }
+            self.lastWidget = j
+            p.save()
+            // zweiter Weg übers Internet, falls die App Group nach dem Signieren fehlt
+            if let k = Shared.webKey, !self.uid.isEmpty {
+                DB.root.child("widget/\(k)").setValue(["u": self.uid, "at": DB.nowMs, "j": j]) { err, _ in
+                    Task { @MainActor [weak self] in
+                        if err != nil { self?.lastWidget = ""; self?.widgetWeb = false } else { self?.widgetWeb = true }
+                        WidgetCenter.shared.reloadAllTimelines()
+                    }
+                }
+            }
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 }

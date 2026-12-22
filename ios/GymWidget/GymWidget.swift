@@ -33,7 +33,14 @@ struct Provider: TimelineProvider {
         completion(PlanEntry(date: Date(), plan: WPlan.load() ?? (context.isPreview ? samplePlan() : nil)))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PlanEntry>) -> Void) {
-        let plan = WPlan.load(), now = Date(), cal = Calendar.current
+        Task {
+            var plan = WPlan.load()
+            if plan == nil { plan = await WPlan.loadWeb() }
+            completion(timeline(plan))
+        }
+    }
+    func timeline(_ plan: WPlan?) -> Timeline<PlanEntry> {
+        let now = Date(), cal = Calendar.current
         var dates: [Date] = [now]
         // nach jedem Training des Tages weiterschalten, außerdem jede Mitternacht
         if let p = plan {
@@ -42,7 +49,8 @@ struct Provider: TimelineProvider {
         var mid = cal.startOfDay(for: now)
         for _ in 0..<7 { mid = cal.date(byAdding: .day, value: 1, to: mid)!; dates.append(mid.addingTimeInterval(5)) }
         let entries = Array(Set(dates)).sorted().map { PlanEntry(date: $0, plan: plan) }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        // ohne Daten bald erneut versuchen
+        return Timeline(entries: entries, policy: plan == nil ? .after(now.addingTimeInterval(15 * 60)) : .atEnd)
     }
 }
 
