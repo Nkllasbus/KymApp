@@ -1,0 +1,22 @@
+{
+  "appId": "de.nkllasbus.kym",
+  "appName": "Gym",
+  "webDir": "www",
+  "server": {
+    "url": "https://nkllasbus.github.io/KymApp/gym.html",
+    "allowNavigation": [
+      "nkllasbus.github.io"
+    ]
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0b0b0d",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    }
+  }
+}

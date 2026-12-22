@@ -1,0 +1,91 @@
+# Baut die iPhone-App mit Plan-Widget (unsigniert). Sideloadly signiert sie beim Installieren mit deiner Apple-ID.
+name: iPhone-App bauen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/ios-app.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: ios-app
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten
+        run: |
+          npm install --no-audit --no-fund
+          gem list -i xcodeproj || sudo gem install xcodeproj --no-document
+      - name: iOS-Projekt anlegen
+        run: |
+          npx cap add ios
+          npx cap sync ios
+      - name: Widget hinzufügen
+        run: ruby native/add_widget.rb ios/App native
+      - name: Symbol und Einstellungen
+        run: |
+          cp assets/icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+          PL=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Gym" $PL
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" $PL
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $PL
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleURLTypes" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" $PL
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" $PL
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLName string de.nkllasbus.kym" $PL
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" $PL
+          /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string kym" $PL
+          /usr/libexec/PlistBuddy -c "Delete :WKAppBoundDomains" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :WKAppBoundDomains array" $PL
+          /usr/libexec/PlistBuddy -c "Add :WKAppBoundDomains:0 string nkllasbus.github.io" $PL
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" $PL || /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string 1.0.${{ github.run_number }}" $PL
+          WP=ios/App/GymWidget/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.${{ github.run_number }}" $WP
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' $PL)" $WP
+      - name: Bauen (ohne Signatur)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          set -o pipefail
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E "error:|warning: .*GymWidget|BUILD FAILED" "$RUNNER_TEMP/build.log" | head -80; tail -n 60 "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -n 20 "$RUNNER_TEMP/build.log"
+      - name: IPA packen (Berechtigungen für die App Group eintragen)
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir -p Payload
+          cp -R App.xcarchive/Products/Applications/App.app Payload/
+          ls Payload/App.app/PlugIns
+          codesign --force -s - --entitlements "$GITHUB_WORKSPACE/app/native/GymWidget/GymWidget.entitlements" Payload/App.app/PlugIns/GymWidget.appex
+          codesign --force -s - --entitlements "$GITHUB_WORKSPACE/app/native/App.entitlements" Payload/App.app
+          codesign -d --entitlements - Payload/App.app/PlugIns/GymWidget.appex || true
+          zip -qry Gym.ipa Payload
+          ls -la Gym.ipa
+      - name: Fehlerprotokoll bereitstellen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f "$RUNNER_TEMP/build.log" || echo "kein Build-Log" > "$RUNNER_TEMP/build.log"
+          gh release delete build-log --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create build-log "$RUNNER_TEMP/build.log" --repo "$GITHUB_REPOSITORY" --title "Build-Protokoll (Fehler)" --notes "Nur zur Fehlersuche." --prerelease
+      - name: Als Download bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete build-log --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release delete app-neueste --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create app-neueste "$RUNNER_TEMP/Gym.ipa" --repo "$GITHUB_REPOSITORY" \
+            --title "Gym iPhone-App (neueste)" --notes "Zum Installieren mit Sideloadly. Gebaut am $(date '+%d.%m.%Y %H:%M') UTC." --latest
