@@ -5,7 +5,8 @@ KymApp ist die eigenständige Gym-App von Niklas (GitHub `Nkllasbus`), seit 16.1
 Ziel (Niklas): Diese App wird zuerst perfekt gemacht – Design, KI-Agenten und Funktionen. Danach richten sich alle anderen Apps (Ours, Finanzen) nach ihr.
 
 ## Arbeitsregeln (von Niklas festgelegt)
-- **Nach jeder fertigen, getesteten Änderung sofort hochladen** (push auf `main` in `Nkllasbus/KymApp`). Niklas will nicht jedes Mal darum bitten.
+- **Seit 30.12.2026: Änderungen erst als Artefakt zum Testen geben** (lauffähige Seite mit Firebase-Attrappe und Beispieldaten). Auf die Webseite (push auf `main`) kommt etwas erst, wenn Niklas „okay“ sagt. Bis dahin im Nebenzweig sichern.
+- Offen: Kalender wie iOS (ohne Knöpfe unten, „⋯“-Menü, normale Tageseinträge) liegt in `claude/kalender-ios`, Test-Artefakt https://claude.ai/artifact/W1fxdsBBXjB9ybgwwdKPwS.
 - Das alte Repo `Nkllas/Dateideen` **nicht anfassen**.
 - Firebase-Regeln und Cloudflare-Worker kann Claude nicht selbst ändern: Datei an Niklas geben, er fügt sie ein.
 - **Niemals** API-Schlüssel, den Enable-Banking-Schlüssel (.pem), `FIN_SECRET` oder Client-Secrets im Chat oder auf GitHub. Sie gehören nur in die Cloudflare-Secrets. Bank-PINs/Passwörter werden nirgends gespeichert.
