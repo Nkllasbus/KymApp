@@ -1398,6 +1398,33 @@ body.ik-on #head,body.ik-on #pfBtn{visibility:hidden}
 .ik-backrow button{border:0;background:var(--surface);color:var(--tint);border-radius:999px;font:inherit;font-weight:700;padding:9px 16px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#ik *,#ik-over *{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
+<style id="ov-css">
+.ov{display:flex;flex-direction:column;gap:12px}
+.ov button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.ov-date{margin:0 4px -2px;color:var(--muted);font-weight:600;font-size:15px}
+.ov-card{background:var(--surface);border-radius:22px;padding:14px 16px}
+.ov-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.ov-h b{font-size:17px}
+.ov .ov-h button{color:var(--tint);font-weight:600;font-size:15px}
+.ov-week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ov .ov-week button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0}
+.ov-week small{font-size:11px;font-weight:600;color:var(--muted)}
+.ov-week b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:600}
+.ov-week .today b{color:var(--tint)}.ov-week .sel b{background:var(--ink);color:var(--bg)}.ov-week .today.sel b{background:var(--tint);color:var(--th-on,#fff)}
+.ov-week span{display:flex;gap:3px;height:6px}.ov-week i{width:6px;height:6px;border-radius:50%}
+.ov-list{border-top:.5px solid var(--line);margin-top:8px;padding-top:4px}
+.ov .ov-ev{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left}
+.ov-ev i{width:4px;height:26px;border-radius:2px;flex:none}.ov-ev span{flex:1;min-width:0;font-weight:600}.ov-ev em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.ov-free{margin:10px 0 4px;color:var(--muted);text-align:center}
+.ov-card .btn.big{width:100%;margin-top:8px;border-radius:999px;background:var(--tint);color:var(--th-on,#fff);padding:13px;font-weight:700}
+.ov-ready{display:flex;align-items:baseline;gap:12px}.ov-ready b{font-size:56px;font-weight:200;line-height:1.05;font-variant-numeric:tabular-nums}.ov-ready span{font-size:19px;font-weight:700;color:var(--c)}
+.ov-meter{height:8px;border-radius:8px;background:var(--surface2,rgba(128,128,128,.2));overflow:hidden;margin:6px 0}.ov-meter i{display:block;height:100%;background:var(--tint);border-radius:8px}
+.ov-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:.5px solid var(--line)}.ov-row:last-child{border:0;padding-bottom:0}.ov-row span:last-child{color:var(--muted)}
+.ov-note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.ov-mus .mus-card{border-radius:22px;border:0}
+.ov .ov-run,.ov .ov-more{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border-radius:18px;background:var(--surface);font-weight:600}
+.ov .ov-run{background:var(--tint);color:var(--th-on,#fff)}
+.ov .mus-h{display:flex;align-items:center;gap:8px;width:100%;padding:4px}.ov .mus-h b{font-size:17px;flex:1;text-align:left}.ov .mus-h small{white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2562,7 +2589,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-30-001736";
+  const APP_VERSION="2026-12-30-014803";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -3539,7 +3566,7 @@ const PREV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"
 /* ---------- Zustand ---------- */
 let showEx=false;   // Übungen eines Tages erst nach Tipp auf den Trainingsnamen
 let root=null, exercises={}, week={}, log={}, view="week", weekOff=0, openDay=null, openGrp=new Set(), exForm=null, delSure=false;
-try{ const v=localStorage.getItem("gym.view"); view=["ex","fr","me","food","prog","run","planer"].includes(v)?v:"week"; }catch(e){}
+try{ const v=localStorage.getItem("gym.view"); view=["week","ex","fr","me","food","prog","run","planer"].includes(v)?v:"home"; }catch(e){}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function showErr(e){ $("#status").textContent=/permission/i.test(String(e&&(e.code||e.message)))?"Keine Berechtigung. Prüf die Regeln in Firebase.":"Speichern hat nicht geklappt. Prüf die Internetverbindung."; }
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -3839,10 +3866,11 @@ function render(){
   renderStreakHead();
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   if(view==="run"){ renderRun(); return; }
-  if(view==="week"){ renderWeek(); } else if(view==="fr") renderFriends(); else if(view==="me") renderMe(); else if(view==="food"&&!kOn) $("#list").innerHTML=`<div class="empty kc-off"><span class="kc-e">🍽️</span><strong>Essen-Tagebuch</strong><button class="btn primary" type="button" data-kcalon>Einschalten</button></div>`; else if(view==="food") renderFood(); else if(view==="prog") renderProg(); else if(view==="planer") renderPlaner(); else renderEx();
+  if(view==="home") renderHome(); else if(view==="week"){ renderWeek(); } else if(view==="fr") renderFriends(); else if(view==="me") renderMe(); else if(view==="food"&&!kOn) $("#list").innerHTML=`<div class="empty kc-off"><span class="kc-e">🍽️</span><strong>Essen-Tagebuch</strong><button class="btn primary" type="button" data-kcalon>Einschalten</button></div>`; else if(view==="food") renderFood(); else if(view==="prog") renderProg(); else if(view==="planer") renderPlaner(); else renderEx();
   const fab=$("#gFab"); if(fab) fab.classList.toggle("on",view==="me"||view==="fr"||view==="prog");
   homeSummary();
   if(view==="me"||(view==="fr"&&!frOpen)) $("#list").insertAdjacentHTML("afterbegin",`<div class="g-sub"><button class="tx-back" type="button" data-view="${lastTab}">‹ ${esc((GTABS.find(t=>t.id===lastTab)||GTABS[0]).label)}</button><b>${view==="me"?"Meine Angaben":"Freunde"}</b></div>`);
+  if(view==="prog") $("#list").insertAdjacentHTML("afterbegin",`<div class="ik-backrow"><button type="button" data-view="home">‹ Übersicht</button></div>`);
 }
 // Kurzinfo für die Startseite (users/<uid>/home/gym): Plan der nächsten 7 Tage, Streak, letztes Training
 let homeSumT=null, homeSumLast="";
@@ -6257,7 +6285,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- Reiter unten: Plan · Übungen · [Seiten] · Essen · Statistiken; Freunde und Meine Angaben oben rechts ---------- */
-const GTABS=[{id:"week",label:"Plan",ic:"calendar"},{id:"ex",label:"Workouts",ic:"dumbbell"},{id:"planer",label:"Planer",ic:"planer"},{id:"food",label:"Essen",ic:"food"},{id:"prog",label:"Statistiken",ic:"stats"}];
+const GTABS=[{id:"home",label:"Übersicht",ic:"home"},{id:"week",label:"Plan",ic:"calendar"},{id:"ex",label:"Workouts",ic:"dumbbell"},{id:"planer",label:"Planer",ic:"planer"},{id:"food",label:"Essen",ic:"food"}];
 let lastTab=GTABS.some(t=>t.id===view)?view:"week";
 window.OursTabs={items:GTABS,current:lastTab};
 function setView(v){ if(v==="me"&&view!=="me"){ meDraft=null; meMsg=""; } if(v==="fr"&&view!=="fr"){ frOpen=null; loadFriends(); }
@@ -6786,10 +6814,65 @@ const IK=(()=>{
   return {
     show(){ ensure(); const was=ik.hidden; ik.hidden=false; document.body.classList.add("ik-on"); if(was&&cur) sig=""; sync(); },
     hide(){ if(!ik) return; ik.hidden=true; document.body.classList.remove("ik-on"); closeOver(); },
+    events(di){ cache.delete(di); return evOn(di); },
+    open(wid,di){ calClassic=false; editId=null; setView("week"); S.sel=di; S.month=ym(di); S.mode="month"; paint(); openEvent(wid,di); },
     reset(){ if(!ik||!cur) return; if(S.mode!=="month"&&S.mode!=="year"){ S.mode="month"; paint(); } else goToday(); },
     state:S
   };
 })();
+
+/* ---------- Übersicht: die nächsten 7 Tage klein, dazu Bereitschaft, Woche, Muskeln ---------- */
+let ovSel=null;
+const ovDay=n=>{ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; };
+// Trainingsbereitschaft 0–100, grob aus den eigenen Trainings geschätzt (Belastung, Pausen, „hart“)
+function readiness(){
+  const done=mySessions().filter(x=>x.end); if(done.length<3) return null;
+  const now=Date.now(), age=x=>(now-x.start)/864e5, load=x=>(x.dur||0)/60*(x.feel==="hard"?1.3:x.feel==="easy"?.8:1);
+  const acute=done.filter(x=>age(x)<7).reduce((a,x)=>a+load(x),0), span=Math.max(1,Math.min(4,Math.max(...done.map(age))/7));
+  const chronic=done.filter(x=>age(x)<28).reduce((a,x)=>a+load(x),0)/span, ratio=chronic?acute/chronic:1;
+  const trained=new Set(done.map(x=>x.date)); let row=0; for(let k=trained.has(iso(ovDay(0)))?0:1;k<30&&trained.has(iso(ovDay(-k)));k++) row++;
+  const last=Math.max(0,dayNum(iso(ovDay(0)))-Math.max(...done.map(x=>dayNum(x.date))));
+  let v=85; if(ratio>1.15) v-=Math.min(35,(ratio-1.15)*60); else if(ratio<.6) v+=5; if(row>2) v-=(row-2)*8; if(!row) v+=8;
+  if(done.some(x=>x.feel==="hard"&&age(x)<1.2)) v-=10;
+  v=Math.round(Math.max(20,Math.min(100,v)));
+  return {v,txt:v>=70?"Gut":v>=45?"Okay":"Locker machen",col:v>=70?"#30d158":v>=45?"#ff9f0a":"#ff453a",
+    load:ratio>1.3?"Hoch":ratio<.7?"Niedrig":"Normal",last:last===0?"heute":last===1?"gestern":`vor ${last} Tagen`,row};
+}
+function renderHome(){
+  if(!(wLoaded&&tLoaded)){ $("#list").innerHTML=""; return; }
+  const days=Array.from({length:7},(_,i)=>{ const d=ovDay(i), di=iso(d); return {d,di,ev:IK.events(di)}; });
+  if(!days.some(x=>x.di===ovSel)) ovSel=days[0].di;
+  const sel=days.find(x=>x.di===ovSel), today=days[0].di;
+  const row=(a,b)=>`<div class="ov-row"><span>${a}</span><span>${b}</span></div>`;
+  const a=activeSession();
+  let h=`<div class="ov"><p class="ov-date">${days[0].d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</p>`;
+  if(a) h+=`<button type="button" class="ov-run" data-ovtrain><span>Training läuft</span><span>›</span></button>`;
+  h+=`<section class="ov-card"><div class="ov-h"><b>Die nächsten 7 Tage</b><button type="button" data-view="week">Kalender ›</button></div>
+    <div class="ov-week">${days.map(x=>`<button type="button" data-ovday="${x.di}" class="${x.di===ovSel?"sel ":""}${x.di===today?"today":""}" aria-pressed="${x.di===ovSel}" aria-label="${x.d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}: ${x.ev.length?esc(x.ev.map(e=>e.title).join(", ")):"frei"}"><small>${DSHORT[dowOf(x.di)]}</small><b>${x.d.getDate()}</b><span>${x.ev.slice(0,3).map(e=>`<i style="background:${e.col}"></i>`).join("")}</span></button>`).join("")}</div>
+    <div class="ov-list">${sel.ev.length?sel.ev.map(e=>`<button type="button" class="ov-ev" data-ovev="${esc(e.wid)}" data-di="${e.di}"><i style="background:${e.col}"></i><span>${e.done?"✓ ":""}${esc(e.title)}</span><em>${e.time||"ganztägig"}</em></button>`).join(""):`<p class="ov-free">${sel.di===today?"Heute":sel.d.toLocaleDateString("de-DE",{weekday:"long"})} frei</p>`}</div>
+    ${!a&&sel.di===today&&sel.ev.some(e=>!e.done)?`<button type="button" class="btn primary big" data-ovstart>Training starten</button>`:""}</section>`;
+  const r=readiness();
+  h+=`<section class="ov-card"><div class="ov-h"><b>Trainingsbereitschaft</b></div>${r?`<div class="ov-ready" style="--c:${r.col}"><b>${r.v}</b><span>${r.txt}</span></div><div class="ov-meter"><i style="width:${r.v}%;background:${r.col}"></i></div>
+    ${row("Belastung",r.load)}${row("Letztes Training",r.last)}${row("Tage am Stück",r.row)}<p class="ov-note">Geschätzt aus deinen Trainings</p>`:`<p class="ov-free">Ab 3 Trainings wird sie berechnet.</p>`}</section>`;
+  const mon=iso(monday(0)), sun=iso(monday(1)), week=mySessions().filter(x=>x.end&&x.date>=mon&&x.date<sun);
+  const occ=Array.from({length:7},(_,i)=>{ const d=monday(0); d.setDate(d.getDate()+i); return onDate(iso(d)); });
+  const planned=occ.reduce((n,l)=>n+l.length,0), mins=Math.round(week.reduce((n,x)=>n+(x.dur||0),0)/60), vol=week.reduce((n,x)=>n+(x.vol||0),0);
+  let game=null; for(let k=0;k<30&&!game;k++){ const di=iso(ovDay(k)); const g=IK.events(di).find(e=>kindOf(e.w)==="game"&&!e.done); if(g) game={k,e:g}; }
+  h+=`<section class="ov-card"><div class="ov-h"><b>Diese Woche</b><button type="button" data-view="prog">Statistiken ›</button></div>
+    ${row("Trainings",`${week.length} von ${planned}`)}<div class="ov-meter"><i style="width:${planned?Math.min(100,week.length/planned*100):0}%"></i></div>
+    ${row("Zeit",mins?DUR_TXT(mins):"0 min")}${vol?row("Bewegt",fmtKg(vol/1000)+" t"):""}${row("Workouts in Folge",streakOf(workouts,sessions,myUid))}
+    ${game?row("Nächstes Spiel",game.k===0?"heute":game.k===1?"morgen":`in ${game.k} Tagen`):""}</section>`;
+  h+=`<div class="ov-mus">${muscleHtml(occ)}</div>`;
+  h+=`<button type="button" class="ov-more" data-ovtrain><span>Training &amp; Historie</span><span>›</span></button></div>`;
+  $("#list").innerHTML=h;
+}
+document.addEventListener("click",e=>{
+  if(view!=="home") return;
+  const d=e.target.closest("[data-ovday]"); if(d){ ovSel=d.dataset.ovday; if(window.OursHaptic) OursHaptic(); render(); return; }
+  const ev=e.target.closest("[data-ovev]"); if(ev) return IK.open(ev.dataset.ovev,ev.dataset.di);
+  if(e.target.closest("[data-ovtrain]")){ calClassic=true; setView("week"); return; }
+  if(e.target.closest("[data-ovstart]")){ const x=IK.events(iso(ovDay(0))).find(x=>!x.done); if(x){ setView("week"); startTraining(x.w.tpl,x.wid); render(); } }
+});
 
 /* ---------- Start ---------- */
 const ourNeu=new URLSearchParams(location.search).get("neu"); if(ourNeu) history.replaceState(null,"",location.pathname);   // Direkt-Link aus dem „+“ der Leiste
