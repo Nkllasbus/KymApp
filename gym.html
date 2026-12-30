@@ -1246,13 +1246,13 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 .ik-sp{flex:1}
 .ik-cap{display:flex;align-items:center;background:var(--surface);border-radius:999px;box-shadow:0 1px 8px rgba(0,0,0,.12),inset 0 0 0 .5px var(--line);height:44px;padding:0 4px}
 #ik .ik-cap button{min-width:42px;height:44px;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:17px;transition:opacity .15s,transform .15s}
-#ik .ik-cap button:active,#ik .ik-foot button:active{opacity:.45;transform:scale(.94)}
+#ik .ik-cap button:active{opacity:.45;transform:scale(.94)}
 #ik .ik-back{padding:0 12px 0 6px;white-space:nowrap}
 #ik .ik-me{width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--th-on,#fff);font-weight:700;font-size:17px;flex:none}
 #ik .ik-cap button[aria-pressed="true"]{color:var(--tint)}
 .ik-big{font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0;padding:2px 16px 6px}
 .ik-wd{flex:none;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:600;color:var(--muted);padding:0 4px 6px;border-bottom:.5px solid var(--line)}
-.ik-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(var(--tab-total,96px) + 72px);scrollbar-width:none;position:relative}
+.ik-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(var(--tab-total,96px) + 12px);scrollbar-width:none;position:relative}
 .ik-scroll::-webkit-scrollbar{display:none}
 /* Monat */
 .ik-mt{display:grid;grid-template-columns:repeat(7,1fr);padding:14px 4px 6px}
@@ -1260,23 +1260,14 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 .ik-mt b.now{color:var(--tint)}
 .ik-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 4px}
 #ik .ik-day{position:relative;height:92px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border-top:.5px solid var(--line);text-align:center}
-.ik-fill{position:absolute;inset:3px 1.5px;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
-.ik-band{flex:1;min-height:0;background:var(--c);color:var(--f);display:flex;flex-direction:column;justify-content:flex-end;padding:0 3px 4px;overflow:hidden}
-.ik-band b{display:block;font-size:10.5px;font-weight:700;line-height:12.5px;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.02em}
-.ik-band small{display:block;font-size:9.5px;font-weight:600;line-height:11px;opacity:.85}
-/* die Tageszahl liegt oben über der ersten Farbe: diese bekommt dafür 32px zusätzlich */
-.ik-band{flex:1 1 0}
-.ik-fill.n2 .ik-band:first-child{flex:0 0 calc(32px + (100% - 32px)/2)}
-.ik-fill.n3 .ik-band:first-child{flex:0 0 calc(32px + (100% - 32px)/3)}
-.ik-fill.n2 small,.ik-fill.n3 small{display:none}
-.ik-fill.n2 .ik-band{padding-bottom:7px}.ik-fill.n2 .ik-band:first-child{padding-bottom:5px}
-.ik-fill.n3 .ik-band{padding-bottom:2px}
+.ik-chips{display:flex;flex-direction:column;gap:2px;width:100%;padding:3px 1.5px 0;min-width:0}
+.ik-chips>span{display:block;background:color-mix(in srgb,var(--c) 26%,var(--bg));color:color-mix(in srgb,var(--c) 55%,var(--ink));border-radius:4px;font-size:10px;font-weight:600;line-height:15px;padding:0 3px;white-space:nowrap;overflow:hidden;text-align:left;letter-spacing:-.02em}
+.ik-chips em{font-style:normal;font-size:10px;line-height:12px;color:var(--muted)}
+.ik-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:1px}
 .ik-num{position:relative;z-index:1;display:grid;flex:none;place-items:center;width:28px;height:28px;margin-top:5px;border-radius:50%;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
 .ik-day.we .ik-num{color:var(--muted)}
-.ik-day.has .ik-num{color:var(--f);font-weight:700}
 .ik-day.today .ik-num{background:var(--tint);color:var(--th-on,#fff);font-weight:700}
-.ik-day.today.has .ik-num{box-shadow:0 0 0 2px var(--f)}
-#ik .ik-day:active .ik-fill,#ik .ik-day:active .ik-num{opacity:.6}
+#ik .ik-day:active .ik-num{opacity:.6}
 /* Jahr */
 .ik-year h2{font-size:32px;font-weight:800;margin:0 16px;padding:10px 0 8px;border-bottom:.5px solid var(--line);letter-spacing:-.02em}
 .ik-year h2.now{color:var(--tint)}
@@ -1286,18 +1277,14 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 .ik-mm.now>b{color:var(--tint)}
 .ik-mm>span{display:grid;grid-template-columns:repeat(7,1fr);row-gap:1px}
 .ik-mm i{display:grid;place-items:center;aspect-ratio:1;font-style:normal;font-size:9px;font-weight:600;letter-spacing:-.04em;border-radius:50%;font-variant-numeric:tabular-nums}
-.ik-mm i.has{background:var(--c);color:var(--f);font-weight:800}
 .ik-mm i.today{background:var(--tint);color:var(--th-on,#fff);font-weight:800}
-.ik-mm i.today.has{box-shadow:0 0 0 1.5px var(--ink)}
 /* Liste (kompakter Monat + Tagesliste) */
 .ik-mini{flex:none;touch-action:pan-y;padding:0 4px 4px;border-bottom:.5px solid var(--line)}
 .ik-mini .ik-mg{padding:0}
 #ik .ik-mini .ik-day{height:46px;border-top:0}
-.ik-mini .ik-fill{inset:3px;border-radius:50%;width:38px;height:38px;left:50%;right:auto;transform:translateX(-50%);top:3px;bottom:auto}
-.ik-mini .ik-band,.ik-mini .ik-fill .ik-band:first-child{padding:0!important;flex:1 1 0}.ik-mini .ik-band *{display:none}
-.ik-mini .ik-num{margin-top:8px}
-.ik-mini .ik-day.sel .ik-num{box-shadow:0 0 0 2px var(--ink);width:36px;height:36px;margin-top:4px}
-.ik-mini .ik-day.sel.has .ik-num{box-shadow:0 0 0 2.5px var(--ink)}
+.ik-mini .ik-num{margin-top:4px;width:32px;height:32px}
+.ik-mini .ik-day.sel .ik-num{background:var(--ink);color:var(--bg);font-weight:700}
+.ik-mini .ik-day.sel.today .ik-num{background:var(--tint);color:var(--th-on,#fff)}
 .ik-list{padding-top:4px}
 .ik-lh{font-size:13px;font-weight:700;color:var(--muted);padding:14px 16px 6px;text-transform:uppercase}
 .ik-lh.now{color:var(--tint)}
@@ -1312,22 +1299,20 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 #ik .ik-wk{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 6px}
 .ik-wk small{font-size:11px;font-weight:600;color:var(--muted)}
 .ik-wk i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
-.ik-wk i.has{background:var(--c);color:var(--f);font-weight:700}
-.ik-wk.today i{color:var(--tint);font-weight:700}.ik-wk.today i.has{color:var(--f)}
-.ik-wk.sel i{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}
-.ik-wk.today.sel i:not(.has){background:var(--tint);color:var(--th-on,#fff)}
-.ik-wk.today.sel i{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--tint)}
+.ik-wk.today i{color:var(--tint);font-weight:700}
+.ik-wk.sel i{background:var(--ink);color:var(--bg);font-weight:700}
+.ik-wk.today.sel i{background:var(--tint);color:var(--th-on,#fff)}
 .ik-date{text-align:center;font-size:15px;font-weight:600;padding:2px 0 8px}
 .ik-pane{flex:1;min-height:0;display:flex;flex-direction:column;touch-action:pan-y}
 .ik-allday{flex:none;display:flex;gap:6px;padding:6px 8px 6px 56px;border-bottom:.5px solid var(--line);position:relative}
 .ik-allday>span{position:absolute;left:8px;top:11px;font-size:11px;color:var(--muted)}
-#ik .ik-allday button{flex:1;min-width:0;border-radius:7px;background:var(--c);color:var(--f);font-weight:700;font-size:14px;text-align:left;padding:5px 8px;white-space:nowrap;overflow:hidden}
+#ik .ik-allday button{flex:1;min-width:0;border-radius:6px;background:color-mix(in srgb,var(--c) 26%,var(--bg));color:color-mix(in srgb,var(--c) 55%,var(--ink));font-weight:700;font-size:14px;text-align:left;padding:5px 8px;white-space:nowrap;overflow:hidden}
 .ik-tl{position:relative;margin:10px 0 0;height:calc(var(--hh) * 24)}
 .ik-h{position:absolute;left:0;right:0;height:0;pointer-events:none}
 .ik-h:before{content:"";position:absolute;left:56px;right:0;top:0;border-top:.5px solid var(--line)}
 .ik-h span{position:absolute;left:0;width:48px;text-align:right;top:-7px;font-size:11px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
-#ik .ik-ev{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;border-radius:8px;background:var(--c);color:var(--f);padding:4px 8px 4px 11px;overflow:hidden;box-shadow:0 0 0 1px var(--bg);transition:transform .15s,box-shadow .15s}
-.ik-ev:before{content:"";position:absolute;left:3px;top:4px;bottom:4px;width:3px;border-radius:2px;background:var(--f);opacity:.65}
+#ik .ik-ev{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;border-radius:6px;background:color-mix(in srgb,var(--c) 26%,var(--bg));color:color-mix(in srgb,var(--c) 55%,var(--ink));padding:4px 8px 4px 12px;overflow:hidden;box-shadow:0 0 0 1px var(--bg);transition:transform .15s,box-shadow .15s}
+.ik-ev:before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:3.5px;border-radius:2px;background:var(--c)}
 .ik-ev b{display:block;font-size:14px;font-weight:700;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ik-ev small{display:block;font-size:12px;line-height:15px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ik .ik-ev.lift{transform:scale(1.03);box-shadow:0 10px 26px rgba(0,0,0,.45);z-index:5;transition:transform .15s}
@@ -1336,12 +1321,7 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 .ik-now:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--tint)}
 .ik-now span{position:absolute;right:calc(100% + 6px);top:-8px;font-size:11px;font-weight:700;line-height:18px;padding:0 4px;border-radius:5px;background:var(--tint);color:var(--th-on,#fff);font-variant-numeric:tabular-nums}
 .ik-ghost{position:absolute;left:0;width:48px;text-align:right;font-size:11px;font-weight:700;color:var(--tint);margin-top:-7px;z-index:6;background:var(--bg)}
-/* Leiste unten */
-.ik-foot{position:absolute;left:0;right:0;bottom:calc(var(--tab-total,96px) + 8px);display:flex;justify-content:space-between;align-items:center;padding:0 16px;z-index:8;pointer-events:none}
-.ik-foot>*{pointer-events:auto}
-#ik .ik-foot button{height:44px;border-radius:999px;background:var(--surface);box-shadow:0 2px 14px rgba(0,0,0,.28),inset 0 0 0 .5px var(--line);padding:0 18px;font-weight:600;font-size:16px;display:flex;align-items:center;gap:7px}
-#ik .ik-foot .go{background:var(--tint);color:var(--th-on,#fff)}
-#ik .ik-foot button.ik-run{position:absolute;left:16px;right:16px;bottom:52px;justify-content:center;background:var(--tint);color:var(--th-on,#fff)}
+#ik button.ik-run{flex:none;display:flex;justify-content:space-between;align-items:center;margin:0 12px 8px;min-height:40px;padding:0 16px;border-radius:12px;background:var(--tint);color:var(--th-on,#fff);font-weight:600;font-size:15px}
 .ik-run b{font-variant-numeric:tabular-nums}
 /* Details und Suche */
 .ik-body{padding-left:16px;padding-right:16px}
@@ -1398,7 +1378,7 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 #ik-over .ik-row input.ik-toggle:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle,white,white);box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
 #ik-over .ik-row input.ik-toggle:checked{background:#34c759}
 #ik-over .ik-row input.ik-toggle:checked:after{transform:translateX(20px)}
-@media (max-width:402px){#ik .ik-foot{padding:0 12px}#ik .ik-foot button{padding:0 14px;font-size:15px}#ik .ik-foot [data-ik=cals] span{display:none}}
+@media (max-width:402px){#ik .ik-nav{padding:8px 8px 6px;gap:6px}#ik .ik-cap button{min-width:36px}}
 /* Nachbarseiten beim Wischen (laufen am Finger mit) */
 .ik-pane,.ik-week-box,.ik-mini{position:relative}
 .ik-side{position:absolute;top:0;bottom:0;width:100%;display:flex;flex-direction:column;pointer-events:none;background:var(--bg)}
@@ -1406,7 +1386,7 @@ html[data-pgdark]{--k-gym:#8a9ed6;--k-akt:#d7aa66;--k-team:#7cb593;--k-game:#d98
 .ik-pane>.ik-side .ik-scroll{padding-bottom:0}
 .ik-under{pointer-events:none}
 /* Griffe zum Ändern der Dauer, sichtbar beim angehobenen Termin */
-.ik-ev.lift:after{content:"";position:absolute;right:14px;bottom:-5px;width:10px;height:10px;border-radius:50%;background:var(--f);box-shadow:0 0 0 2.5px var(--c)}
+.ik-ev.lift:after{content:"";position:absolute;right:14px;bottom:-5px;width:10px;height:10px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px var(--c)}
 #ik .ik-ev.lift{overflow:visible}
 @keyframes ik-up{from{transform:translateY(105%)}}
 @keyframes ik-fade{from{opacity:0}}
@@ -2582,7 +2562,7 @@ window.OursPush=(function(){
   const GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 
   // Versionsprüfung: Hat der Browser eine alte Seite aus dem Zwischenspeicher geholt, einmal neu laden
-  const APP_VERSION="2026-12-29-233933";
+  const APP_VERSION="2026-12-30-001736";
   function checkVersion(){
     try{ fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{
       if(!v || !v.v || v.v===APP_VERSION) return;
@@ -6305,7 +6285,7 @@ const IK=(()=>{
   const COLS=[["#ff453a","Rot"],["#ff9f0a","Orange"],["#ffd60a","Gelb"],["#30d158","Grün"],["#00c7be","Mint"],["#40c8e0","Türkis"],["#0a84ff","Blau"],["#5e5ce6","Indigo"],["#bf5af2","Lila"],["#ff375f","Pink"],["#ac8e68","Braun"],["#8e8e93","Grau"]];
   const KDEF={gym:"#0a84ff",akt:"#ff9f0a",team:"#30d158",game:"#ff453a"};
   const HH=56;
-  const I={back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',list:'<rect x="4" y="4.5" width="16" height="6" rx="1.5"/><path d="M4 15h16M4 19.5h16"/>',play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
+  const I={back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',list:'<rect x="4" y="4.5" width="16" height="6" rx="1.5"/><path d="M4 15h16M4 19.5h16"/>',more:'<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
   const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
   const hap=()=>{ if(window.OursHaptic) OursHaptic(); };
   const today=()=>iso(new Date());
@@ -6329,9 +6309,6 @@ const IK=(()=>{
       .map(e=>{ const c=colOf(e.w), time=timeOfW(e.w); return {...e,title:titleOf(e.w),col:c,ink:inkOn(c),time,dur:durOfW(e.w)}; });
     cache.set(di,l); return l;
   }
-  const circle=list=>{ if(!list.length) return ""; const c=list.map(e=>e.col).filter((x,i,a)=>a.indexOf(x)===i);
-    const bg=c.length===1?c[0]:`conic-gradient(${c.map((x,i)=>`${x} ${i/c.length*360}deg ${(i+1)/c.length*360}deg`).join(",")})`;
-    return `--c:${bg};--f:${inkOn(c[0])}`; };
   const span=e=>e.time?`${e.time} – ${hm(Math.min(1439,mins(e.time)+e.dur))}`:"Ganztägig";
   const longDate=di=>`${WDL[dowOf(di)]}, ${dt(di).getDate()}. ${MN[dt(di).getMonth()]} ${di.slice(0,4)}`;
 
@@ -6342,19 +6319,17 @@ const IK=(()=>{
   const btn=(k,label,ic,extra)=>`<button type="button" data-ik="${k}" aria-label="${label}"${extra||""}>${ic}</button>`;
   const backBtn=(label,aria)=>cap(`<button type="button" class="ik-back" data-ik="back" aria-label="${aria||"Zurück"}">${svg("back")}<span>${esc(label)}</span></button>`);
   function foot(){
-    const a=activeSession();
-    return `<div class="ik-foot">${a?`<button type="button" class="ik-run" data-ik="train">Training läuft · <b data-ikrun="${a.start}">${fmtDur((Date.now()-a.start)/1000)}</b></button>`:""}
-      <button type="button" data-ik="today">Heute</button><button type="button" data-ik="cals" aria-label="Kalender">${svg("cal")}<span>Kalender</span></button><button type="button" class="go" data-ik="train" aria-label="Training und Historie">${svg("play")}Training</button></div>`;
+    const a=activeSession(); if(!a) return "";
+    return `<button type="button" class="ik-run" data-ik="train"><span>Training läuft · <b data-ikrun="${a.start}">${fmtDur((Date.now()-a.start)/1000)}</b></span><span>›</span></button>`;
   }
   const liRow=e=>`<button type="button" class="ik-li" data-ik="ev" data-wid="${esc(e.wid)}" data-di="${e.di}" style="--c:${e.col}"><i></i><span class="g"><b>${esc(e.title)}${e.done?" ✓":""}</b><small>${esc(e.w.place||(wEx(e.w).length?`${wEx(e.w).length} ${wEx(e.w).length===1?"Übung":"Übungen"}`:DUR_TXT(e.dur)))}</small></span>
     <span class="t">${e.time||"ganztägig"}<small>${e.time?hm(Math.min(1439,mins(e.time)+e.dur)):""}</small></span></button>`;
 
   /* ----- Monat ----- */
   function cell(di,mini){
-    const l=evOn(di), d=dt(di).getDate(), we=dowOf(di)>4, td=di===today();
-    const shown=l.slice(0,3), n=shown.length;
-    const fill=n?`<span class="ik-fill n${n}">${shown.map((e,i)=>`<span class="ik-band" style="--c:${e.col};--f:${e.ink}"><b>${e.done?"✓ ":""}${esc(i===2&&l.length>3?`+${l.length-2}`:kindOf(e.w)==="team"?"Team":e.title)}</b>${n===1&&e.time?`<small>${e.time}</small>`:""}</span>`).join("")}</span>`:"";
-    return `<button type="button" class="ik-day${we?" we":""}${td?" today":""}${n?" has":""}${mini&&di===S.sel?" sel":""}" data-ik="${mini?"pick":"day"}" data-di="${di}"${n?` style="--f:${shown[0].ink}"`:""} aria-label="${d}. ${MN[dt(di).getMonth()]}${n?": "+esc(l.map(e=>e.title+(e.time?" "+e.time:"")).join(", ")):""}">${fill}<span class="ik-num">${d}</span></button>`;
+    const l=evOn(di), d=dt(di).getDate(), we=dowOf(di)>4, td=di===today(), n=l.length;
+    const chips=!n?"":mini?'<span class="ik-dot"></span>':`<span class="ik-chips">${l.slice(0,n>3?2:3).map(e=>`<span style="--c:${e.col}">${esc(kindOf(e.w)==="team"?"Team":e.title)}</span>`).join("")}${n>3?`<em>+${n-2}</em>`:""}</span>`;
+    return `<button type="button" class="ik-day${we?" we":""}${td?" today":""}${n?" has":""}${mini&&di===S.sel?" sel":""}" data-ik="${mini?"pick":"day"}" data-di="${di}" aria-label="${d}. ${MN[dt(di).getMonth()]}${n?": "+esc(l.map(e=>e.title+(e.time?" "+e.time:"")).join(", ")):""}"><span class="ik-num">${d}</span>${chips}</button>`;
   }
   function monthGrid(m,mini){
     const y=+m.slice(0,4), mo=+m.slice(5,7)-1, off=(new Date(y,mo,1,12).getDay()+6)%7, n=new Date(y,mo+1,0).getDate();
@@ -6372,10 +6347,10 @@ const IK=(()=>{
     return `<p class="ik-lh${S.sel===today()?" now":""}">${esc(longDate(S.sel))}</p>${l.length?l.map(liRow).join(""):`<p class="ik-empty">Keine Trainings</p>`}`;
   }
   function vMonth(){
-    const acts=me()+cap(btn("list","Liste",svg("list"),` aria-pressed="${S.list}"`)+btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus")));
+    const acts=me()+cap(btn("list","Liste",svg("list"),` aria-pressed="${S.list}"`)+btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus"))+btn("more","Mehr",svg("more")));
     if(S.list) return `${nav(backBtn(S.month.slice(0,4),"Jahresansicht"),acts)}<h1 class="ik-big">${MN[+S.month.slice(5,7)-1]}</h1>
-      <div class="ik-wd">${WD.map(w=>`<span>${w}</span>`).join("")}</div><div class="ik-mini">${monthGrid(S.month,true)}</div><div class="ik-scroll ik-list">${listBody()}</div>${foot()}`;
-    return `${nav(backBtn(S.month.slice(0,4),"Jahresansicht"),acts)}<div class="ik-wd">${WD.map(w=>`<span>${w}</span>`).join("")}</div><div class="ik-scroll" data-months>${monthsHtml()}</div>${foot()}`;
+      ${foot()}<div class="ik-wd">${WD.map(w=>`<span>${w}</span>`).join("")}</div><div class="ik-mini">${monthGrid(S.month,true)}</div><div class="ik-scroll ik-list">${listBody()}</div>`;
+    return `${nav(backBtn(S.month.slice(0,4),"Jahresansicht"),acts)}${foot()}<div class="ik-wd">${WD.map(w=>`<span>${w}</span>`).join("")}</div><div class="ik-scroll" data-months>${monthsHtml()}</div>`;
   }
 
   /* ----- Jahr ----- */
@@ -6383,16 +6358,16 @@ const IK=(()=>{
     const Y=new Date().getFullYear(), t=today(); let h="";
     for(let y=Math.min(Y-1,S.year-1);y<=Math.max(Y+2,S.year+1);y++){
       h+=`<section class="ik-year" data-y="${y}"><h2 class="${y===Y?"now":""}">${y}</h2><div class="ik-yg">${MK.map((nm,mo)=>{ const m=`${y}-${p2(mo+1)}`, off=(new Date(y,mo,1,12).getDay()+6)%7, n=new Date(y,mo+1,0).getDate();
-        let c="<i></i>".repeat(off); for(let d=1;d<=n;d++){ const di=`${m}-${p2(d)}`, l=evOn(di); c+=`<i class="${l.length?"has":""}${di===t?" today":""}"${l.length?` style="${circle(l)}"`:""}>${d}</i>`; }
+        let c="<i></i>".repeat(off); for(let d=1;d<=n;d++){ const di=`${m}-${p2(d)}`; c+=`<i${di===t?' class="today"':""}>${d}</i>`; }
         return `<button type="button" class="ik-mm${m===ym(t)?" now":""}" data-ik="month" data-m="${m}" aria-label="${MN[mo]} ${y}"><b>${nm}</b><span>${c}</span></button>`; }).join("")}</div></section>`; }
     return h;
   }
-  const vYear=()=>`${nav(me(),cap(btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus"))))}<div class="ik-scroll" data-years>${yearsHtml()}</div>${foot()}`;
+  const vYear=()=>`${nav(me(),cap(btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus"))+btn("more","Mehr",svg("more"))))}${foot()}<div class="ik-scroll" data-years>${yearsHtml()}</div>`;
 
   /* ----- Tag ----- */
   function weekHtml(){
     const mon=add(S.sel,-dowOf(S.sel));
-    return `<div class="ik-week">${WD.map((w,i)=>{ const di=add(mon,i), l=evOn(di); return `<button type="button" class="ik-wk${di===today()?" today":""}${di===S.sel?" sel":""}" data-ik="wk" data-di="${di}" aria-label="${esc(longDate(di))}"><small>${w}</small><i class="${l.length?"has":""}"${l.length?` style="${circle(l)}"`:""}>${dt(di).getDate()}</i></button>`; }).join("")}</div>`;
+    return `<div class="ik-week">${WD.map((w,i)=>{ const di=add(mon,i); return `<button type="button" class="ik-wk${di===today()?" today":""}${di===S.sel?" sel":""}" data-ik="wk" data-di="${di}" aria-label="${esc(longDate(di))}"><small>${w}</small><i>${dt(di).getDate()}</i></button>`; }).join("")}</div>`;
   }
   function layout(list){
     const a=list.map(e=>({e,s:mins(e.time),end:Math.min(1440,mins(e.time)+Math.max(25,e.dur))})).sort((x,y)=>x.s-y.s||y.end-x.end);
@@ -6408,8 +6383,8 @@ const IK=(()=>{
     return `${all.length?`<div class="ik-allday"><span>ganzt.</span>${all.map(e=>`<button type="button" data-ik="ev" data-wid="${esc(e.wid)}" data-di="${e.di}" style="--c:${e.col};--f:${e.ink}">${e.done?"✓ ":""}${esc(e.title)}</button>`).join("")}</div>`:""}
       <div class="ik-scroll" data-day><div class="ik-tl" style="--hh:${HH}px">${hours}${layout(timed).map(x=>evBox(x.e,x.s/60*HH,(x.end-x.s)/60*HH,x.c,x.n)).join("")}${isT?`<div class="ik-now" style="top:${nm/60*HH}px"><span>${hm(nm)}</span></div>`:""}</div></div>`;
   }
-  const vDay=()=>`${nav(backBtn(MN[dt(S.sel).getMonth()],"Monatsansicht"),me()+cap(btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus"))))}
-    <div class="ik-strip"><div class="ik-week-box">${weekHtml()}</div><p class="ik-date">${esc(longDate(S.sel))}</p></div><div class="ik-pane">${paneHtml()}</div>${foot()}`;
+  const vDay=()=>`${nav(backBtn(MN[dt(S.sel).getMonth()],"Monatsansicht"),me()+cap(btn("search","Suchen",svg("search"))+btn("new","Neues Training",svg("plus"))+btn("more","Mehr",svg("more"))))}
+    ${foot()}<div class="ik-strip"><div class="ik-week-box">${weekHtml()}</div><p class="ik-date">${esc(longDate(S.sel))}</p></div><div class="ik-pane">${paneHtml()}</div>`;
   function dayScrollInit(keep){
     const sc=cur&&cur.querySelector("[data-day]"); if(!sc) return;
     if(keep!=null){ sc.scrollTop=keep; return; }
@@ -6470,7 +6445,7 @@ const IK=(()=>{
   /* ----- Ansichten wechseln ----- */
   const VIEWS={month:vMonth,year:vYear,day:vDay,event:vEvent,search:vSearch};
   // Zeile eines Datums so weit hochscrollen, dass sie über der unteren Leiste liegt
-  function showDayRow(sc,di){ const c=sc.querySelector(`[data-di="${di}"]`); if(!c) return; const bottom=c.getBoundingClientRect().bottom-sc.getBoundingClientRect().top+sc.scrollTop, free=sc.clientHeight-((($("#oursTabs")||{}).offsetHeight||70)+100); if(bottom-sc.scrollTop>free) sc.scrollTop=bottom-free; }
+  function showDayRow(sc,di){ const c=sc.querySelector(`[data-di="${di}"]`); if(!c) return; const bottom=c.getBoundingClientRect().bottom-sc.getBoundingClientRect().top+sc.scrollTop, free=sc.clientHeight-((($("#oursTabs")||{}).offsetHeight||70)+30); if(bottom-sc.scrollTop>free) sc.scrollTop=bottom-free; }
   function setup(){
     const q=cur.querySelector("#ikQ"); if(q) q.addEventListener("input",()=>{ S.q=q.value; cur.querySelector("[data-results]").innerHTML=results(); });
     const sc=cur.querySelector("[data-months]");
@@ -6687,8 +6662,7 @@ const IK=(()=>{
     if(suppress){ suppress=false; return; }
     if(k==="me"){ const p=$("#pfBtn"); if(p) setTimeout(()=>p.click(),0); return; }
     if(k==="back"){ hap(); back(); return; }
-    if(k==="today") return goToday();
-    if(k==="cals"){ openCalSheet(); return; }
+    if(k==="more"){ hap(); actions("",[{t:"Heute",fn:goToday},{t:"Kalender wählen",fn:()=>openCalSheet()},{t:"Training & Historie",fn:()=>{ calClassic=true; render(); $("#list").scrollTop=0; }}]); return; }
     if(k==="train"){ calClassic=true; render(); $("#list").scrollTop=0; return; }
     if(k==="list"){ S.list=!S.list; if(S.list&&ym(S.sel)!==S.month) S.sel=S.month===ym(today())?today():S.month+"-01"; S.scroll.month=null; hap(); paint(); return; }
     if(k==="pick"){ S.sel=b.dataset.di; hap(); cur.querySelectorAll(".ik-mini .ik-day").forEach(x=>x.classList.toggle("sel",x.dataset.di===S.sel)); cur.querySelector(".ik-list").innerHTML=listBody(); return; }
@@ -6812,7 +6786,7 @@ const IK=(()=>{
   return {
     show(){ ensure(); const was=ik.hidden; ik.hidden=false; document.body.classList.add("ik-on"); if(was&&cur) sig=""; sync(); },
     hide(){ if(!ik) return; ik.hidden=true; document.body.classList.remove("ik-on"); closeOver(); },
-    reset(){ if(!ik||!cur) return; if(S.mode!=="month"&&S.mode!=="year"){ S.mode="month"; paint(); } },
+    reset(){ if(!ik||!cur) return; if(S.mode!=="month"&&S.mode!=="year"){ S.mode="month"; paint(); } else goToday(); },
     state:S
   };
 })();

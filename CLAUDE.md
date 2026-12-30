@@ -6,7 +6,6 @@ Ziel (Niklas): Diese App wird zuerst perfekt gemacht – Design, KI-Agenten und 
 
 ## Arbeitsregeln (von Niklas festgelegt)
 - **Seit 30.12.2026: Änderungen erst als Artefakt zum Testen geben** (lauffähige Seite mit Firebase-Attrappe und Beispieldaten). Auf die Webseite (push auf `main`) kommt etwas erst, wenn Niklas „okay“ sagt. Bis dahin im Nebenzweig sichern.
-- Offen: Kalender wie iOS (ohne Knöpfe unten, „⋯“-Menü, normale Tageseinträge) liegt in `claude/kalender-ios`, Test-Artefakt https://claude.ai/artifact/W1fxdsBBXjB9ybgwwdKPwS.
 - Das alte Repo `Nkllas/Dateideen` **nicht anfassen**.
 - Firebase-Regeln und Cloudflare-Worker kann Claude nicht selbst ändern: Datei an Niklas geben, er fügt sie ein.
 - **Niemals** API-Schlüssel, den Enable-Banking-Schlüssel (.pem), `FIN_SECRET` oder Client-Secrets im Chat oder auf GitHub. Sie gehören nur in die Cloudflare-Secrets. Bank-PINs/Passwörter werden nirgends gespeichert.
@@ -34,7 +33,7 @@ Ziel (Niklas): Diese App wird zuerst perfekt gemacht – Design, KI-Agenten und 
 ## Plan-Reiter = Kalender im iPhone-Stil (seit 29.12.2026, Niklas: „1 zu 1 wie beim iPhone“)
 - Vollbild-Ebene `#ik` (Modul `IK` in `gym.html`, Styles `<style id="ik-css">`): Jahr → Monat (durchgehend scrollen; Trainingstage als ganze Zelle in der Farbe, mehrere = geteilt) / Liste → Tag (Wochenleiste, Zeitleiste, Wischen, Halten+Ziehen zum Anlegen/Verschieben/Dauer) → Termin-Details; Suche; Blatt „Neu/Bearbeiten“; Aktionsblatt „Nur diesen / alle zukünftigen Termine“ (skip + Einzeltermin bzw. `rep.until` + neuer Eintrag).
 - Farbe je Workout: `templates/<id>.col` (`setTplCol`), sonst nach Art/Titel. „Ganztägig“ = `time` fehlt. Mannschaft/Spiel direkt im Blatt anlegbar. Vergangene Wiederholungen erst ab `rep.start` bzw. Anlagedatum.
-- Knöpfe unten: Heute · Kalender (`openCalSheet`) · Training. „Training“ zeigt die Seite dahinter (`calClassic=true`: Start, Lauf-Weg, Historie, laufendes Training; „‹ Kalender“ zurück). Die alten Wochen-Designs (`CAL_VIEWS`, Einstellung „Kalenderdesign“) werden nicht mehr gezeigt.
+- Seit 30.12.2026 keine Knöpfe unten und keine voll gefärbten Tage (Niklas: „normaler iOS Kalender“): Tageszahl + kleine Einträge; oben „⋯“ = Heute · Kalender wählen (`openCalSheet`) · Training & Historie; Plan-Reiter nochmal antippen = heute. „Training & Historie“ zeigt die Seite dahinter (`calClassic=true`: Start, Lauf-Weg, Historie, laufendes Training; „‹ Kalender“ zurück). Die alten Wochen-Designs (`CAL_VIEWS`, Einstellung „Kalenderdesign“) werden nicht mehr gezeigt.
 - Achtung: In `#ik` keine `data-view`-Attribute (die gehören den Reitern). Nur Design-Variablen verwenden.
 
 ## Gym-Funktionen (Stand Übernahme)
